@@ -1,425 +1,280 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Retail AI Business System Plan — Elson 子洺</title>
+<title>Services &amp; Pricing 服务与价格 — Elson 子洺</title>
+<meta name="description" content="AI Business Systems: services and pricing. 服务与价格。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%2334A853%22/></svg>">
-<!-- 字体有网络才载入；离线时退回系统字体，版面不变 -->
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script defer src="https://stats.ecms.my/script.js" data-website-id="4388ad13-4671-44e0-9a4c-24cfae469e49" data-host-url="https://stats.ecms.my"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300..700&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');
+if(/[?&]shot=1/.test(location.search)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('static');
+var l='zh',m=location.search.match(/[?&]lang=(en|zh)/);
+try{if(m)l=m[1];else l=localStorage.getItem('plan-lang')||'zh';}catch(e){if(m)l=m[1]}
+if(l!=='en')l='zh';d.setAttribute('data-l',l);d.lang=l;})();
+</script>
 <style>
 :root{
-  --ink:#1D1D1F;--ink-soft:#3D3D3F;--ink-muted:#6E6E73;--bg:#F5F5F7;--white:#fff;
-  --line:rgba(0,0,0,.08);--green:#34A853;--green-dark:#1E7E34;--green-dim:rgba(52,168,83,.1);
-  --pink:#FFB3C6;--mint:#A8F0C0;--blue:#A8D4F5;--purple:#C8AAFF;--amber:#FFD199;
-  --serif:'Fraunces',Georgia,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',serif;
-  --sans:'Inter',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  --ink:#1D1D1F;--ink-soft:#3D3D3F;--ink-muted:#6E6E73;--bg:#F5F5F7;--white:#FFFFFF;--line:rgba(0,0,0,0.08);
+  --green:#34A853;--green-dark:#1E7E34;--green-dim:rgba(52,168,83,0.1);
+  --mint:#A8F0C0;--amber:#FFD199;
+  --r1:20px;--r2:28px;--r3:40px;
+  --serif:'Fraunces','Noto Serif SC',Georgia,serif;--sans:'Inter',-apple-system,'PingFang SC','Noto Sans SC','Segoe UI',sans-serif;
+  --pad:clamp(20px,4vw,64px);--ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:#E9E9EC;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-body{font-family:var(--sans);color:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
-body.zh .en,body.en .zh{display:none!important}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-size:18px}
+a{color:inherit;text-decoration:none}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+em{font-style:italic;color:var(--green-dark)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;line-height:1.1}
+html[data-l=zh] .en,html[data-l=en] .zh{display:none!important}
+html[data-l=zh] h1,html[data-l=zh] h2,html[data-l=zh] h3{letter-spacing:0;line-height:1.25}
+.wrap{padding-left:var(--pad);padding-right:var(--pad);max-width:1280px;margin:0 auto;position:relative}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-dark);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:16px 28px;border-radius:999px;font-weight:600;font-size:15px;transition:background .25s;border:0;cursor:pointer;font-family:inherit;line-height:1.3}
+.btn:hover{background:var(--ink-soft)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.sm{padding:10px 20px;font-size:14px}
+.sb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;opacity:.2}
 
-/* 舞台：固定 1600×1000 版面，按视窗等比缩放（笔电／iPad 都一样） */
-#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#stage{width:1600px;height:1000px;position:relative;flex:none;transform-origin:center center;background:var(--bg);border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.12)}
-body.fs #stage{border-radius:0;box-shadow:none}
+#bar{position:fixed;left:0;top:0;height:3px;background:var(--green);width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:90}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 22px;box-shadow:0 6px 24px rgba(0,0,0,.06);max-width:calc(100% - 24px)}
+nav .logo{font-family:var(--serif);font-weight:600;font-size:18px;margin-right:14px;white-space:nowrap}
+nav .links{display:flex;gap:2px}
+nav .links a{font-size:14px;font-weight:500;color:var(--ink-soft);padding:8px 13px;border-radius:999px;transition:.2s;white-space:nowrap}
+nav .links a:hover{color:var(--ink);background:var(--bg)}
+nav .lang{font-size:13px;font-weight:600;color:var(--ink-soft);padding:7px 12px;margin-right:4px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;background:transparent;cursor:pointer;font-family:inherit}
+nav .lang:hover{color:var(--ink);border-color:var(--ink)}
+nav .btn{white-space:nowrap}
 
-.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:float 14s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.08)}}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+.js .rv.in{opacity:1;transform:none}
+html.static .rv{opacity:1!important;transform:none!important;transition:none!important}
+html.static *,html.static *::before,html.static *::after{animation:none!important;transition:none!important}
+html.static{scroll-behavior:auto}
 
-.slide{position:absolute;inset:0;padding:70px 120px 120px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
-.slide.active{opacity:1;visibility:visible;transition:opacity .6s ease}
-.slide .a{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 110ms + 150ms)}
-.slide.active .a{opacity:1;transform:none}
-.slide .a.pop{transform:scale(.85)}
-.slide.active .a.pop{transform:none}
-@media (prefers-reduced-motion:reduce){.slide .a,.slide.active .a{transition:opacity .3s;transform:none!important}.blob{animation:none}}
+/* hero */
+.top{padding:clamp(120px,15vw,190px) 0 clamp(48px,6vw,84px);position:relative;overflow:hidden}
+.top .kick{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,36px);color:var(--ink-soft);margin-bottom:12px}
+.top h1{font-size:clamp(46px,8vw,124px);font-variation-settings:"wght" 420,"opsz" 144;letter-spacing:-.02em;line-height:1}
+html[data-l=zh] .top h1{font-size:clamp(42px,7vw,104px);line-height:1.1}
+.top h1 em{font-weight:500}
+.top .lead{margin-top:30px;max-width:620px;color:var(--ink-soft);font-size:19px}
+.top .by{margin-top:26px;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
 
-.tag{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green-dark)}
-.tag::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--green)}
-h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;line-height:1.08}
-h1{font-size:96px}
-h2{font-size:64px;margin:18px 0 14px}
-h2 em,h1 em{font-style:italic;font-weight:500;color:var(--green-dark)}
-.lead{font-size:28px;line-height:1.5;color:var(--ink-soft);max-width:1100px}
-.muted{color:var(--ink-muted)}
-.grid{display:grid;gap:26px;margin-top:40px}
-.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-.card{background:var(--white);border-radius:28px;padding:32px 34px;border:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.04);position:relative}
-.card h3{font-size:30px;font-weight:600;letter-spacing:-.01em;margin:12px 0 10px;line-height:1.25}
-.card p{font-size:23px;line-height:1.55;color:var(--ink-soft)}
-.ico{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px}
-.num{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--green-dark)}
-.pill{display:inline-block;padding:6px 14px;border-radius:100px;background:var(--green-dim);color:var(--green-dark);font-size:17px;font-weight:600}
-.dark{background:var(--ink);color:#fff;border:none}
-.dark p,.dark .muted{color:rgba(255,255,255,.72)}
+.sec{padding:clamp(56px,7vw,104px) 0;position:relative}
+.sec h2{font-size:clamp(34px,4.6vw,68px);margin-bottom:18px;font-variation-settings:"wght" 440,"opsz" 144}
+html[data-l=zh] .sec h2{font-size:clamp(32px,4.2vw,58px)}
+.sec .lead{color:var(--ink-soft);max-width:600px;margin-bottom:clamp(30px,4vw,56px)}
 
-/* 封面 */
-.cover{justify-content:center}
-.cover .who{margin-top:56px;display:flex;gap:40px;font-size:22px;color:var(--ink-muted)}
-.cover .who b{color:var(--ink);font-weight:600}
-.lens{position:absolute;right:110px;top:50%;width:420px;height:420px;margin-top:-210px}
-.lens circle{fill:none;stroke-width:3}
-.lens .r1{stroke:var(--ink);stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.2s ease .3s}
-.slide.active .lens .r1{stroke-dashoffset:0}
-.lens .r2{stroke:var(--green);stroke-dasharray:6 14;animation:spin 30s linear infinite;transform-origin:210px 210px}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink)}
+.stp{padding:30px 32px 10px 0;position:relative}
+.stp+.stp{padding-left:32px;border-left:1px solid var(--line)}
+.stp .no{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--ink-muted)}
+.stp h3{font-size:clamp(26px,2.6vw,38px);margin:6px 0 10px}
+.stp p{color:var(--ink-soft);font-size:17px}
 
-/* 痛点 */
-.pain .card{padding:28px 30px}
-.pain .card h3{font-size:29px}
-.pain .card p{font-size:22px}
+/* price cards */
+.stairs{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:20px;align-items:stretch}
+.tier{background:var(--white);border:1px solid var(--line);border-radius:var(--r2);padding:34px 32px 30px;display:flex;flex-direction:column;gap:16px;break-inside:avoid;page-break-inside:avoid}
+.tier.t3{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tier .lab{font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--green-dark);display:flex;justify-content:space-between;gap:10px}
+.tier.t3 .lab,.tier.t3 .rec{color:var(--green)}
+.tier h3{font-size:clamp(28px,2.6vw,40px)}
+.tier>p{color:var(--ink-soft);font-size:17px}
+.tier.t3>p{color:rgba(255,255,255,.82)}
+.tier ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:16.5px;color:var(--ink-soft)}
+.tier ul li{display:flex;gap:10px;align-items:flex-start}
+.tier ul .i{color:var(--green-dark);font-size:20px;margin-top:3px;stroke-width:2.2}
+.tier.t3 ul{color:rgba(255,255,255,.88)}.tier.t3 ul .i{color:var(--green)}
+.tier .pr{font-family:var(--serif);font-size:clamp(46px,4.2vw,66px);letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums;line-height:1;margin-top:auto;padding-top:24px;border-top:1px solid var(--line);font-variation-settings:"wght" 560,"opsz" 144;white-space:nowrap}
+.tier.t3 .pr{border-color:rgba(255,255,255,.2)}
+.tier .pr small{display:block;font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink-muted);margin-bottom:8px}
+.tier.t3 .pr small{color:rgba(255,255,255,.75)}
+.tier .fn{font-size:15px;color:var(--ink-soft);margin-top:-6px}
+.tier.t3 .fn{color:rgba(255,255,255,.8)}
+.quoted{margin-top:34px;border-top:1.5px solid var(--ink)}
+.q{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:24px 2px;border-bottom:1px solid var(--line)}
+.q b{font-family:var(--serif);font-weight:480;font-size:clamp(22px,2.4vw,34px);line-height:1.2}
+.q span.t{font-size:16px;color:var(--ink-muted);text-align:right}
 
-/* 机会计算 */
-.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;margin-top:40px;align-items:stretch}
-.row{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);font-size:23px}
-.row b{font-family:var(--serif);font-size:30px}
-.big{font-family:var(--serif);font-size:120px;font-weight:700;letter-spacing:-.04em;line-height:1;color:#fff}
-.big small{font-size:40px;font-weight:500}
+/* notes */
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r2);padding:30px 30px 26px;break-inside:avoid;page-break-inside:avoid}
+.card h3{font-size:clamp(24px,2.2vw,32px);margin-bottom:16px}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:11px;font-size:16.5px;color:var(--ink-soft)}
+.card li{display:flex;gap:10px;align-items:flex-start}
+.card li .i{color:var(--green-dark);font-size:20px;margin-top:3px;stroke-width:2.2}
+.card.no li .i{color:var(--ink-muted)}
 
-/* 流程 */
-.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:48px;position:relative}
-.steps::before{content:"";position:absolute;left:40px;right:40px;top:40px;height:3px;background:var(--line)}
-.steps .bar{position:absolute;left:40px;top:40px;height:3px;background:var(--green);width:0;transition:width 1.6s ease .4s}
-.slide.active .steps .bar{width:calc(100% - 80px)}
-.step{position:relative;text-align:left}
-.step .dot{width:80px;height:80px;border-radius:50%;background:var(--white);border:3px solid var(--green);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:30px;margin-bottom:22px;position:relative;z-index:1}
-.step h3{font-size:27px;font-weight:600;margin-bottom:8px;line-height:1.25}
-.step p{font-size:20px;line-height:1.5;color:var(--ink-soft)}
-.deliver{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:21px}
+/* contact */
+.contact{text-align:center;padding:clamp(70px,9vw,130px) 0 0;overflow:hidden;position:relative}
+.contact h2{font-size:clamp(40px,6.4vw,100px);margin-bottom:22px;font-variation-settings:"wght" 440,"opsz" 144}
+html[data-l=zh] .contact h2{font-size:clamp(36px,5.6vw,88px)}
+.contact .lead{max-width:520px;margin:0 auto 34px;color:var(--ink-soft)}
+.ctas{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.back{margin-top:34px;font-size:16px}
+.back a{border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.back a:hover{color:var(--green-dark);border-color:var(--green-dark)}
+.langs{margin-top:16px;font-size:15px;color:var(--ink-soft)}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:26px 0;display:flex;justify-content:space-between;font-size:14px;color:var(--ink-muted);gap:10px}
 
-/* 模块 */
-.mods .card{padding:26px 28px}
-.mods .card h3{font-size:28px;margin-top:14px}
-.mods .card p{font-size:21.5px}
+@media(max-width:1000px){
+  nav .links{display:none}
+  .proc{grid-template-columns:1fr}.stp,.stp+.stp{padding:26px 0 8px;border-left:0}.stp+.stp{border-top:1px solid var(--line)}
+  .stairs,.cols{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  body{font-size:17px}
+  nav{padding-left:16px}nav .logo{margin-right:6px;font-size:16px}
+  .tier{padding:28px 24px 26px}
+  .q{flex-direction:column;gap:4px}.q span.t{text-align:left}
+  footer{flex-direction:column;text-align:center}
+  .btn{padding:14px 22px}
+}
 
-/* 案例 */
-.case .card{display:flex;flex-direction:column}
-.case .card .pill{align-self:flex-start;margin-bottom:6px}
-.case .card ul{list-style:none;margin-top:12px}
-.case .card li{font-size:21px;line-height:1.5;color:var(--ink-soft);padding-left:22px;position:relative;margin-top:6px}
-.case .card li::before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--green)}
-
-/* 时程 */
-.tl{margin-top:54px;position:relative}
-.tl .track{display:grid;grid-template-columns:110px repeat(13,1fr);font-size:17px;color:var(--ink-muted);margin-bottom:14px}
-.tl .lane{display:grid;grid-template-columns:110px repeat(13,1fr);align-items:center;margin-bottom:16px}
-.tl .lane .lbl{font-size:18px;font-weight:600;color:var(--ink-muted)}
-.tl .seg{height:66px;border-radius:18px;display:flex;align-items:center;padding:0 20px;font-size:20px;font-weight:600;transform-origin:left center}
-.slide .tl .seg.a{transform:scaleX(.2)}
-.slide.active .tl .seg.a{transform:none}
-
-/* 价钱 */
-.price .card{display:flex;flex-direction:column;padding:34px 32px}
-.price .card .p{white-space:nowrap;font-family:var(--serif);font-size:46px;font-weight:700;letter-spacing:-.03em;margin:10px 0 2px}
-.price .card .p small{font-size:20px;font-weight:500;color:var(--ink-muted);font-family:var(--sans);letter-spacing:0}
-.price .dark .p small{color:rgba(255,255,255,.6)}
-.price .card ul{list-style:none;margin-top:18px}
-.price .card li{font-size:20px;line-height:1.45;padding:7px 0 7px 28px;position:relative;color:var(--ink-soft)}
-.price .dark li{color:rgba(255,255,255,.82)}
-.price .card li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
-.price .badge{position:absolute;top:-16px;right:28px;background:var(--green);color:#fff;font-size:16px;font-weight:600;padding:6px 14px;border-radius:100px}
-.fine{margin-top:26px;font-size:18px;color:var(--ink-muted)}
-
-/* 下一步 */
-.next .card{display:flex;gap:24px;align-items:flex-start}
-.next .card .n{flex:none;width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;font-family:var(--serif);font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center}
-.contact{display:flex;gap:48px;font-size:28px;align-items:center}
-.contact b{font-weight:600}
-
-/* 控制列 */
-#ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:14px 22px calc(14px + env(safe-area-inset-bottom));pointer-events:none;z-index:10;transition:opacity .4s}
-#ui.hide{opacity:0}
-#ui .grp{display:flex;gap:10px;pointer-events:auto}
-#ui button{font:600 14px var(--sans);border:1px solid var(--line);background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);border-radius:100px;padding:9px 16px;cursor:pointer;min-width:44px;min-height:40px}
-#ui button:hover{background:#fff}
-#count{font:600 14px var(--sans);color:var(--ink-muted);align-self:center;padding:0 8px;pointer-events:auto}
-#progress{position:fixed;left:0;top:0;height:4px;background:var(--green);width:0;transition:width .5s ease;z-index:11}
-.foot{position:absolute;left:120px;right:120px;bottom:44px;display:flex;justify-content:space-between;font-size:16px;color:var(--ink-muted);letter-spacing:.02em}
-.foot .logo{font-family:var(--serif);font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;font-size:18px}
-.foot .logo i{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  html,body{background:#fff!important;font-size:12pt}
+  body{overflow:visible}
+  nav,#bar,.sb,.ctas .ghost{display:none!important}
+  .rv,.js .rv{opacity:1!important;transform:none!important}
+  *{animation:none!important;transition:none!important;box-shadow:none!important}
+  .top{padding:0 0 18pt}
+  .sec{padding:20pt 0}
+  .contact{padding-top:24pt}
+  .tier,.card,.stp,.q{break-inside:avoid;page-break-inside:avoid}
+  .tier,.card{background:#fff!important;border:1px solid #bbb}
+  .tier.t3{background:#fff!important;color:var(--ink)!important;border:1.5px solid var(--ink)}
+  .tier.t3>p,.tier.t3 ul,.tier.t3 .fn{color:var(--ink-soft)!important}
+  .tier.t3 .lab,.tier.t3 .rec,.tier.t3 ul .i{color:var(--green-dark)!important}
+  .tier.t3 .pr small{color:var(--ink-muted)}.tier.t3 .pr{border-color:var(--line)}
+  h2,h3{break-after:avoid;page-break-after:avoid}
+  .stairs{gap:10pt}.cols{gap:10pt}
+  .btn{background:#fff!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--ink)}
+  footer{margin-top:24pt}
+}
 </style>
 </head>
-<body class="zh">
-<div id="progress"></div>
-<div id="viewport"><div id="stage">
-  <div class="blob" style="width:620px;height:620px;background:var(--pink);top:-220px;right:-140px;opacity:.28"></div>
-  <div class="blob" style="width:520px;height:520px;background:var(--mint);bottom:-200px;left:-140px;opacity:.26;animation-delay:-5s"></div>
-  <div class="blob" style="width:380px;height:380px;background:var(--blue);top:38%;left:46%;opacity:.16;animation-delay:-9s"></div>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.500 4.500L19 7.500"/></symbol>
+<symbol id="dash" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.500 7 8.500 6 8.500-6"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M3 21l1.600-4.600A9 9 0 1 1 8 19.500z"/><path d="M9 9c0 3.500 2.500 6 6 6l1.200-1.600-2-1-1 .6c-1-.4-1.800-1.200-2.200-2.200l.6-1-1-2z"/></symbol>
+</defs></svg>
 
-  <!-- 1 封面 -->
-  <section class="slide cover">
-    <div class="a tag" style="--i:0"><span class="zh">企业计划方案 · 眼镜零售</span><span class="en">Business Plan · Optical Retail</span></div>
-    <h1 class="a" style="--i:1;margin-top:26px;max-width:960px">
-      <span class="zh">让门店自己<em>跑起来</em>的<br>AI 营运系统</span>
-      <span class="en">An AI operating system<br>that lets your store <em>run itself</em></span>
-    </h1>
-    <p class="a lead" style="--i:2;margin-top:30px;max-width:860px">
-      <span class="zh">从诊断开始，把询价、顾客资料、复检回购和报表，接成一套每天自动运转的系统。</span>
-      <span class="en">Starting with a diagnosis, we connect enquiries, customer records, check-up reminders and reporting into one system that runs every day.</span>
-    </p>
-    <div class="a who" style="--i:3">
-      <div><b>Elson 子洺</b> · <span class="zh">AI 业务系统顾问</span><span class="en">AI Business Systems</span></div>
-      <div>2026-12-14</div>
-    </div>
-    <svg class="lens" viewBox="0 0 420 420" aria-hidden="true">
-      <circle class="r1" cx="210" cy="210" r="200"/>
-      <circle class="r2" cx="210" cy="210" r="160"/>
-      <circle cx="210" cy="210" r="110" style="fill:var(--mint);opacity:.45;stroke:none"/>
-      <circle cx="170" cy="175" r="26" style="fill:#fff;opacity:.9;stroke:none"/>
-    </svg>
-  </section>
+<div id="bar"></div>
+<nav>
+  <a class="logo" href="../index.html">Elson 子洺</a>
+  <div class="links"><a href="#how"><span class="zh">流程</span><span class="en">Process</span></a><a href="#price"><span class="zh">价格</span><span class="en">Pricing</span></a><a href="#terms"><span class="zh">条款</span><span class="en">Terms</span></a></div>
+  <button class="lang" id="lang" type="button" aria-label="Switch language"><span class="zh">EN</span><span class="en">中文</span></button>
+  <a class="btn sm" href="#contact"><span class="zh">联系我</span><span class="en">Talk to me</span></a>
+</nav>
 
-  <!-- 2 痛点 -->
-  <section class="slide pain">
-    <div class="a tag" style="--i:0"><span class="zh">01 · 现在的样子</span><span class="en">01 · Where you are today</span></div>
-    <h2 class="a" style="--i:1"><span class="zh">生意不差，<em>但人被琐事绑住</em></span><span class="en">Business is fine — <em>but people are stuck on busywork</em></span></h2>
-    <div class="grid g3">
-      <div class="card a" style="--i:2"><div class="ico" style="background:#FFE3EA">💬</div>
-        <h3><span class="zh">WhatsApp 问不完</span><span class="en">Endless WhatsApp enquiries</span></h3>
-        <p><span class="zh">价钱、款式、配镜要几天、有没有货——同样的问题每天回几十次，晚上的询问隔天才回。</span><span class="en">Prices, frames, how long lenses take, stock — the same questions dozens of times a day; night enquiries wait until morning.</span></p></div>
-      <div class="card a" style="--i:3"><div class="ico" style="background:#E3F1FF">🗂️</div>
-        <h3><span class="zh">顾客资料散落各处</span><span class="en">Customer records everywhere</span></h3>
-        <p><span class="zh">验光记录、购买记录、联络方式分在本子、Excel 和员工手机里，换人就断。</span><span class="en">Eye-test results, purchases and contacts sit in notebooks, Excel and staff phones — lost when people change.</span></p></div>
-      <div class="card a" style="--i:4"><div class="ico" style="background:#E6FAEC">🔁</div>
-        <h3><span class="zh">复检与回购没人追</span><span class="en">No one follows up</span></h3>
-        <p><span class="zh">该回来验光的、隐形眼镜快用完的老顾客，没有人提醒，就流到别家。</span><span class="en">Customers due for a check-up or running out of contact lenses never get a reminder — and drift to competitors.</span></p></div>
-      <div class="card a" style="--i:5"><div class="ico" style="background:#FFF1DC">📣</div>
-        <h3><span class="zh">不知道哪个广告有效</span><span class="en">Which ads actually work?</span></h3>
-        <p><span class="zh">Facebook、小红书、路过的客人——成交从哪里来，没有数字说得清。</span><span class="en">Facebook, Xiaohongshu, walk-ins — nobody can say with numbers where sales come from.</span></p></div>
-      <div class="card a" style="--i:6"><div class="ico" style="background:#F0E8FF">👓</div>
-        <h3><span class="zh">镜框库存看不清</span><span class="en">Frame stock is a blur</span></h3>
-        <p><span class="zh">款式多、颜色多，哪款好卖、哪款压仓，要盘点完才知道。</span><span class="en">Many models and colours — best-sellers and dead stock only show up after a manual count.</span></p></div>
-      <div class="card a" style="--i:7"><div class="ico" style="background:#FFE3EA">📊</div>
-        <h3><span class="zh">报表靠手工</span><span class="en">Reports by hand</span></h3>
-        <p><span class="zh">每天每周的营业、分店、员工业绩，要有人抄、算、截图发群。</span><span class="en">Daily and weekly sales, branch and staff numbers are copied, totalled and screenshotted by hand.</span></p></div>
-    </div>
-  </section>
+<main>
+<header class="top"><div class="sb" style="width:420px;height:420px;background:var(--mint);right:-120px;top:40px"></div>
+<div class="wrap">
+  <p class="kick rv"><span class="zh">品牌让你被看见，</span><span class="en">Brand gets you seen.</span></p>
+  <h1 class="rv" style="--d:1"><span class="zh">系统让你<em>持续运转</em>。</span><span class="en">Systems keep you <em>running.</em></span></h1>
+  <p class="lead rv" style="--d:2"><span class="zh"><b>AI Business Systems。</b>我为企业搭建背后的运营系统：营销、销售、管理与报表的自动化，自建数据库与实时看板，以及 AI 优化的工作流程。每一次合作，都从诊断开始。</span><span class="en"><b>AI Business Systems.</b> I build the operating systems behind a business: automation for marketing, sales, management and reporting, custom databases with live dashboards, and AI-optimised workflows. Every engagement starts with a diagnosis.</span></p>
+  <p class="by rv" style="--d:3">Elson 子洺 &middot; Kuala Lumpur, Malaysia &middot; <span class="zh">服务与价格</span><span class="en">Services &amp; pricing</span></p>
+</div></header>
 
-  <!-- 3 机会估算 -->
-  <section class="slide">
-    <div class="a tag" style="--i:0"><span class="zh">02 · 算一笔账</span><span class="en">02 · Do the maths</span></div>
-    <h2 class="a" style="--i:1"><span class="zh">重复工作，<em>每个月都在花钱</em></span><span class="en">Repetitive work <em>costs money every month</em></span></h2>
-    <p class="a lead" style="--i:2"><span class="zh">以下是示例假设，诊断时会用贵店的真实数字重算。</span><span class="en">Illustrative assumptions — the diagnosis recalculates them with your real numbers.</span></p>
-    <div class="calc">
-      <div class="card a" style="--i:3">
-        <div class="row"><span><span class="zh">每天 WhatsApp 询问</span><span class="en">WhatsApp enquiries per day</span></span><b>40</b></div>
-        <div class="row"><span><span class="zh">每条平均处理时间</span><span class="en">Minutes per enquiry</span></span><b>3 <span class="zh">分钟</span><span class="en">min</span></b></div>
-        <div class="row"><span><span class="zh">每天手工报表、对帐</span><span class="en">Manual reports per day</span></span><b>1 <span class="zh">小时</span><span class="en">hr</span></b></div>
-        <div class="row"><span><span class="zh">每月营业天数</span><span class="en">Working days per month</span></span><b>26</b></div>
-        <div class="row" style="border:none"><span><span class="zh">员工时薪（约）</span><span class="en">Staff hourly cost (approx.)</span></span><b>RM 12</b></div>
-      </div>
-      <div class="card dark a pop" style="--i:5;display:flex;flex-direction:column;justify-content:center">
-        <div class="muted" style="font-size:22px"><span class="zh">每月花在重复工作上</span><span class="en">Spent on repetitive work each month</span></div>
-        <div class="big" style="margin:14px 0"><span data-count="78">78</span><small> <span class="zh">小时</span><span class="en">hrs</span></small></div>
-        <div style="font-size:30px;font-family:var(--serif);font-weight:600">≈ RM <span data-count="936">936</span> <span class="zh">／月</span><span class="en">/ month</span></div>
-        <p style="margin-top:22px;font-size:20px"><span class="zh">还没算上：漏掉的复检、没回的询问、没回购的隐形眼镜顾客——这些通常比人工更贵。</span><span class="en">Not yet counted: missed check-ups, unanswered enquiries and lapsed contact-lens customers — usually costlier than the labour.</span></p>
-      </div>
-    </div>
-  </section>
+<section class="sec" id="how"><div class="wrap">
+  <div class="eyebrow rv"><span class="zh">合作方式</span><span class="en">How we work</span></div>
+  <h2 class="rv"><span class="zh">先诊断，再动手。</span><span class="en">Diagnose first. Then build.</span></h2>
+  <p class="lead rv"><span class="zh">没有看清问题之前，不会开始搭建任何东西。三步走，每一步都可以在这里停下。</span><span class="en">Nothing gets built before we know what is worth building. Three steps, and you can stop after any of them.</span></p>
+  <div class="proc">
+    <div class="stp rv"><span class="no">01</span><h3><span class="zh">诊断</span><span class="en">Diagnosis</span></h3><p><span class="zh">看清业务在哪里浪费时间和金钱，以及该先解决什么。</span><span class="en">A clear map of where the business loses time and money, and what to fix first.</span></p></div>
+    <div class="stp rv" style="--d:1"><span class="no">02</span><h3><span class="zh">速赢方案</span><span class="en">Quick-win</span></h3><p><span class="zh">一个模块、范围固定，快速交出看得见的成果。</span><span class="en">One module, fixed scope. A fast, visible result.</span></p></div>
+    <div class="stp rv" style="--d:2"><span class="no">03</span><h3>Business OS</h3><p><span class="zh">完整的企业运营系统，按里程碑分阶段交付。</span><span class="en">The full operating system behind your business, delivered in milestones.</span></p></div>
+  </div>
+</div></section>
 
-  <!-- 4 诊断流程 -->
-  <section class="slide">
-    <div class="a tag" style="--i:0"><span class="zh">03 · 第一步：诊断（1–2 周）</span><span class="en">03 · Step one: Diagnosis (1–2 weeks)</span></div>
-    <h2 class="a" style="--i:1"><span class="zh">先看清楚，<em>再决定做什么</em></span><span class="en">See clearly first, <em>then decide what to build</em></span></h2>
-    <div class="steps">
-      <div class="bar"></div>
-      <div class="step a" style="--i:2"><div class="dot">1</div><h3><span class="zh">问卷</span><span class="en">Questionnaire</span></h3><p><span class="zh">业务、人数、工具、渠道、最痛的 3 件事</span><span class="en">Business, team, tools, channels, top 3 pains</span></p></div>
-      <div class="step a" style="--i:3"><div class="dot">2</div><h3><span class="zh">访谈</span><span class="en">Interviews</span></h3><p><span class="zh">老板 60 分钟，前台／验光师各 30 分钟</span><span class="en">Owner 60 min; front desk & optometrist 30 min each</span></p></div>
-      <div class="step a" style="--i:4"><div class="dot">3</div><h3><span class="zh">现场观察</span><span class="en">Observe</span></h3><p><span class="zh">看实际怎么用 WhatsApp、Excel、POS</span><span class="en">How WhatsApp, Excel and POS are really used</span></p></div>
-      <div class="step a" style="--i:5"><div class="dot">4</div><h3><span class="zh">浪费估算</span><span class="en">Cost the waste</span></h3><p><span class="zh">每项重复工作折成每月 RM</span><span class="en">Every repetitive task priced in RM per month</span></p></div>
-      <div class="step a" style="--i:6"><div class="dot">5</div><h3><span class="zh">机会排序</span><span class="en">Rank the wins</span></h3><p><span class="zh">省多少、做多久、多少钱，按回报排序</span><span class="en">Savings, effort, cost — ranked by return</span></p></div>
-      <div class="step a" style="--i:7"><div class="dot">6</div><h3><span class="zh">报告简报</span><span class="en">Report & briefing</span></h3><p><span class="zh">60 分钟讲解方案与报价</span><span class="en">60-min walkthrough of plan & quote</span></p></div>
-    </div>
-    <div class="deliver a" style="--i:8">
-      <b><span class="zh">您会拿到：</span><span class="en">You receive:</span></b>
-      <span class="pill"><span class="zh">现况流程图</span><span class="en">Current-state map</span></span>
-      <span class="pill"><span class="zh">浪费估算表</span><span class="en">Waste estimate</span></span>
-      <span class="pill"><span class="zh">机会清单</span><span class="en">Opportunity list</span></span>
-      <span class="pill"><span class="zh">90 天路线图</span><span class="en">90-day roadmap</span></span>
-      <span class="pill"><span class="zh">落地报价</span><span class="en">Build quote</span></span>
-    </div>
-  </section>
+<section class="sec" id="price"><div class="sb" style="width:380px;height:380px;background:var(--amber);left:-120px;top:120px;opacity:.22"></div><div class="wrap">
+  <div class="eyebrow rv"><span class="zh">服务与价格</span><span class="en">Services &amp; pricing</span></div>
+  <h2 class="rv"><span class="zh">从小做起，按需深入。</span><span class="en">Start small. Go as deep as you need.</span></h2>
+  <p class="lead rv"><span class="zh">价格以马来西亚令吉（RM）计。</span><span class="en">All prices in Malaysian ringgit (RM).</span></p>
+  <div class="stairs">
+    <div class="tier t1 rv"><div class="lab"><span><span class="zh">第 1 步</span><span class="en">Step 1</span></span></div><h3><span class="zh">业务诊断</span><span class="en">Business Diagnosis</span></h3>
+      <p><span class="zh">厘清业务的卡点，并列出优先要修的事项。</span><span class="en">Find where the business gets stuck and what to fix first.</span></p>
+      <ul><li><svg class="i"><use href="#check"/></svg><span class="zh">1&ndash;2 周</span><span class="en">1&ndash;2 weeks</span></li><li><svg class="i"><use href="#check"/></svg><span class="zh">固定价格</span><span class="en">Fixed price</span></li><li><svg class="i"><use href="#check"/></svg><span class="zh">30 天内决定搭建，诊断费全额抵扣</span><span class="en">Fully credited if you build within 30 days</span></li></ul>
+      <div class="pr"><small><span class="zh">固定价</span><span class="en">Fixed</span></small>RM 2,500</div></div>
+    <div class="tier t2 rv" style="--d:1"><div class="lab"><span><span class="zh">第 2 步</span><span class="en">Step 2</span></span></div><h3><span class="zh">速赢方案</span><span class="en">Quick-win Package</span></h3>
+      <p><span class="zh">一个模块，范围固定，快速见效。</span><span class="en">One module, fixed scope, quick to show results.</span></p>
+      <ul><li><svg class="i"><use href="#check"/></svg><span class="zh">2&ndash;4 周</span><span class="en">2&ndash;4 weeks</span></li><li><svg class="i"><use href="#check"/></svg><span class="zh">一个模块，范围固定</span><span class="en">One module, fixed scope</span></li></ul>
+      <div class="pr"><small><span class="zh">起</span><span class="en">From</span></small>RM 5,000</div></div>
+    <div class="tier t3 rv" style="--d:2"><div class="lab"><span><span class="zh">第 3 步</span><span class="en">Step 3</span></span><span class="rec"><span class="zh">完整搭建</span><span class="en">The full build</span></span></div><h3>Business OS</h3>
+      <p><span class="zh">企业背后的整套运营系统，按里程碑推进。</span><span class="en">The operating system behind your business, built in milestones.</span></p>
+      <ul><li><svg class="i"><use href="#check"/></svg><span class="zh">自动化</span><span class="en">Automation</span></li><li><svg class="i"><use href="#check"/></svg><span class="zh">自建数据库</span><span class="en">Custom database</span></li><li><svg class="i"><use href="#check"/></svg><span class="zh">实时看板</span><span class="en">Live dashboards</span></li><li><svg class="i"><use href="#check"/></svg><span class="zh">AI 工作流程</span><span class="en">AI workflows</span></li><li><svg class="i"><use href="#check"/></svg><span class="zh">1&ndash;3 个月</span><span class="en">1&ndash;3 months</span></li></ul>
+      <div class="pr"><small><span class="zh">起</span><span class="en">From</span></small>RM 15,000</div><div class="fn"><span class="zh">按里程碑付款</span><span class="en">Paid by milestones</span></div></div>
+  </div>
+  <div class="quoted">
+    <div class="q rv"><b><span class="zh">维护优化 &middot; 顾问与培训</span><span class="en">Care &amp; Optimise &middot; Consulting &amp; Training</span></b><span class="t"><span class="zh">按企业规模报价</span><span class="en">Quoted by company size</span></span></div>
+    <div class="q rv"><b><span class="zh">品牌设计 &middot; 营销 &middot; 视频</span><span class="en">Brand design &middot; Marketing &middot; Video</span></b><span class="t"><span class="zh">按项目报价</span><span class="en">Quoted per project</span></span></div>
+  </div>
+</div></section>
 
-  <!-- 5 方案模块 -->
-  <section class="slide mods">
-    <div class="a tag" style="--i:0"><span class="zh">04 · 方案模块：门店企业 OS</span><span class="en">04 · Modules: your store's business OS</span></div>
-    <h2 class="a" style="--i:1"><span class="zh">六个模块，<em>按诊断结果挑着做</em></span><span class="en">Six modules — <em>pick by what the diagnosis finds</em></span></h2>
-    <div class="grid g3">
-      <div class="card a" style="--i:2"><div class="ico" style="background:#E3F1FF">🗂️</div><h3><span class="zh">顾客与验光资料库</span><span class="en">Customer & eye-test database</span></h3><p><span class="zh">一位顾客一份档案：度数、购买、联络、偏好，分店共用、权限分级。</span><span class="en">One profile per customer — prescription, purchases, contacts, preferences — shared across branches with access levels.</span></p></div>
-      <div class="card a" style="--i:3"><div class="ico" style="background:#E6FAEC">💬</div><h3><span class="zh">WhatsApp AI 客服＋跟进</span><span class="en">WhatsApp AI replies & follow-up</span></h3><p><span class="zh">常见问题 24 小时自动回、询价分类、预约验光、未成交自动跟进，难题转真人。</span><span class="en">24/7 answers to common questions, enquiry sorting, eye-test booking, automatic follow-up; hard ones go to staff.</span></p></div>
-      <div class="card a" style="--i:4"><div class="ico" style="background:#FFF1DC">🔁</div><h3><span class="zh">复检与回购提醒</span><span class="en">Check-up & reorder reminders</span></h3><p><span class="zh">按上次验光日期、隐形眼镜周期，自动发提醒和专属优惠，把老顾客带回店。</span><span class="en">Reminders and offers timed to the last eye test and lens cycle bring regulars back.</span></p></div>
-      <div class="card a" style="--i:5"><div class="ico" style="background:#FFE3EA">📊</div><h3><span class="zh">营运数据面板</span><span class="en">Operations dashboard</span></h3><p><span class="zh">营业额、分店、员工、渠道、镜框周转一页看完，每天早上推送到 WhatsApp。</span><span class="en">Sales, branches, staff, channels and frame turnover on one page — pushed to WhatsApp each morning.</span></p></div>
-      <div class="card a" style="--i:6"><div class="ico" style="background:#F0E8FF">✨</div><h3><span class="zh">内容与广告流水线</span><span class="en">Content & ads pipeline</span></h3><p><span class="zh">新款上架、节日活动的文案与图片 AI 先出稿，审核后排程发布，成效回到面板。</span><span class="en">AI drafts copy and visuals for new arrivals and promos; you approve, it schedules, results flow to the dashboard.</span></p></div>
-      <div class="card a" style="--i:7"><div class="ico" style="background:#E3F1FF">🧠</div><h3><span class="zh">SOP＋员工 AI 助理</span><span class="en">SOPs + staff AI assistant</span></h3><p><span class="zh">把配镜、售后、退换流程写成 SOP，新员工直接问 AI，训练时间缩短。</span><span class="en">Fitting, after-sales and returns written as SOPs; new staff ask the AI and ramp up faster.</span></p></div>
-    </div>
-  </section>
+<section class="sec" id="terms"><div class="wrap">
+  <div class="eyebrow rv"><span class="zh">付款与范围</span><span class="en">Payment &amp; scope</span></div>
+  <h2 class="rv"><span class="zh">说清楚，少误会。</span><span class="en">Clear terms, no surprises.</span></h2>
+  <div class="cols" style="margin-top:clamp(28px,3.4vw,48px)">
+    <div class="card rv"><h3><span class="zh">付款说明</span><span class="en">Payment notes</span></h3><ul>
+      <li><svg class="i"><use href="#check"/></svg><span class="zh">业务诊断费 RM 2,500；30 天内决定搭建，全额抵扣搭建费用。</span><span class="en">Diagnosis fee RM 2,500, fully credited if you build within 30 days.</span></li>
+      <li><svg class="i"><use href="#check"/></svg><span class="zh">Business OS 按里程碑分期付款。</span><span class="en">Business OS is paid by milestones.</span></li>
+      <li><svg class="i"><use href="#check"/></svg><span class="zh">所有价格以马来西亚令吉（RM）计。</span><span class="en">All prices are in Malaysian ringgit.</span></li></ul></div>
+    <div class="card rv" style="--d:1"><h3><span class="zh">你会得到</span><span class="en">What you get</span></h3><ul>
+      <li><svg class="i"><use href="#check"/></svg><span class="zh">事前约定好的范围、时间与价格</span><span class="en">Scope, timeline and price agreed up front</span></li>
+      <li><svg class="i"><use href="#check"/></svg><span class="zh">可以实际使用的系统，而不只是方案</span><span class="en">A working system, not just a proposal</span></li>
+      <li><svg class="i"><use href="#check"/></svg><span class="zh">交付时的使用说明与交接</span><span class="en">Handover and a walkthrough on delivery</span></li></ul></div>
+    <div class="card no rv" style="--d:2"><h3><span class="zh">不包含</span><span class="en">Not included</span></h3><ul>
+      <li><svg class="i"><use href="#dash"/></svg><span class="zh">第三方软件、接口或服务器的使用费用</span><span class="en">Fees for third-party software, APIs or hosting</span></li>
+      <li><svg class="i"><use href="#dash"/></svg><span class="zh">广告投放费用</span><span class="en">Advertising spend</span></li>
+      <li><svg class="i"><use href="#dash"/></svg><span class="zh">约定范围之外的工作，另行报价</span><span class="en">Work outside the agreed scope, quoted separately</span></li></ul></div>
+  </div>
+</div></section>
 
-  <!-- 6 案例 -->
-  <section class="slide case">
-    <div class="a tag" style="--i:0"><span class="zh">05 · 已经在跑的系统</span><span class="en">05 · Systems already running</span></div>
-    <h2 class="a" style="--i:1"><span class="zh">不是概念，<em>每天都在用</em></span><span class="en">Not concepts — <em>in daily use</em></span></h2>
-    <div class="grid g4">
-      <div class="card a" style="--i:2"><span class="pill"><span class="zh">企业工作台</span><span class="en">Company workspace</span></span><h3>Company Workspace</h3>
-        <ul><li><span class="zh">多条 WhatsApp 线路一个收件匣</span><span class="en">Many WhatsApp lines, one inbox</span></li><li><span class="zh">AI 草拟回复、客户记忆</span><span class="en">AI-drafted replies, customer memory</span></li><li><span class="zh">任务、HR、报表自动推送</span><span class="en">Tasks, HR, auto-pushed reports</span></li></ul></div>
-      <div class="card a" style="--i:3"><span class="pill"><span class="zh">营销 AI</span><span class="en">Marketing AI</span></span><h3>AI ECOS</h3>
-        <ul><li><span class="zh">AI 文案、产品图、短视频</span><span class="en">AI copy, product shots, short video</span></li><li><span class="zh">品牌套件统一风格</span><span class="en">Brand kits keep output on-brand</span></li><li><span class="zh">WhatsApp 销售代理</span><span class="en">WhatsApp sales agent</span></li></ul></div>
-      <div class="card a" style="--i:4"><span class="pill"><span class="zh">会员与商城</span><span class="en">Membership & shop</span></span><h3>ECMS</h3>
-        <ul><li><span class="zh">会员等级、积分、优惠券</span><span class="en">Tiers, points, vouchers</span></li><li><span class="zh">多品牌商城与订单</span><span class="en">Multi-brand shop & orders</span></li><li><span class="zh">回购与自动扣款</span><span class="en">Repeat purchase & auto-pay</span></li></ul></div>
-      <div class="card a" style="--i:5"><span class="pill"><span class="zh">个人 OS</span><span class="en">Personal OS</span></span><h3><span class="zh">自我进化 OS</span><span class="en">Self-evolving OS</span></h3>
-        <ul><li><span class="zh">知识库＋每日焦点简报</span><span class="en">Knowledge base + daily brief</span></li><li><span class="zh">多部机器、多个 AI 代理协作</span><span class="en">Multi-machine, multi-agent</span></li><li><span class="zh">每周反思、自动改进</span><span class="en">Weekly reflection, self-improving</span></li></ul></div>
-    </div>
-    <div class="card dark a" style="--i:6;margin-top:26px;display:flex;flex-direction:row;align-items:center;gap:28px;padding:26px 34px">
-      <div class="ico" style="background:rgba(255,255,255,.1)">🏫</div>
-      <p style="font-size:22px"><span class="zh"><b style="color:#fff">教育机构营运系统：</b>为一家多分校教育机构设计整套营运系统——报名与续报、出席、作业批改、家长报告、WhatsApp 收据与付款提醒、营运数据面板。</span><span class="en"><b style="color:#fff">Education operations system:</b> designed the full operating system for a multi-centre education organisation — enrolment & renewals, attendance, marking, parent reports, WhatsApp receipts & payment reminders, and an operations dashboard.</span></p>
-    </div>
-  </section>
-
-  <!-- 7 时程 -->
-  <section class="slide">
-    <div class="a tag" style="--i:0"><span class="zh">06 · 时程（建议）</span><span class="en">06 · Timeline (proposed)</span></div>
-    <h2 class="a" style="--i:1"><span class="zh">两周看清楚，<em>三个月跑起来</em></span><span class="en">Two weeks to see it, <em>three months to run it</em></span></h2>
-    <div class="tl">
-      <div class="track a" style="--i:2"><span></span>
-        <span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span><span>W9</span><span>W10</span><span>W11</span><span>W12</span><span>W13+</span></div>
-      <div class="lane"><span class="lbl">C1</span><div class="seg a" style="--i:3;grid-column:2/4;background:var(--ink);color:#fff"><span class="zh">诊断＋报告</span><span class="en">Diagnosis + report</span></div></div>
-      <div class="lane"><span class="lbl"><span class="zh">第 1 期</span><span class="en">Phase 1</span></span><div class="seg a" style="--i:4;grid-column:4/8;background:var(--mint)"><span class="zh">资料库＋WhatsApp AI 客服</span><span class="en">Database + WhatsApp AI</span></div></div>
-      <div class="lane"><span class="lbl"><span class="zh">第 2 期</span><span class="en">Phase 2</span></span><div class="seg a" style="--i:5;grid-column:8/11;background:var(--blue)"><span class="zh">复检回购＋数据面板</span><span class="en">Reminders + dashboard</span></div></div>
-      <div class="lane"><span class="lbl"><span class="zh">第 3 期</span><span class="en">Phase 3</span></span><div class="seg a" style="--i:6;grid-column:11/14;background:var(--amber)"><span class="zh">内容流水线＋员工 AI</span><span class="en">Content + staff AI</span></div></div>
-      <div class="lane"><span class="lbl"><span class="zh">之后</span><span class="en">Ongoing</span></span><div class="seg a" style="--i:7;grid-column:14/15;background:var(--green);color:#fff;padding:0 14px"><span class="zh">维护</span><span class="en">Care</span></div></div>
-    </div>
-    <p class="a lead" style="--i:8;margin-top:22px;font-size:23px"><span class="zh">每期结束都有验收清单；先上线最快见效的部分，边用边调。</span><span class="en">Each phase ends with a sign-off checklist. The fastest wins go live first; we tune as you use it.</span></p>
-  </section>
-
-  <!-- 8 价钱 -->
-  <section class="slide price">
-    <div class="a tag" style="--i:0"><span class="zh">07 · 投资</span><span class="en">07 · Investment</span></div>
-    <h2 class="a" style="--i:1"><span class="zh">从诊断开始，<em>风险最小</em></span><span class="en">Start with a diagnosis — <em>lowest risk</em></span></h2>
-    <div class="grid g4" style="margin-top:34px">
-      <div class="card dark a" style="--i:2"><span class="badge"><span class="zh">建议起点</span><span class="en">Start here</span></span>
-        <div class="muted" style="font-size:20px">C1 · <span class="zh">业务诊断</span><span class="en">Diagnosis</span></div>
-        <div class="p">RM 2,500</div><div class="muted" style="font-size:18px"><span class="zh">1–2 周 · 一次付清</span><span class="en">1–2 weeks · paid upfront</span></div>
-        <ul><li><span class="zh">流程图＋浪费估算</span><span class="en">Process map + waste estimate</span></li><li><span class="zh">机会清单＋90 天路线图</span><span class="en">Opportunities + 90-day roadmap</span></li><li><span class="zh">30 天内签落地，<b style="color:#fff">全额抵扣</b></span><span class="en">Signed within 30 days? <b style="color:#fff">Fully credited</b></span></li></ul></div>
-      <div class="card a" style="--i:3">
-        <div class="muted" style="font-size:20px">C2 · <span class="zh">快速落地包</span><span class="en">Quick-win package</span></div>
-        <div class="p">RM 5,000<small> <span class="zh">起</span><span class="en">from</span></small></div><div class="muted" style="font-size:18px"><span class="zh">2–4 周 · 固定范围</span><span class="en">2–4 weeks · fixed scope</span></div>
-        <ul><li><span class="zh">挑一个模块先做</span><span class="en">One module, done properly</span></li><li><span class="zh">例：WhatsApp AI 客服</span><span class="en">e.g. WhatsApp AI replies</span></li><li><span class="zh">50%／50% 付款</span><span class="en">50% / 50% payment</span></li></ul></div>
-      <div class="card a" style="--i:4;border:2px solid var(--green)"><span class="badge"><span class="zh">完整方案</span><span class="en">Full system</span></span>
-        <div class="muted" style="font-size:20px">C3 · <span class="zh">企业 OS</span><span class="en">Business OS</span></div>
-        <div class="p">RM 15,000<small> <span class="zh">起</span><span class="en">from</span></small></div><div class="muted" style="font-size:18px"><span class="zh">1–3 个月 · 分期</span><span class="en">1–3 months · in phases</span></div>
-        <ul><li><span class="zh">资料库＋面板＋自动化＋AI</span><span class="en">Database + dashboard + automation + AI</span></li><li><span class="zh">按里程碑 30／30／30／10</span><span class="en">Milestones 30/30/30/10</span></li><li><span class="zh">交付后 30 天免费修正</span><span class="en">30-day fix warranty</span></li></ul></div>
-      <div class="card a" style="--i:5">
-        <div class="muted" style="font-size:20px">C5 · <span class="zh">维护与优化</span><span class="en">Care & optimise</span></div>
-        <div class="p">RM 600<small> <span class="zh">／月起</span><span class="en">/mo from</span></small></div><div class="muted" style="font-size:18px"><span class="zh">按系统大小</span><span class="en">By system size</span></div>
-        <ul><li><span class="zh">系统监控、小改动</span><span class="en">Monitoring, small changes</span></li><li><span class="zh">AI 额度管理</span><span class="en">AI usage managed</span></li><li><span class="zh">每月一次优化建议</span><span class="en">Monthly improvement review</span></li></ul></div>
-    </div>
-    <p class="fine a" style="--i:6"><span class="zh">价钱为起价，以诊断后的报价为准。帐号（WhatsApp Business、Meta、网域）开在贵公司名下，资料按 PDPA 处理。</span><span class="en">Starting prices; the post-diagnosis quote is final. Accounts (WhatsApp Business, Meta, domain) stay in your company's name; data handled under PDPA.</span></p>
-  </section>
-
-  <!-- 9 下一步 -->
-  <section class="slide next">
-    <div class="a tag" style="--i:0"><span class="zh">08 · 下一步</span><span class="en">08 · Next steps</span></div>
-    <h2 class="a" style="--i:1"><span class="zh">今天只要决定<em>一件事</em></span><span class="en">Today you only decide <em>one thing</em></span></h2>
-    <div class="grid g3" style="margin-top:44px">
-      <div class="card a" style="--i:2"><div class="n">1</div><div><h3 style="margin-top:4px"><span class="zh">确认做诊断</span><span class="en">Confirm the diagnosis</span></h3><p><span class="zh">今天定下 C1，我发问卷和访谈时间。</span><span class="en">Book C1 today; I send the questionnaire and interview slots.</span></p></div></div>
-      <div class="card a" style="--i:3"><div class="n">2</div><div><h3 style="margin-top:4px"><span class="zh">1–2 周后看报告</span><span class="en">Report in 1–2 weeks</span></h3><p><span class="zh">60 分钟简报：您浪费在哪、先做什么、花多少。</span><span class="en">A 60-min briefing: where the waste is, what to do first, what it costs.</span></p></div></div>
-      <div class="card a" style="--i:4"><div class="n">3</div><div><h3 style="margin-top:4px"><span class="zh">再决定要不要做</span><span class="en">Then decide on the build</span></h3><p><span class="zh">满意就签企业 OS，诊断费全额抵扣；不签，报告照样归您。</span><span class="en">Go ahead with the Business OS and the diagnosis fee is credited; if not, the report is still yours.</span></p></div></div>
-    </div>
-    <div class="contact a" style="--i:5;margin-top:70px">
-      <div><b>Elson 子洺</b></div>
-      <div>WhatsApp <b>+60 12-682 4349</b></div>
-      <div>cht8987@gmail.com</div>
-    </div>
-  </section>
-
-  <div class="foot"><span class="logo"><i></i>Elson 子洺</span><span id="footn"></span></div>
-</div></div>
-
-<div id="ui">
-  <div class="grp"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><span id="count"></span></div>
-  <div class="grp"><button id="lang">EN</button><button id="fsb"><span class="zh">全屏</span><span class="en">Fullscreen</span></button></div>
-</div>
-
+<section class="contact" id="contact"><div class="wrap">
+  <div class="eyebrow rv" style="justify-content:center"><span class="zh">联系</span><span class="en">Let's talk</span></div>
+  <h2 class="rv"><span class="zh">告诉我，<em>哪里卡住了。</em></span><span class="en">Tell me where <em>it hurts.</em></span></h2>
+  <p class="lead rv"><span class="zh">发一条讯息给我。我们从诊断开始，再一起决定什么值得搭建。</span><span class="en">Send me a message. We start with a diagnosis, then decide together what is worth building.</span></p>
+  <div class="ctas rv">
+    <a class="btn" href="https://wa.me/60126824349" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>WhatsApp +60 12-682 4349</a>
+    <a class="btn ghost" href="mailto:cht8987@gmail.com"><svg class="i"><use href="#mail"/></svg>cht8987@gmail.com</a>
+  </div>
+  <p class="back rv"><a href="../index.html"><span class="zh">查看作品与案例</span><span class="en">See the portfolio</span> &rarr;</a></p>
+  <p class="langs rv">中文 &middot; Bahasa Melayu &middot; English &middot; 廣東話</p>
+  <footer><span>&copy; 2026 Elson 子洺</span><span>AI Business Systems &middot; Kuala Lumpur, Malaysia</span></footer>
+</div></section>
+</main>
 <script>
 (function(){
-  var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var stage=document.getElementById('stage'),ui=document.getElementById('ui');
-  var cur=0,N=slides.length;
-  var params=new URLSearchParams(location.search);
-  var lang=params.get('lang')||localStorage.getItem('planLang')||'zh';
-
-  function fit(){
-    var s=Math.min(innerWidth/1600,innerHeight/1000);
-    if(!document.body.classList.contains('fs')) s*=0.96;
-    stage.style.transform='scale('+s+')';
-  }
-  function countUp(el){
-    var to=+el.getAttribute('data-count'),t0=null,d=1400;
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to;return}
-    function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/d,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
-    el.textContent='0';setTimeout(function(){requestAnimationFrame(step)},500);
-  }
-  function go(i){
-    i=Math.max(0,Math.min(N-1,i));
-    slides[cur].classList.remove('active');
-    cur=i;slides[cur].classList.add('active');
-    slides[cur].querySelectorAll('[data-count]').forEach(countUp);
-    document.getElementById('count').textContent=(cur+1)+' / '+N;
-    document.getElementById('footn').textContent=String(cur+1).padStart(2,'0');
-    document.getElementById('progress').style.width=((cur+1)/N*100)+'%';
-    history.replaceState(null,'','#'+(cur+1));
-  }
-  function setLang(l){
-    lang=l;document.body.className=document.body.className.replace(/\b(zh|en)\b/g,'').trim()+' '+l;
-    document.documentElement.lang=l==='zh'?'zh-CN':'en';
-    document.getElementById('lang').textContent=l==='zh'?'EN':'中文';
-    try{localStorage.setItem('planLang',l)}catch(e){}
-  }
-  function toggleFS(){
-    var d=document,el=d.documentElement;
-    if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
-    else{var r=el.requestFullscreen||el.webkitRequestFullscreen;if(r)r.call(el)}
-  }
-  function onFS(){document.body.classList.toggle('fs',!!(document.fullscreenElement||document.webkitFullscreenElement));fit()}
-  document.addEventListener('fullscreenchange',onFS);document.addEventListener('webkitfullscreenchange',onFS);
-
-  document.getElementById('prev').onclick=function(e){e.stopPropagation();go(cur-1)};
-  document.getElementById('next').onclick=function(e){e.stopPropagation();go(cur+1)};
-  document.getElementById('lang').onclick=function(e){e.stopPropagation();setLang(lang==='zh'?'en':'zh')};
-  document.getElementById('fsb').onclick=function(e){e.stopPropagation();toggleFS()};
-  addEventListener('keydown',function(e){
-    var k=e.key;
-    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(cur+1)}
-    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(cur-1)}
-    else if(k==='Home')go(0);else if(k==='End')go(N-1);
-    else if(k==='f'||k==='F')toggleFS();else if(k==='l'||k==='L')setLang(lang==='zh'?'en':'zh');
-  });
-  // 点击舞台：右边三分之二下一页、左边三分之一上一页（适合 iPad 和简报笔）
-  document.getElementById('viewport').addEventListener('click',function(e){
-    if(e.target.closest('#ui'))return;
-    go(e.clientX<innerWidth/3?cur-1:cur+1);
-  });
-  var sx=null,sy=null;
-  addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-  addEventListener('touchend',function(e){
-    if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
-    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){e.preventDefault();go(dx<0?cur+1:cur-1)}
-    sx=null;
-  });
-  // 控制列 3 秒不动就淡出
-  var hideT;function wake(){ui.classList.remove('hide');clearTimeout(hideT);hideT=setTimeout(function(){ui.classList.add('hide')},3000)}
-  addEventListener('mousemove',wake);addEventListener('touchstart',wake,{passive:true});wake();
-
-  addEventListener('resize',fit);
-  setLang(lang);fit();
-  var h=parseInt(location.hash.slice(1),10);
-  slides[0].classList.add('active');go(h>0?h-1:0);
+var d=document.documentElement,S=d.classList.contains('static');
+document.getElementById('lang').addEventListener('click',function(){
+  var l=d.getAttribute('data-l')==='zh'?'en':'zh';
+  d.setAttribute('data-l',l);d.lang=l;try{localStorage.setItem('plan-lang',l)}catch(e){}
+});
+var rv=[].slice.call(document.querySelectorAll('.rv'));
+if(!S&&'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+  rv.forEach(function(el){io.observe(el)});
+}else rv.forEach(function(el){el.classList.add('in')});
+var bar=document.getElementById('bar');
+function u(){var H=d.scrollHeight-innerHeight;bar.style.transform='scaleX('+(H>0?scrollY/H:0)+')'}
+addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();
+addEventListener('beforeprint',function(){rv.forEach(function(el){el.classList.add('in')})});
 })();
 </script>
 </body>
