@@ -4,584 +4,282 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Golden Mask · Case Study</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --gold: #F59E0B;
-    --gold-light: #FCD34D;
-    --gold-dark: #B45309;
-    --gold-dim: rgba(245,158,11,0.12);
-    --gold-border: rgba(245,158,11,0.25);
-    --bg: #0a0800;
-    --bg2: #110e00;
-    --bg3: #1a1500;
-    --surface: rgba(255,255,255,0.04);
-    --surface2: rgba(255,255,255,0.07);
-    --text: #f5f0e8;
-    --text-muted: rgba(245,240,232,0.5);
-    --text-dim: rgba(245,240,232,0.3);
-    --red: #EF4444;
-    --red-dim: rgba(239,68,68,0.12);
-    --green: #22C55E;
-    --green-dim: rgba(34,197,94,0.12);
-  }
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 1.2rem 2rem; display: flex; align-items: center; justify-content: space-between;
-    background: rgba(10,8,0,0.85); backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(245,158,11,0.1);
-  }
-  nav .back { color: var(--gold); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.5rem; transition: opacity 0.2s; }
-  nav .back:hover { opacity: 0.7; }
-  nav .tag { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
-  nav .nav-right { display: flex; align-items: center; gap: 1rem; }
-  nav .lang { color: var(--text-muted); text-decoration: none; font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.8rem; border: 1px solid rgba(245,158,11,0.2); border-radius: 100px; transition: all 0.2s; }
-  nav .lang:hover { border-color: var(--gold); color: var(--gold); }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 8rem 2rem 4rem; text-align: center; position: relative; overflow: hidden;
-    background: radial-gradient(ellipse 80% 60% at 50% 40%, #1a1200 0%, #0a0800 70%);
-  }
-  .hero-blobs { position: absolute; inset: 0; pointer-events: none; }
-  .blob {
-    position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.35;
-    animation: blobFloat 8s ease-in-out infinite;
-  }
-  .blob1 { width: 500px; height: 500px; background: radial-gradient(circle, #F59E0B, transparent); top: -10%; left: -15%; animation-delay: 0s; }
-  .blob2 { width: 400px; height: 400px; background: radial-gradient(circle, #D97706, transparent); bottom: 0; right: -10%; animation-delay: -3s; }
-  .blob3 { width: 300px; height: 300px; background: radial-gradient(circle, #FCD34D, transparent); top: 30%; right: 20%; animation-delay: -6s; }
-  @keyframes blobFloat {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    33% { transform: translate(20px, -30px) scale(1.05); }
-    66% { transform: translate(-15px, 15px) scale(0.97); }
-  }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.4rem 1rem; border-radius: 100px;
-    background: var(--gold-dim); border: 1px solid var(--gold-border);
-    font-size: 0.75rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
-    margin-bottom: 2rem; position: relative; z-index: 1;
-    animation: fadeUp 0.8s ease both;
-  }
-  .hero h1 {
-    font-family: 'Fraunces', serif; font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 700; line-height: 1.05;
-    letter-spacing: -0.02em; position: relative; z-index: 1;
-    animation: fadeUp 0.8s ease 0.15s both;
-  }
-  .hero h1 .accent { color: var(--gold); }
-  .hero .subtitle {
-    font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text-muted); max-width: 600px; margin: 1.5rem auto 3rem;
-    position: relative; z-index: 1; animation: fadeUp 0.8s ease 0.3s both;
-  }
-  .hero-stats {
-    display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
-    position: relative; z-index: 1; animation: fadeUp 0.8s ease 0.45s both;
-  }
-  .hero-stat { text-align: center; }
-  .hero-stat .num { font-family: 'Fraunces', serif; font-size: 2.8rem; font-weight: 700; color: var(--gold); line-height: 1; }
-  .hero-stat .num .unit { font-size: 1.4rem; }
-  .hero-stat .label { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.3rem; }
-  .scroll-hint {
-    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
-    color: var(--text-dim); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
-    display: flex; flex-direction: column; align-items: center; gap: 0.5rem; z-index: 1;
-    animation: fadeUp 1s ease 1s both;
-  }
-  .scroll-hint .arrow { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); animation: arrowPulse 2s ease-in-out infinite; }
-  @keyframes arrowPulse { 0%, 100% { opacity: 0.3; transform: scaleY(1); } 50% { opacity: 0.8; transform: scaleY(1.1); } }
-
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-
-  /* ── LAYOUT ── */
-  .section { padding: 6rem 2rem; max-width: 900px; margin: 0 auto; }
-  .section-label {
-    display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 1rem; padding: 0.3rem 0.8rem;
-    background: var(--gold-dim); border: 1px solid var(--gold-border); border-radius: 4px;
-  }
-  h2 { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
-  h3 { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 0.75rem; }
-  p { color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem; }
-  p:last-child { margin-bottom: 0; }
-  strong { color: var(--text); font-weight: 600; }
-  .divider { width: 100%; height: 1px; background: linear-gradient(to right, transparent, var(--gold-border), transparent); margin: 5rem 0; }
-
-  /* ── CONTEXT STRIP ── */
-  .context-strip {
-    background: var(--surface); border: 1px solid var(--gold-border); border-radius: 12px;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0;
-    overflow: hidden; margin-bottom: 3rem;
-  }
-  .context-item {
-    padding: 1.2rem 1.5rem; border-right: 1px solid rgba(245,158,11,0.1);
-  }
-  .context-item:last-child { border-right: none; }
-  .context-item .ci-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
-  .context-item .ci-val { font-size: 0.9rem; color: var(--text); font-weight: 500; }
-
-  /* ── CARDS ── */
-  .card {
-    background: var(--surface); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px;
-    padding: 1.8rem; transition: border-color 0.3s;
-  }
-  .card:hover { border-color: var(--gold-border); }
-  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-
-  /* ── 3-WEEK TIMELINE ── */
-  .build-timeline { position: relative; padding-left: 2.5rem; }
-  .build-timeline::before {
-    content: ''; position: absolute; left: 0.7rem; top: 0; bottom: 0;
-    width: 2px; background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
-    transform-origin: top; transform: scaleY(0); transition: transform 1.2s ease;
-  }
-  .build-timeline.animated::before { transform: scaleY(1); }
-  .build-step { position: relative; margin-bottom: 2rem; }
-  .build-step::before {
-    content: ''; position: absolute; left: -2.1rem; top: 0.3rem;
-    width: 12px; height: 12px; border-radius: 50%;
-    background: var(--gold); border: 2px solid var(--bg);
-    box-shadow: 0 0 0 4px var(--gold-dim);
-  }
-  .build-step .week { font-size: 0.7rem; color: var(--gold); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem; }
-  .build-step h4 { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
-  .build-step p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
-
-  /* ── AGENT SYSTEM ── */
-  .pyramid { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 2rem 0; }
-  .pyramid-tier {
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 8px; position: relative; overflow: hidden;
-    font-size: 0.85rem; font-weight: 600; color: var(--bg);
-    height: 52px; width: 0%; transition: width 1s ease;
-  }
-  .pyramid-tier.animated { width: 100%; }
-  .pyramid-tier:nth-child(1) { width: 40%; background: var(--gold-light); }
-  .pyramid-tier:nth-child(2) { width: 60%; background: var(--gold); }
-  .pyramid-tier:nth-child(3) { width: 80%; background: #D97706; }
-  .pyramid-tier:nth-child(4) { width: 100%; background: var(--gold-dark); color: var(--text); }
-  .pyramid-tier.animated:nth-child(1) { width: 40%; }
-  .pyramid-tier.animated:nth-child(2) { width: 60%; }
-  .pyramid-tier.animated:nth-child(3) { width: 80%; }
-  .pyramid-tier.animated:nth-child(4) { width: 100%; }
-  .pyramid-tier span { position: relative; z-index: 1; text-align: center; padding: 0 1rem; }
-
-  /* ── BETRAYAL SECTION ── */
-  .betrayal-card {
-    background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.2); border-radius: 12px;
-    padding: 2.5rem; margin: 2rem 0;
-  }
-  .betrayal-card h3 { color: var(--red); margin-bottom: 1rem; font-size: 1.4rem; }
-  .betrayal-steps { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
-  .betrayal-step {
-    display: flex; gap: 1rem; align-items: flex-start;
-    padding: 1rem 1.2rem; background: rgba(239,68,68,0.05); border-radius: 8px;
-    border-left: 3px solid rgba(239,68,68,0.4);
-  }
-  .betrayal-step .icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
-  .betrayal-step .text { font-size: 0.9rem; color: var(--text-muted); }
-  .betrayal-step .text strong { color: var(--text); }
-
-  /* ── RESULTS GRID ── */
-  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
-  .result-card {
-    background: var(--surface2); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px;
-    padding: 1.4rem; text-align: center;
-  }
-  .result-card .r-num { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 0.3rem; }
-  .result-card .r-label { font-size: 0.75rem; color: var(--text-muted); }
-
-  /* ── LESSONS ── */
-  .lesson-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
-  .lesson-col { background: var(--surface); border-radius: 10px; padding: 1.5rem; }
-  .lesson-col.good { border-top: 2px solid var(--green); }
-  .lesson-col.bad { border-top: 2px solid var(--red); }
-  .lesson-col h4 { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
-  .lesson-col.good h4 { color: var(--green); }
-  .lesson-col.bad h4 { color: var(--red); }
-  .lesson-item { display: flex; gap: 0.5rem; margin-bottom: 0.6rem; font-size: 0.85rem; color: var(--text-muted); align-items: flex-start; }
-  .lesson-item .dot { flex-shrink: 0; margin-top: 0.35rem; width: 6px; height: 6px; border-radius: 50%; }
-  .lesson-col.good .dot { background: var(--green); }
-  .lesson-col.bad .dot { background: var(--red); }
-
-  /* ── TAKEAWAY ── */
-  .takeaway {
-    background: var(--gold-dim); border: 1px solid var(--gold-border); border-left: 4px solid var(--gold);
-    border-radius: 8px; padding: 1.5rem 2rem; margin-top: 2rem;
-  }
-  .takeaway p { color: var(--text); font-size: 1rem; line-height: 1.7; margin: 0; }
-
-  /* ── FOOTER ── */
-  footer {
-    padding: 3rem 2rem; text-align: center; border-top: 1px solid rgba(245,158,11,0.1);
-    color: var(--text-dim); font-size: 0.8rem;
-  }
-  footer a { color: var(--gold); text-decoration: none; }
-  footer a:hover { opacity: 0.7; }
-
-  /* ── ANIMATION CLASSES ── */
-  .reveal, .reveal-r, .stagger, .fade {
-    opacity: 0; transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal { transform: translateY(30px); }
-  .reveal-r { transform: translateX(30px); }
-  .stagger { transform: translateY(20px); }
-  .fade { transform: none; }
-  .reveal.visible, .reveal-r.visible, .stagger.visible, .fade.visible {
-    opacity: 1; transform: none;
-  }
-  .stagger:nth-child(1) { transition-delay: 0.05s; }
-  .stagger:nth-child(2) { transition-delay: 0.15s; }
-  .stagger:nth-child(3) { transition-delay: 0.25s; }
-  .stagger:nth-child(4) { transition-delay: 0.35s; }
-
-  @media (max-width: 600px) {
-    .lesson-row { grid-template-columns: 1fr; }
-    .hero-stats { gap: 1.5rem; }
-    .context-strip { grid-template-columns: 1fr 1fr; }
-  }
-  /* ── PHOTO INTEGRATION ── */
-  .gm-logo-pill { display: flex; justify-content: center; margin-bottom: 2rem; position: relative; z-index: 1; }
-  .gm-logo-pill img { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; border: 2px solid var(--gold-border); box-shadow: 0 0 40px rgba(245,158,11,0.25); }
-  .gm-catalog { margin-top: 1.5rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--gold-border); }
-  .gm-catalog img { width: 100%; display: block; }
-  .gm-color-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 1.5rem; }
-  .gm-color-grid img { width: 100%; border-radius: 10px; display: block; transition: transform .3s ease, box-shadow .3s; }
-  .gm-color-grid img:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(245,158,11,0.15); }
-  .gm-model-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 1.5rem; }
-  .gm-model-grid img { width: 100%; border-radius: 12px; display: block; aspect-ratio: 1/1; object-fit: cover; }
-  .gm-banner { margin-top: 1.5rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--gold-border); }
-  .gm-banner img { width: 100%; display: block; }
-  .gm-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1.5rem; }
-  .gm-duo img { width: 100%; border-radius: 12px; display: block; }
-  .gm-fb-strip { display: flex; justify-content: center; margin-top: 1.5rem; }
-  .gm-fb-strip img { width: 260px; border-radius: 20px; box-shadow: 0 16px 48px rgba(0,0,0,0.5); }
-  @media (max-width: 600px) { .gm-color-grid { grid-template-columns: repeat(2,1fr); } .gm-model-grid { grid-template-columns: repeat(2,1fr); } .gm-duo { grid-template-columns: 1fr; } }
-</style>
-  <script defer src="https://stats.ecms.my/script.js" data-website-id="4388ad13-4671-44e0-9a4c-24cfae469e49" data-host-url="https://stats.ecms.my"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%2334A853%22/></svg>">
+<script defer src="https://stats.ecms.my/script.js" data-website-id="4388ad13-4671-44e0-9a4c-24cfae469e49" data-host-url="https://stats.ecms.my"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');
+if(/[?&]shot=1/.test(location.search)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('static');})();
+</script>
+<link rel="stylesheet" href="asset/css/case.css">
 </head>
-<body>
+<body style="--tint:#FFD199">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.5z"/><path d="M9 9c0 3.5 2.5 6 6 6l1.2-1.6-2-1-1 .6c-1-.4-1.8-1.2-2.2-2.2l.6-1-1-2z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2-.5-2.5-1.5M12 6v2M12 16v2"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="scale" viewBox="0 0 24 24"><path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+</defs>
+</svg>
 
+<div id="bar"></div>
 <nav>
-  <a href="index.html" class="back">← Back to Portfolio</a>
-  <div class="nav-right">
-    <a href="case-study-golden-mask-zh.html" class="lang">中文</a>
-    <span class="tag">Case Study · 2021</span>
-  </div>
+  <a class="logo" href="index.html">Elson 子洺</a>
+  <div class="links"><a href="index.html#built">Built</a><a href="index.html#services">Services</a><a href="index.html#gallery">Gallery</a><a href="index.html#work">Work</a></div>
+  <a class="lang" href="case-study-golden-mask-zh.html">中文</a>
+  <a class="btn sm" href="#contact">Talk to me</a>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-blobs">
-    <div class="blob blob1"></div>
-    <div class="blob blob2"></div>
-    <div class="blob blob3"></div>
-  </div>
-  <div class="gm-logo-pill">
-    <img src="asset/golden mask/logo-profile-NEW.jpg" alt="Golden New Generation — brand emblem" onerror="this.style.display='none'">
-  </div>
-  <div class="hero-badge">⚡ Brand · E-commerce · Sales</div>
-  <h1>Golden<br><span class="accent">Mask</span></h1>
-  <p class="subtitle">Built a COVID mask brand from scratch in 3 weeks — RM200K peak monthly revenue, 50–100 agents, then a partner betrayal that took 4 years to unravel.</p>
-  <div class="hero-stats">
-    <div class="hero-stat">
-      <div class="num"><span class="counter" data-target="200" data-prefix="RM" data-suffix="K">RM200K</span></div>
-      <div class="label">Peak Monthly Revenue</div>
-    </div>
-    <div class="hero-stat">
-      <div class="num"><span class="counter" data-target="100" data-prefix="" data-suffix="+">100+</span></div>
-      <div class="label">Agents Recruited</div>
-    </div>
-    <div class="hero-stat">
-      <div class="num"><span class="counter" data-target="3" data-prefix="" data-suffix=" Wks">3 Wks</span></div>
-      <div class="label">To Full System Launch</div>
-    </div>
-  </div>
-  <div class="scroll-hint">
-    <div class="arrow"></div>
-    Scroll to read
-  </div>
-</section>
+<main id="top">
+<!--
+  CASE-STUDY TEMPLATE (copy this file for the other cases; shared styles: asset/css/case.css, behaviour: asset/js/case.js)
+  Per-case colour: <body style="--tint:#HEX"> (homepage tints: pink #FFB3C6, mint #A8F0C0, blue #A8D4F5, purple #C8AAFF, amber #FFD199).
+  Page order: .c-hero > section.c-sec (repeat, add .alt for white band) > section.c-band (results) > .c-cta > a.c-next > footer.c-foot
+  HERO       .c-back, .c-kick, .c-badge, h1.c-title (use .mask spans), p.c-tag, dl.c-meta (div>dt+dd), .c-metrics (div>.n[data-count data-prefix data-suffix]+b; --n sets columns), figure.c-cover (.contain = round logo; else cover photo)
+  SECTION    .c-grid > .c-label (sticky side label; .warn = red) + .c-body (h2, p, then blocks) ; .c-wide spans both columns
+  BLOCKS     ol.c-steps > li.c-step (.week, h4, p)  |  .c-cards > .c-card (.ic svg, h3, p)  |  .c-pyr > .t1-.t4  |  .c-callout (h3, p, ul.c-inc > li > .ic + p)
+             .c-lessons > .good/.bad (h4, ul)  |  blockquote.c-quote (p, optional cite)
+  IMAGES     figure.c-fig > img + figcaption (click opens lightbox; data-full on img = bigger file)
+             wrappers: .c-g2 / .c-g3 / .c-g4 (even grids), .c-mason (masonry columns, mixed ratios), .c-full (one wide image), .c-shot (phone/portrait, max 320px)
+  RESULTS    section.c-band > .wrap > .c-kick + .c-results (div>.n[data-count]+b)
+  Add class "rv" (and style="--d:1..4" to stagger) to anything that should fade in on scroll. No emoji: use <svg class="i"><use href="#name"/></svg> from the sprite above.
+-->
 
-<!-- CONTEXT -->
-<section class="section">
-  <div class="context-strip reveal">
-    <div class="context-item"><div class="ci-label">Year</div><div class="ci-val">2021</div></div>
-    <div class="context-item"><div class="ci-label">Duration</div><div class="ci-val">8–10 months</div></div>
-    <div class="context-item"><div class="ci-label">Company</div><div class="ci-val">Golden Quality Trading</div></div>
-    <div class="context-item"><div class="ci-label">Role</div><div class="ci-val">Brand + Tech + Sales</div></div>
-    <div class="context-item"><div class="ci-label">Team</div><div class="ci-val">3 partners</div></div>
-  </div>
-
-  <div class="section-label reveal">The Setup</div>
-  <h2 class="reveal">A market window. A bold bet. A race against time.</h2>
-  <p class="reveal">During COVID-19, I was working with my father's factory on mask wholesale — selling other brands. I learned the supply chain, the buyers, the pricing, the margins. By 2021, I understood this market better than most people. When a business contact invited me to co-found a premium mask brand, I said yes immediately.</p>
-  <p class="reveal">We established <strong>Golden Quality Trading</strong> and prepared to launch <strong>GOLDEN MASK</strong> — a high-end but affordable medical mask brand. The positioning: gold-quality reliability, accessible pricing. Three-layer and four-layer masks at RM20–30 per box.</p>
-</section>
-
-<div class="divider"></div>
-
-<!-- SPEED BUILD -->
-<section class="section">
-  <div class="section-label reveal">The Build</div>
-  <h2 class="reveal">3 weeks. Complete brand + e-commerce + agent system. Solo.</h2>
-  <p class="reveal">There was no time to be slow. The market window was open and competition was already flooding in. I had to build everything — alone — as fast as humanly possible.</p>
-
-  <div class="build-timeline reveal" id="timeline1">
-    <div class="build-step stagger">
-      <div class="week">Week 1</div>
-      <h4>Brand Identity & Visual System</h4>
-      <p>Designed the GOLDEN MASK logo, packaging, and complete visual identity. Gold colour palette + premium aesthetic that stood out in a sea of generic medical masks.</p>
-    </div>
-    <div class="build-step stagger">
-      <div class="week">Week 2</div>
-      <h4>WordPress E-commerce + Agent Portal</h4>
-      <p>Built the entire site from scratch — product pages, checkout flow, and a custom multi-tier agent system. Agents could sign up, track their tier, place orders, and view profit margins automatically.</p>
-    </div>
-    <div class="build-step stagger">
-      <div class="week">Week 3</div>
-      <h4>Sales Channel Launch</h4>
-      <p>Opened agent recruitment, set pricing tiers, began outreach. Used my existing contacts from the wholesale days. Word-of-mouth spread fast — people could see the brand looked premium and the numbers made sense.</p>
+<header class="c-hero">
+  <div class="wrap">
+    <a class="c-back rv" href="index.html#work"><svg class="i"><use href="#arrow"/></svg>Back to Portfolio</a>
+    <p class="c-kick rv">Case Study · 2021</p>
+    <div class="c-badge rv">Brand · E-commerce · Sales</div>
+    <h1 class="c-title" aria-label="Golden Mask"><span class="mask hm"><span>Golden</span></span><span class="mask hm" style="--d:1"><span><em>Mask</em></span></span></h1>
+    <p class="c-tag rv">Built a COVID mask brand from scratch in 3 weeks — RM200K peak monthly revenue, 50–100 agents, then a partner betrayal that took 4 years to unravel.</p>
+    <dl class="c-meta rv">
+      <div><dt>Year</dt><dd>2021</dd></div>
+      <div><dt>Duration</dt><dd>8–10 months</dd></div>
+      <div><dt>Company</dt><dd>Golden Quality Trading</dd></div>
+      <div><dt>Role</dt><dd>Brand + Tech + Sales</dd></div>
+      <div><dt>Team</dt><dd>3 partners</dd></div>
+    </dl>
+    <div class="c-metrics rv">
+      <div><div class="n"><span data-count="200" data-prefix="RM" data-suffix="K">RM200K</span></div><b>Peak Monthly Revenue</b></div>
+      <div><div class="n"><span data-count="100" data-suffix="+">100+</span></div><b>Agents Recruited</b></div>
+      <div><div class="n"><span data-count="3" data-suffix=" Wks">3 Wks</span></div><b>To Full System Launch</b></div>
     </div>
   </div>
+  <figure class="c-cover contain"><img src="asset/golden mask/logo-profile-NEW.jpg" alt="Golden New Generation — brand emblem" width="570" height="579" fetchpriority="high" onerror="this.closest('figure').hidden=true"></figure>
+</header>
 
-  <div class="card-grid" style="margin-top:2rem;">
-    <div class="card stagger">
-      <h3>🏆 Why WordPress Was Smart</h3>
-      <p>Not custom dev — fast, flexible, low cost. The agent tier system was built using existing plugins, customised to auto-calculate profit splits. The whole stack was up before competitors could even brief an agency.</p>
-    </div>
-    <div class="card stagger">
-      <h3>💡 The Pricing Strategy</h3>
-      <p>RM20–30/box hit the sweet spot — high enough to signal quality, low enough to be accessible. Agents could earn meaningful margins at scale, which made recruitment organic.</p>
+<section class="c-sec">
+  <div class="wrap c-grid">
+    <div class="c-label rv">The Setup</div>
+    <div class="c-body">
+      <h2 class="rv">A market window. A bold bet. A race against time.</h2>
+      <p class="rv">During COVID-19, I was working with my father's factory on mask wholesale — selling other brands. I learned the supply chain, the buyers, the pricing, the margins. By 2021, I understood this market better than most people. When a business contact invited me to co-found a premium mask brand, I said yes immediately.</p>
+      <p class="rv">We established <strong>Golden Quality Trading</strong> and prepared to launch <strong>GOLDEN MASK</strong> — a high-end but affordable medical mask brand. The positioning: gold-quality reliability, accessible pricing. Three-layer and four-layer masks at RM20–30 per box.</p>
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="section-label reveal">Brand Photography</div>
-  <h2 class="reveal">Premium masks deserve premium visuals.</h2>
-  <p class="reveal">Every SKU was shot and designed to match the gold-standard brand promise. Clean product photography + colour variant sheets that made agents proud to share, and customers confident to buy.</p>
-  <div class="gm-catalog reveal">
-    <img src="asset/golden mask/Shooting&design/1.png" alt="Golden Mask — full KF94 & KF99 product range overview" onerror="this.style.display='none'">
-  </div>
-  <div class="gm-color-grid stagger">
-    <img src="asset/golden mask/Shooting&design/6.png" alt="KF99 Morandi Hunter Green" onerror="this.style.display='none'">
-    <img src="asset/golden mask/Shooting&design/8.png" alt="KF99 Morandi Pure White" onerror="this.style.display='none'">
-    <img src="asset/golden mask/Shooting&design/9.png" alt="KF99 Moonlight Yellow" onerror="this.style.display='none'">
-    <img src="asset/golden mask/Shooting&design/10.png" alt="KF99 Twilight Green" onerror="this.style.display='none'">
-    <img src="asset/golden mask/Shooting&design/11.png" alt="KF99 Cool Grey" onerror="this.style.display='none'">
-    <img src="asset/golden mask/Shooting&design/12.png" alt="KF99 Dream Blue" onerror="this.style.display='none'">
-    <img src="asset/golden mask/Shooting&design/13.png" alt="KF99 Caramel Orange" onerror="this.style.display='none'">
-    <img src="asset/golden mask/Shooting&design/19.png" alt="Premium surgical mask — blue" onerror="this.style.display='none'">
-  </div>
-  <div class="gm-duo stagger">
-    <img src="asset/golden mask/Shooting&design/20.png" alt="Premium surgical mask — pink" onerror="this.style.display='none'">
-    <img src="asset/golden mask/Shooting&design/21.png" alt="Premium surgical mask — gold" onerror="this.style.display='none'">
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- AGENT SYSTEM -->
-<section class="section">
-  <div class="section-label reveal">The Agent System</div>
-  <h2 class="reveal">50–100 agents. No sales team. Just a well-designed system.</h2>
-  <p class="reveal">The agent pyramid wasn't just a structure — it was an incentive machine. Each tier unlocked better pricing and higher margins. Agents were motivated to recruit sub-agents. The system grew itself.</p>
-
-  <div class="pyramid fade" id="pyramid1" style="max-width:500px; margin: 2rem auto;">
-    <div class="pyramid-tier" style="width:40%; background:#FCD34D; color:#1a1500;">
-      <span>Top Agents (Elite Tier)</span>
-    </div>
-    <div class="pyramid-tier" style="width:60%; background:#F59E0B; color:#1a1500;">
-      <span>Mid-Tier Agents</span>
-    </div>
-    <div class="pyramid-tier" style="width:80%; background:#D97706; color:#f5f0e8;">
-      <span>Base Agents</span>
-    </div>
-    <div class="pyramid-tier" style="width:100%; background:#B45309; color:#f5f0e8;">
-      <span>Direct Consumers</span>
-    </div>
-  </div>
-
-  <div class="results-grid reveal">
-    <div class="result-card">
-      <div class="r-num"><span class="counter2" data-target="60" data-prefix="RM" data-suffix="K+">RM60K+</span></div>
-      <div class="r-label">Month 1 Revenue</div>
-    </div>
-    <div class="result-card">
-      <div class="r-num"><span class="counter2" data-target="200" data-prefix="RM" data-suffix="K">RM200K</span></div>
-      <div class="r-label">Peak Monthly Revenue</div>
-    </div>
-    <div class="result-card">
-      <div class="r-num"><span class="counter2" data-target="100" data-prefix="" data-suffix="">~100</span></div>
-      <div class="r-label">Active Agents</div>
-    </div>
-    <div class="result-card">
-      <div class="r-num"><span class="counter2" data-target="8" data-prefix="" data-suffix=" Mo">8 Mo</span></div>
-      <div class="r-label">Until Collapse</div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-label reveal">Campaign Shooting</div>
-  <h2 class="reveal">Models, locations, and a brand that looked the part.</h2>
-  <p class="reveal">To compete in a saturated mask market, we invested in professional model shoots — giving the brand a lifestyle identity that went well beyond competitors still using product-only stock photos.</p>
-  <div class="gm-model-grid stagger">
-    <img src="asset/golden mask/Shooting&design/3.png" alt="Model wearing Golden Mask Slim Face at luxury mall" onerror="this.style.display='none'">
-    <img src="asset/golden mask/Shooting&design/4.png" alt="Close-up model shot — Slim Face mask" onerror="this.style.display='none'">
-    <img src="asset/golden mask/Shooting&design/5.png" alt="Two models wearing Golden Mask in luxury setting" onerror="this.style.display='none'">
-    <img src="asset/golden mask/Shooting&design/7.png" alt="Male model holding KF99 gold box" onerror="this.style.display='none'">
-    <img src="asset/golden mask/Shooting&design/14.png" alt="Female model wearing Twilight Green mask, holding gold box" onerror="this.style.display='none'">
-    <img src="asset/golden mask/Shooting&design/16.png" alt="Campaign trio — formal studio shoot" onerror="this.style.display='none'">
-  </div>
-  <div class="gm-banner reveal">
-    <img src="asset/golden mask/Shooting&design/17.png" alt="New Arrival KF94 campaign banner — 3 models" onerror="this.style.display='none'">
-  </div>
-  <div class="gm-banner reveal" style="margin-top:12px">
-    <img src="asset/golden mask/Shooting&design/18.png" alt="Morandi Series New Arrival — couple campaign" onerror="this.style.display='none'">
-  </div>
-  <div class="gm-fb-strip reveal">
-    <img src="asset/golden mask/Shooting&design/25.png" alt="Golden Malaysia Facebook page — 1,836 followers" onerror="this.style.display='none'">
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- BETRAYAL -->
-<section class="section">
-  <div class="section-label reveal" style="background:rgba(239,68,68,0.1); border-color:rgba(239,68,68,0.3); color:var(--red);">The Turning Point</div>
-  <h2 class="reveal">I built the brand. He stole it.</h2>
-
-  <div class="betrayal-card reveal">
-    <h3>⚠ What I Discovered</h3>
-    <p style="color: var(--text-muted);">Around month 8–10, I started noticing things didn't add up. Then the full picture emerged.</p>
-    <div class="betrayal-steps">
-      <div class="betrayal-step stagger">
-        <div class="icon">🕵️</div>
-        <div class="text"><strong>Secret operations:</strong> The majority shareholder was manufacturing and selling masks under the GOLDEN MASK brand name — without telling the other partners, without sharing profits.</div>
-      </div>
-      <div class="betrayal-step stagger">
-        <div class="icon">📊</div>
-        <div class="text"><strong>Accounting black hole:</strong> Company accounts showed clear discrepancies. We hired an accountant to audit. The numbers didn't reconcile. Hundreds of thousands in transactions couldn't be explained.</div>
-      </div>
-      <div class="betrayal-step stagger">
-        <div class="icon">⚖️</div>
-        <div class="text"><strong>4-year lawsuit:</strong> We engaged lawyers and sued. The case dragged from 2021 to 2025. In 2025, I made the decision to drop the case — the legal costs and time no longer justified the outcome.</div>
+<section class="c-sec alt">
+  <div class="wrap c-grid">
+    <div class="c-label rv">The Build</div>
+    <div class="c-body">
+      <h2 class="rv">3 weeks. Complete brand + e-commerce + agent system. Solo.</h2>
+      <p class="rv">There was no time to be slow. The market window was open and competition was already flooding in. I had to build everything — alone — as fast as humanly possible.</p>
+      <ol class="c-steps c-block rv">
+        <li class="c-step">
+          <div class="week">Week 1</div>
+          <h4>Brand Identity &amp; Visual System</h4>
+          <p>Designed the GOLDEN MASK logo, packaging, and complete visual identity. Gold colour palette + premium aesthetic that stood out in a sea of generic medical masks.</p>
+        </li>
+        <li class="c-step">
+          <div class="week">Week 2</div>
+          <h4>WordPress E-commerce + Agent Portal</h4>
+          <p>Built the entire site from scratch — product pages, checkout flow, and a custom multi-tier agent system. Agents could sign up, track their tier, place orders, and view profit margins automatically.</p>
+        </li>
+        <li class="c-step">
+          <div class="week">Week 3</div>
+          <h4>Sales Channel Launch</h4>
+          <p>Opened agent recruitment, set pricing tiers, began outreach. Used my existing contacts from the wholesale days. Word-of-mouth spread fast — people could see the brand looked premium and the numbers made sense.</p>
+        </li>
+      </ol>
+      <div class="c-cards c-block">
+        <div class="c-card rv">
+          <div class="ic"><svg class="i"><use href="#trophy"/></svg></div>
+          <h3>Why WordPress Was Smart</h3>
+          <p>Not custom dev — fast, flexible, low cost. The agent tier system was built using existing plugins, customised to auto-calculate profit splits. The whole stack was up before competitors could even brief an agency.</p>
+        </div>
+        <div class="c-card rv" style="--d:1">
+          <div class="ic"><svg class="i"><use href="#coin"/></svg></div>
+          <h3>The Pricing Strategy</h3>
+          <p>RM20–30/box hit the sweet spot — high enough to signal quality, low enough to be accessible. Agents could earn meaningful margins at scale, which made recruitment organic.</p>
+        </div>
       </div>
     </div>
   </div>
-
-  <p class="reveal">He used the brand I designed, the system I built, the reputation I cultivated — to run a parallel business that never showed up in our shared accounts. The brand was real. The partnership wasn't.</p>
 </section>
 
-<div class="divider"></div>
-
-<!-- LESSONS -->
-<section class="section">
-  <div class="section-label reveal">What I Learned</div>
-  <h2 class="reveal">The brand was built right. The partnership was built wrong.</h2>
-  <p class="reveal">In 3 weeks I had a fully operational brand, e-commerce, and agent system. In 3 months I had RM200K monthly revenue. But the company dissolved because of something no amount of execution skill can protect you from — a partner who operates in bad faith without proper legal frameworks to stop them.</p>
-
-  <div class="lesson-row">
-    <div class="lesson-col good reveal">
-      <h4>✓ What Worked</h4>
-      <div class="lesson-item"><div class="dot"></div> Identified and captured a real market window at the right moment</div>
-      <div class="lesson-item"><div class="dot"></div> Clear brand positioning: premium feel, accessible price</div>
-      <div class="lesson-item"><div class="dot"></div> WordPress agent system — fast, scalable, low-cost</div>
-      <div class="lesson-item"><div class="dot"></div> Month 1 revenue RM60–100K exceeded all expectations</div>
-      <div class="lesson-item"><div class="dot"></div> Agent incentive design drove organic network growth</div>
+<section class="c-sec">
+  <div class="wrap c-grid">
+    <div class="c-label rv">Brand Photography</div>
+    <div class="c-body">
+      <h2 class="rv">Premium masks deserve premium visuals.</h2>
+      <p class="rv">Every SKU was shot and designed to match the gold-standard brand promise. Clean product photography + colour variant sheets that made agents proud to share, and customers confident to buy.</p>
+      <figure class="c-fig c-full rv"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/1.png" alt="Golden Mask — full KF94 &amp; KF99 product range overview" width="600" height="600" onerror="this.closest('figure').hidden=true"><figcaption>Golden Mask — full KF94 &amp; KF99 product range overview</figcaption></figure>
+      <div class="c-g4">
+        <figure class="c-fig rv"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/6.png" alt="KF99 Morandi Hunter Green" onerror="this.closest('figure').hidden=true"><figcaption>KF99 Morandi Hunter Green</figcaption></figure>
+        <figure class="c-fig rv" style="--d:1"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/8.png" alt="KF99 Morandi Pure White" onerror="this.closest('figure').hidden=true"><figcaption>KF99 Morandi Pure White</figcaption></figure>
+        <figure class="c-fig rv" style="--d:2"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/9.png" alt="KF99 Moonlight Yellow" onerror="this.closest('figure').hidden=true"><figcaption>KF99 Moonlight Yellow</figcaption></figure>
+        <figure class="c-fig rv" style="--d:3"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/10.png" alt="KF99 Twilight Green" onerror="this.closest('figure').hidden=true"><figcaption>KF99 Twilight Green</figcaption></figure>
+        <figure class="c-fig rv"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/11.png" alt="KF99 Cool Grey" onerror="this.closest('figure').hidden=true"><figcaption>KF99 Cool Grey</figcaption></figure>
+        <figure class="c-fig rv" style="--d:1"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/12.png" alt="KF99 Dream Blue" onerror="this.closest('figure').hidden=true"><figcaption>KF99 Dream Blue</figcaption></figure>
+        <figure class="c-fig rv" style="--d:2"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/13.png" alt="KF99 Caramel Orange" onerror="this.closest('figure').hidden=true"><figcaption>KF99 Caramel Orange</figcaption></figure>
+        <figure class="c-fig rv" style="--d:3"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/19.png" alt="Premium surgical mask — blue" onerror="this.closest('figure').hidden=true"><figcaption>Premium surgical mask — blue</figcaption></figure>
+      </div>
+      <div class="c-g2">
+        <figure class="c-fig rv"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/20.png" alt="Premium surgical mask — pink" onerror="this.closest('figure').hidden=true"><figcaption>Premium surgical mask — pink</figcaption></figure>
+        <figure class="c-fig rv" style="--d:1"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/21.png" alt="Premium surgical mask — gold" onerror="this.closest('figure').hidden=true"><figcaption>Premium surgical mask — gold</figcaption></figure>
+      </div>
     </div>
-    <div class="lesson-col bad reveal">
-      <h4>✗ What Failed</h4>
-      <div class="lesson-item"><div class="dot"></div> No binding partner agreement — only verbal commitments</div>
-      <div class="lesson-item"><div class="dot"></div> No monthly financial transparency mechanism</div>
-      <div class="lesson-item"><div class="dot"></div> All critical systems ran through one person (me)</div>
-      <div class="lesson-item"><div class="dot"></div> Missed early signals of partner misconduct</div>
-      <div class="lesson-item"><div class="dot"></div> Chose litigation — which is almost always a loss even when you win</div>
-    </div>
-  </div>
-
-  <div class="takeaway reveal">
-    <p>"Even if you're the smartest person in the room, 33% ownership with no legal safeguards means someone else controls your work. The brand lives or dies not by your skill — but by whether you can trust the people who hold the keys."</p>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <p style="margin-bottom:0.5rem;">← <a href="index.html">Back to all cases</a></p>
-  <p>Elson 子洺 · Brand & Content Strategist · Malaysia</p>
+<section class="c-sec alt">
+  <div class="wrap c-grid">
+    <div class="c-label rv">The Agent System</div>
+    <div class="c-body">
+      <h2 class="rv">50–100 agents. No sales team. Just a well-designed system.</h2>
+      <p class="rv">The agent pyramid wasn't just a structure — it was an incentive machine. Each tier unlocked better pricing and higher margins. Agents were motivated to recruit sub-agents. The system grew itself.</p>
+      <div class="c-pyr rv" id="pyramid1">
+        <div class="t t1"><span>Top Agents (Elite Tier)</span></div>
+        <div class="t t2"><span>Mid-Tier Agents</span></div>
+        <div class="t t3"><span>Base Agents</span></div>
+        <div class="t t4"><span>Direct Consumers</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="c-band">
+  <div class="wrap">
+    <div class="c-kick rv">Results</div>
+    <div class="c-results rv">
+      <div><div class="n"><span data-count="60" data-prefix="RM" data-suffix="K+">RM60K+</span></div><b>Month 1 Revenue</b></div>
+      <div><div class="n"><span data-count="200" data-prefix="RM" data-suffix="K">RM200K</span></div><b>Peak Monthly Revenue</b></div>
+      <div><div class="n"><span data-count="100" data-prefix="~">~100</span></div><b>Active Agents</b></div>
+      <div><div class="n"><span data-count="8" data-suffix=" Mo">8 Mo</span></div><b>Until Collapse</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="c-sec">
+  <div class="wrap c-grid">
+    <div class="c-label rv">Campaign Shooting</div>
+    <div class="c-body">
+      <h2 class="rv">Models, locations, and a brand that looked the part.</h2>
+      <p class="rv">To compete in a saturated mask market, we invested in professional model shoots — giving the brand a lifestyle identity that went well beyond competitors still using product-only stock photos.</p>
+      <div class="c-mason">
+        <figure class="c-fig rv"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/3.png" alt="Model wearing Golden Mask Slim Face at luxury mall" width="600" height="600" onerror="this.closest('figure').hidden=true"><figcaption>Model wearing Golden Mask Slim Face at luxury mall</figcaption></figure>
+        <figure class="c-fig rv" style="--d:1"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/4.png" alt="Close-up model shot — Slim Face mask" width="600" height="600" onerror="this.closest('figure').hidden=true"><figcaption>Close-up model shot — Slim Face mask</figcaption></figure>
+        <figure class="c-fig rv" style="--d:2"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/5.png" alt="Two models wearing Golden Mask in luxury setting" width="600" height="600" onerror="this.closest('figure').hidden=true"><figcaption>Two models wearing Golden Mask in luxury setting</figcaption></figure>
+        <figure class="c-fig rv"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/7.png" alt="Male model holding KF99 gold box" width="600" height="600" onerror="this.closest('figure').hidden=true"><figcaption>Male model holding KF99 gold box</figcaption></figure>
+        <figure class="c-fig rv" style="--d:1"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/14.png" alt="Female model wearing Twilight Green mask, holding gold box" width="600" height="600" onerror="this.closest('figure').hidden=true"><figcaption>Female model wearing Twilight Green mask, holding gold box</figcaption></figure>
+        <figure class="c-fig rv" style="--d:2"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/16.png" alt="Campaign trio — formal studio shoot" width="400" height="600" onerror="this.closest('figure').hidden=true"><figcaption>Campaign trio — formal studio shoot</figcaption></figure>
+      </div>
+      <figure class="c-fig c-full rv"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/17.png" alt="New Arrival KF94 campaign banner — 3 models" width="500" height="250" onerror="this.closest('figure').hidden=true"><figcaption>New Arrival KF94 campaign banner — 3 models</figcaption></figure>
+      <figure class="c-fig c-full rv"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/18.png" alt="Morandi Series New Arrival — couple campaign" width="500" height="250" onerror="this.closest('figure').hidden=true"><figcaption>Morandi Series New Arrival — couple campaign</figcaption></figure>
+      <figure class="c-fig c-shot rv"><img loading="lazy" decoding="async" src="asset/golden mask/Shooting&design/25.png" alt="Golden Malaysia Facebook page — 1,836 followers" onerror="this.closest('figure').hidden=true"><figcaption>Golden Malaysia Facebook page — 1,836 followers</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="c-sec alt">
+  <div class="wrap c-grid">
+    <div class="c-label warn rv">The Turning Point</div>
+    <div class="c-body">
+      <h2 class="rv">I built the brand. He stole it.</h2>
+      <div class="c-callout rv">
+        <h3><svg class="i"><use href="#alert"/></svg>What I Discovered</h3>
+        <p>Around month 8–10, I started noticing things didn't add up. Then the full picture emerged.</p>
+        <ul class="c-inc">
+          <li><div class="ic"><svg class="i"><use href="#eye"/></svg></div><p><strong>Secret operations:</strong> The majority shareholder was manufacturing and selling masks under the GOLDEN MASK brand name — without telling the other partners, without sharing profits.</p></li>
+          <li><div class="ic"><svg class="i"><use href="#bars"/></svg></div><p><strong>Accounting black hole:</strong> Company accounts showed clear discrepancies. We hired an accountant to audit. The numbers didn't reconcile. Hundreds of thousands in transactions couldn't be explained.</p></li>
+          <li><div class="ic"><svg class="i"><use href="#scale"/></svg></div><p><strong>4-year lawsuit:</strong> We engaged lawyers and sued. The case dragged from 2021 to 2025. In 2025, I made the decision to drop the case — the legal costs and time no longer justified the outcome.</p></li>
+        </ul>
+      </div>
+      <p class="rv c-block">He used the brand I designed, the system I built, the reputation I cultivated — to run a parallel business that never showed up in our shared accounts. The brand was real. The partnership wasn't.</p>
+    </div>
+  </div>
+</section>
+
+<section class="c-sec">
+  <div class="wrap c-grid">
+    <div class="c-label rv">What I Learned</div>
+    <div class="c-body">
+      <h2 class="rv">The brand was built right. The partnership was built wrong.</h2>
+      <p class="rv">In 3 weeks I had a fully operational brand, e-commerce, and agent system. In 3 months I had RM200K monthly revenue. But the company dissolved because of something no amount of execution skill can protect you from — a partner who operates in bad faith without proper legal frameworks to stop them.</p>
+      <div class="c-lessons">
+        <div class="good rv">
+          <h4><svg class="i"><use href="#check"/></svg>What Worked</h4>
+          <ul>
+            <li>Identified and captured a real market window at the right moment</li>
+            <li>Clear brand positioning: premium feel, accessible price</li>
+            <li>WordPress agent system — fast, scalable, low-cost</li>
+            <li>Month 1 revenue RM60–100K exceeded all expectations</li>
+            <li>Agent incentive design drove organic network growth</li>
+          </ul>
+        </div>
+        <div class="bad rv" style="--d:1">
+          <h4><svg class="i"><use href="#x"/></svg>What Failed</h4>
+          <ul>
+            <li>No binding partner agreement — only verbal commitments</li>
+            <li>No monthly financial transparency mechanism</li>
+            <li>All critical systems ran through one person (me)</li>
+            <li>Missed early signals of partner misconduct</li>
+            <li>Chose litigation — which is almost always a loss even when you win</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <blockquote class="c-quote c-wide rv">
+      <p>"Even if you're the smartest person in the room, 33% ownership with no legal safeguards means someone else controls your work. The brand lives or dies not by your skill — but by whether you can trust the people who hold the keys."</p>
+    </blockquote>
+  </div>
+</section>
+
+<section class="c-cta" id="contact">
+  <div class="wrap">
+    <div class="eyebrow rv">Let's talk</div>
+    <h2><span class="mask rv"><span>Tell me where</span></span><span class="mask rv" style="--d:1"><span>it <em>hurts.</em></span></span></h2>
+    <p class="lead rv">Send me a message. We start with a diagnosis, then decide together what is worth building.</p>
+    <div class="ctas rv">
+      <a class="btn" href="https://wa.me/60126824349" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>WhatsApp +60 12-682 4349</a>
+      <a class="btn ghost" href="services.html#ai-systems">Services &amp; pricing <svg class="i"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="c-next" href="case-study-fuan-kang.html">
+  <div class="wrap">
+    <div><small>Next case</small><b>福安康食品</b><span class="d">Ran an entire CNY food brand. Every function, solo.</span></div>
+    <span class="go" aria-hidden="true"><svg class="i"><use href="#arrow"/></svg></span>
+  </div>
+</a>
+<footer class="c-foot">
+  <div class="wrap">
+    <span>&copy; 2026 Elson 子洺 · Brand &amp; Content Strategist · Malaysia</span>
+    <span>← <a href="index.html#work">Back to all cases</a></span>
+  </div>
 </footer>
-
-<script>
-  // IntersectionObserver for .reveal / .reveal-r / .stagger / .fade
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal, .reveal-r, .stagger, .fade').forEach(el => obs.observe(el));
-
-  // Timeline animation
-  const timelineObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('animated');
-        timelineObs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.2 });
-  document.querySelectorAll('.build-timeline').forEach(el => timelineObs.observe(el));
-
-  // Counter animation helper
-  function animateCounter(el) {
-    if (el.dataset.done) return;
-    el.dataset.done = '1';
-    const target = parseInt(el.dataset.target);
-    const prefix = el.dataset.prefix || '';
-    const suffix = el.dataset.suffix || '';
-    const duration = 1600;
-    const start = performance.now();
-    function step(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const ease = 1 - Math.pow(1 - progress, 3);
-      const val = Math.round(ease * target);
-      el.textContent = prefix + val + suffix;
-      if (progress < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  const counterObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('.counter, .counter2').forEach(animateCounter);
-        counterObs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.3 });
-  document.querySelectorAll('.hero-stats, .results-grid').forEach(el => counterObs.observe(el));
-</script>
-<script>
-/* Remember language choice site-wide */
-document.addEventListener('click', function(e) {
-  var a = e.target.closest('a.lang, a.nav-lang');
-  if (!a) return;
-  try {
-    var zh = /-zh\.html|portfolio-zh/.test(a.getAttribute('href') || '');
-    localStorage.setItem('elson-lang', zh ? 'zh' : 'en');
-    sessionStorage.setItem('lang-no-redirect', '1');
-  } catch(_) {}
-});
-</script>
+<script src="asset/js/case.js"></script>
 </body>
 </html>

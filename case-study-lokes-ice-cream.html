@@ -1,813 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Lokes Ice Cream — Case Study</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lokes Ice Cream · Case Study</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%2334A853%22/></svg>">
+<script defer src="https://stats.ecms.my/script.js" data-website-id="4388ad13-4671-44e0-9a4c-24cfae469e49" data-host-url="https://stats.ecms.my"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');
+if(/[?&]shot=1/.test(location.search)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('static');})();
+</script>
+<link rel="stylesheet" href="asset/css/case.css">
 <style>
-  :root {
-    --green: #4CAF50;
-    --green-dark: #388E3C;
-    --green-soft: #E8F5E9;
-    --orange: #FF8A65;
-    --orange-dark: #D84315;
-    --orange-soft: #FFF3EE;
-    --orange-mid: #FFE0CC;
-    --cream: #FBF8F3;
-    --peach: #FFE4D1;
-    --ink: #1A1F1B;
-    --ink-soft: #4A524C;
-    --muted: #8A938D;
-    --line: #E8EAE7;
-    --bg: #FDFCFA;
-    --radius: 20px;
-    --radius-lg: 28px;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 32px; }
-
-  /* NAV */
-  nav {
-    position: sticky;
-    top: 0;
-    background: rgba(253,252,250,0.88);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line);
-    z-index: 100;
-    padding: 18px 0;
-  }
-  .nav-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 32px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .logo {
-    font-family: 'Fraunces', serif;
-    font-weight: 700;
-    font-size: 20px;
-    letter-spacing: -0.02em;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    color: var(--ink);
-  }
-  .logo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
-  .back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink-soft);
-    text-decoration: none;
-    padding: 8px 16px;
-    border: 1.5px solid var(--line);
-    border-radius: 100px;
-    transition: all .2s;
-  }
-  .back-btn:hover { border-color: var(--orange); color: var(--orange-dark); }
-  .back-btn svg { transition: transform .2s; }
-  .back-btn:hover svg { transform: translateX(-3px); }
-  .lang-switch {
-    display: inline-flex; align-items: center; font-size: 12px; font-weight: 600;
-    color: var(--ink-soft); text-decoration: none; padding: 6px 14px;
-    border: 1.5px solid var(--line); border-radius: 100px; transition: all .2s; letter-spacing: 0.05em;
-  }
-  .lang-switch:hover { border-color: var(--orange); color: var(--orange-dark); }
-  .nav-right-wrap { display: flex; align-items: center; gap: 10px; }
-
-  /* HERO */
-  .hero {
-    padding: 80px 0 64px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    top: -80px; right: -80px;
-    width: 400px; height: 400px;
-    background: var(--orange-soft);
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.8;
-    z-index: 0;
-  }
-  .hero::after {
-    content: "";
-    position: absolute;
-    bottom: -60px; left: -60px;
-    width: 260px; height: 260px;
-    background: var(--peach);
-    border-radius: 50%;
-    filter: blur(60px);
-    opacity: 0.5;
-    z-index: 0;
-  }
-  .hero-inner { position: relative; z-index: 1; }
-
-  .tag-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 28px;
-  }
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 14px;
-    background: var(--orange-soft);
-    color: var(--orange-dark);
-    border-radius: 100px;
-    font-size: 13px;
-    font-weight: 600;
-  }
-  .tag.outline {
-    background: transparent;
-    border: 1.5px solid var(--line);
-    color: var(--ink-soft);
-  }
-
-  .hero h1 {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(36px, 6vw, 64px);
-    line-height: 1.08;
-    letter-spacing: -0.025em;
-    font-weight: 600;
-    margin-bottom: 20px;
-  }
-  .hero h1 em {
-    font-style: italic;
-    color: var(--orange);
-  }
-
-  .hero-meta {
-    font-size: 17px;
-    color: var(--ink-soft);
-    max-width: 600px;
-    line-height: 1.65;
-  }
-
-  .hero-divider {
-    height: 1px;
-    background: var(--line);
-    margin: 48px 0;
-  }
-
-  /* SECTION LABEL */
-  .section-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--orange-dark);
-    margin-bottom: 20px;
-  }
-  .section-label::before {
-    content: "";
-    width: 20px;
-    height: 2px;
-    background: var(--orange);
-    border-radius: 2px;
-  }
-
-  section { padding: 64px 0; border-top: 1px solid var(--line); }
-
-  .section-h2 {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin-bottom: 20px;
-  }
-
-  .section-body {
-    font-size: 17px;
-    color: var(--ink-soft);
-    line-height: 1.75;
-    max-width: 640px;
-  }
-  .section-body strong { color: var(--ink); font-weight: 600; }
-
-  /* CHALLENGE CARD */
-  .challenge-card {
-    margin-top: 36px;
-    background: var(--cream);
-    border-radius: var(--radius-lg);
-    padding: 36px 40px;
-    border-left: 4px solid var(--orange);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .challenge-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    font-size: 16px;
-    color: var(--ink-soft);
-  }
-  .challenge-item strong { color: var(--ink); font-weight: 600; }
-  .challenge-icon {
-    width: 32px;
-    height: 32px;
-    background: white;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    flex-shrink: 0;
-    margin-top: 2px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
-  }
-
-  /* BRAND PILLARS */
-  .pillars-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 40px;
-  }
-  @media (max-width: 600px) {
-    .pillars-grid { grid-template-columns: 1fr; }
-  }
-  .pillar {
-    background: white;
-    border: 1.5px solid var(--line);
-    border-radius: var(--radius);
-    padding: 28px 24px;
-    transition: border-color .2s, transform .2s;
-  }
-  .pillar:hover { border-color: var(--orange); transform: translateY(-3px); }
-  .pillar-icon {
-    font-size: 28px;
-    margin-bottom: 14px;
-  }
-  .pillar h3 {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .pillar p {
-    font-size: 14px;
-    color: var(--ink-soft);
-    line-height: 1.6;
-  }
-
-  /* TIMELINE */
-  .timeline {
-    margin-top: 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    position: relative;
-  }
-  .timeline::before {
-    content: "";
-    position: absolute;
-    left: 19px;
-    top: 20px;
-    bottom: 20px;
-    width: 2px;
-    background: var(--line);
-    border-radius: 2px;
-  }
-
-  .tl-step {
-    display: flex;
-    gap: 24px;
-    align-items: flex-start;
-    padding: 16px 0;
-  }
-  .tl-dot {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: white;
-    border: 2px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-    z-index: 1;
-    position: relative;
-    transition: border-color .2s;
-  }
-  .tl-step:hover .tl-dot { border-color: var(--orange); }
-  .tl-content { padding-top: 8px; }
-  .tl-content h3 {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .tl-content p {
-    font-size: 14px;
-    color: var(--ink-soft);
-    line-height: 1.6;
-  }
-
-  /* RESULTS */
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    margin-top: 40px;
-  }
-  @media (max-width: 560px) {
-    .stats-grid { grid-template-columns: 1fr; }
-  }
-
-  .stat-box {
-    background: white;
-    border: 1.5px solid var(--line);
-    border-radius: var(--radius);
-    padding: 32px 28px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color .25s, transform .25s;
-  }
-  .stat-box:hover {
-    border-color: var(--orange);
-    transform: translateY(-3px);
-  }
-  .stat-box::after {
-    content: "";
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--orange);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform .3s ease;
-    border-radius: 0 0 var(--radius) var(--radius);
-  }
-  .stat-box:hover::after { transform: scaleX(1); }
-
-  .stat-num {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(44px, 7vw, 64px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    color: var(--ink);
-    margin-bottom: 8px;
-  }
-  .stat-num .accent { color: var(--orange); }
-  .stat-label {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 6px;
-  }
-  .stat-desc {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-
-  /* QUOTE BANNER */
-  .quote-banner {
-    margin-top: 32px;
-    background: linear-gradient(135deg, #FFB088 0%, #FF8A65 100%);
-    color: white;
-    border-radius: var(--radius-lg);
-    padding: 36px 40px;
-    position: relative;
-    overflow: hidden;
-  }
-  .quote-banner::before {
-    content: "🍦";
-    font-size: 100px;
-    position: absolute;
-    right: 0px; top: -10px;
-    opacity: 0.12;
-    line-height: 1;
-  }
-  .quote-banner p {
-    font-size: 20px;
-    font-weight: 500;
-    color: white;
-    line-height: 1.65;
-    max-width: 560px;
-    font-style: italic;
-    margin-bottom: 16px;
-  }
-  .quote-banner .source {
-    font-size: 14px;
-    color: rgba(255,255,255,0.75);
-    font-style: normal;
-    font-weight: 600;
-  }
-
-  /* LEARNINGS */
-  .learnings-list {
-    margin-top: 36px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .learning-item {
-    display: flex;
-    gap: 18px;
-    align-items: flex-start;
-    padding: 24px 28px;
-    background: white;
-    border: 1.5px solid var(--line);
-    border-radius: var(--radius);
-    transition: border-color .2s;
-  }
-  .learning-item:hover { border-color: var(--orange); }
-  .learning-num {
-    font-family: 'Fraunces', serif;
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--orange);
-    line-height: 1;
-    flex-shrink: 0;
-    min-width: 32px;
-  }
-  .learning-text h3 {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-  .learning-text p {
-    font-size: 14px;
-    color: var(--ink-soft);
-    line-height: 1.65;
-  }
-
-  /* CTA */
-  .cta-section {
-    padding: 72px 0 80px;
-    text-align: center;
-    border-top: 1px solid var(--line);
-  }
-  .cta-section h2 {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(30px, 5vw, 48px);
-    letter-spacing: -0.02em;
-    font-weight: 600;
-    margin-bottom: 16px;
-  }
-  .cta-section p {
-    font-size: 17px;
-    color: var(--ink-soft);
-    margin-bottom: 36px;
-  }
-  .cta-buttons {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--ink);
-    color: white;
-    text-decoration: none;
-    padding: 14px 26px;
-    border-radius: 100px;
-    font-size: 15px;
-    font-weight: 600;
-    transition: background .2s, transform .2s;
-  }
-  .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
-  .btn-outline {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: transparent;
-    color: var(--ink);
-    text-decoration: none;
-    padding: 14px 26px;
-    border-radius: 100px;
-    font-size: 15px;
-    font-weight: 600;
-    border: 1.5px solid var(--line);
-    transition: border-color .2s, transform .2s;
-  }
-  .btn-outline:hover { border-color: var(--orange); color: var(--orange-dark); transform: translateY(-2px); }
-
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 28px 0;
-    text-align: center;
-  }
-  footer p { font-size: 13px; color: var(--muted); }
-
-  @media (max-width: 640px) {
-    .wrap { padding: 0 20px; }
-    .challenge-card { padding: 24px 20px; }
-    .quote-banner { padding: 28px 24px; }
-    .quote-banner p { font-size: 17px; }
-  }
+/* page-specific: short description under each result number */
+.c-cards.c3{grid-template-columns:repeat(3,1fr)}@media(max-width:1000px){.c-cards.c3{grid-template-columns:1fr}}
+.c-results .dsc{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.62);font-weight:400}
 </style>
-  <script defer src="https://stats.ecms.my/script.js" data-website-id="4388ad13-4671-44e0-9a4c-24cfae469e49" data-host-url="https://stats.ecms.my"></script>
 </head>
-<body>
+<body style="--tint:#FFB3C6">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.5z"/><path d="M9 9c0 3.5 2.5 6 6 6l1.2-1.6-2-1-1 .6c-1-.4-1.8-1.2-2.2-2.2l.6-1-1-2z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+<symbol id="store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8M10 20v-5h4v5"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5 12 12l9-4.5M12 12v9"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+</defs>
+</svg>
 
-<!-- NAV -->
+<div id="bar"></div>
 <nav>
-  <div class="nav-inner">
-    <a href="index.html" class="logo">
-      <div class="logo-dot"></div>
-      Elson 子洺
-    </a>
-    <div class="nav-right-wrap">
-      <a href="case-study-lokes-ice-cream-zh.html" class="lang-switch">中文</a>
-      <a href="index.html" class="back-btn">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Back to Portfolio
-      </a>
-    </div>
-  </div>
+  <a class="logo" href="index.html">Elson 子洺</a>
+  <div class="links"><a href="index.html#built">Built</a><a href="index.html#services">Services</a><a href="index.html#gallery">Gallery</a><a href="index.html#work">Work</a></div>
+  <a class="lang" href="case-study-lokes-ice-cream-zh.html">中文</a>
+  <a class="btn sm" href="#contact">Talk to me</a>
 </nav>
 
-<!-- HERO -->
-<div class="wrap">
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="tag-row">
-        <span class="tag">🍦 F&amp;B</span>
-        <span class="tag outline">Brand Identity</span>
-        <span class="tag outline">D2C Launch</span>
-        <span class="tag outline">Content Strategy</span>
+<main id="top">
+
+<header class="c-hero">
+  <div class="wrap">
+    <a class="c-back rv" href="index.html#work"><svg class="i"><use href="#arrow"/></svg>Back to Portfolio</a>
+    <p class="c-kick rv">Case Study</p>
+    <div class="c-badge rv">F&amp;B · Brand Identity · D2C Launch · Content Strategy</div>
+    <h1 class="c-title" aria-label="Lokes Ice Cream — Made a brand locals defend."><span class="mask hm"><span>Lokes Ice Cream —</span></span><span class="mask hm" style="--d:1"><span><em>Made a brand</em></span></span><span class="mask hm" style="--d:2"><span>locals defend.</span></span></h1>
+    <p class="c-tag rv">A new D2C ice cream entering a market full of noise.<br>The job wasn't just to make it look good — it was to make people feel something about it. Then tell their friends.<br>Here's how we got there.</p>
+  </div>
+</header>
+
+<section class="c-sec">
+  <div class="wrap c-grid">
+    <div class="c-label rv">The Challenge</div>
+    <div class="c-body">
+      <h2 class="rv">A new brand in a crowded freezer.</h2>
+      <p class="rv">Ice cream is one of the most emotionally driven categories in F&amp;B — but also one of the most competitive. Lokes had a great product. What it didn't have was a reason for anyone to care yet. <strong>The brief: build a brand identity that makes people choose Lokes over every other option.</strong></p>
+      <div class="c-cards c-block">
+        <div class="c-card rv"><div class="ic"><svg class="i"><use href="#store"/></svg></div><h3>No brand recognition.</h3><p>Starting from zero in a market where customers already have go-to favourites.</p></div>
+        <div class="c-card rv" style="--d:1"><div class="ic"><svg class="i"><use href="#box"/></svg></div><h3>Packaging = first impression.</h3><p>In D2C, the box arriving at someone's door IS the experience. It had to earn a second order before they even tasted it.</p></div>
+        <div class="c-card rv"><div class="ic"><svg class="i"><use href="#phone"/></svg></div><h3>Social had to do the heavy lifting.</h3><p>No retail shelf space, no foot traffic — every discovery had to happen online.</p></div>
+        <div class="c-card rv" style="--d:1"><div class="ic"><svg class="i"><use href="#target"/></svg></div><h3>The product needed a personality.</h3><p>Not just flavours and ingredients — a voice, a feeling, a reason to share.</p></div>
       </div>
-
-      <h1>Lokes Ice Cream —<br><em>Made a brand</em><br>locals defend.</h1>
-
-      <div class="hero-divider"></div>
-
-      <p class="hero-meta">
-        A new D2C ice cream entering a market full of noise.<br>
-        The job wasn't just to make it look good — it was to make people
-        feel something about it. Then tell their friends.<br>
-        Here's how we got there.
-      </p>
     </div>
   </div>
-</div>
+</section>
 
-<!-- THE CHALLENGE -->
-<div class="wrap">
-  <section>
-    <div class="section-label">The Challenge</div>
-    <h2 class="section-h2">A new brand in a crowded freezer.</h2>
-    <p class="section-body">
-      Ice cream is one of the most emotionally driven categories in F&B — but also one of the most competitive.
-      Lokes had a great product. What it didn't have was a reason for anyone to care yet.
-      <strong>The brief: build a brand identity that makes people choose Lokes over every other option.</strong>
-    </p>
-
-    <div class="challenge-card">
-      <div class="challenge-item">
-        <div class="challenge-icon">🏪</div>
-        <div><strong>No brand recognition.</strong> Starting from zero in a market where customers already have go-to favourites.</div>
-      </div>
-      <div class="challenge-item">
-        <div class="challenge-icon">📦</div>
-        <div><strong>Packaging = first impression.</strong> In D2C, the box arriving at someone's door IS the experience. It had to earn a second order before they even tasted it.</div>
-      </div>
-      <div class="challenge-item">
-        <div class="challenge-icon">📱</div>
-        <div><strong>Social had to do the heavy lifting.</strong> No retail shelf space, no foot traffic — every discovery had to happen online.</div>
-      </div>
-      <div class="challenge-item">
-        <div class="challenge-icon">🎯</div>
-        <div><strong>The product needed a personality.</strong> Not just flavours and ingredients — a voice, a feeling, a reason to share.</div>
+<section class="c-sec alt">
+  <div class="wrap c-grid">
+    <div class="c-label rv">The Approach</div>
+    <div class="c-body">
+      <h2 class="rv">Brand first. Content second. Sales third.</h2>
+      <p class="rv">The temptation with a new food brand is to lead with product shots and discounts. The better move is to build a world someone wants to belong to — and then invite them in. Lokes needed three things to land at the same time.</p>
+      <div class="c-cards c3 c-block">
+        <div class="c-card rv"><div class="ic"><svg class="i"><use href="#palette"/></svg></div><h3>Brand Identity</h3><p>Visual language, colour palette, typography, and a design direction that would work on packaging, social, and everything in between.</p></div>
+        <div class="c-card rv" style="--d:1"><div class="ic"><svg class="i"><use href="#box"/></svg></div><h3>Packaging Direction</h3><p>The unboxing had to feel like a moment. Designed to get photographed and shared — earned media built into the product experience itself.</p></div>
+        <div class="c-card rv" style="--d:2"><div class="ic"><svg class="i"><use href="#mic"/></svg></div><h3>Tone of Voice</h3><p>Warm, playful, a little cheeky. A voice that made Lokes sound like a friend who happens to make very good ice cream — not a brand trying to seem relatable.</p></div>
       </div>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
-<!-- THE APPROACH -->
-<div class="wrap">
-  <section>
-    <div class="section-label">The Approach</div>
-    <h2 class="section-h2">Brand first. Content second. Sales third.</h2>
-    <p class="section-body">
-      The temptation with a new food brand is to lead with product shots and discounts.
-      The better move is to build a world someone wants to belong to —
-      and then invite them in. Lokes needed three things to land at the same time.
-    </p>
-
-    <div class="pillars-grid">
-      <div class="pillar">
-        <div class="pillar-icon">🎨</div>
-        <h3>Brand Identity</h3>
-        <p>Visual language, colour palette, typography, and a design direction that would work on packaging, social, and everything in between.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-icon">📦</div>
-        <h3>Packaging Direction</h3>
-        <p>The unboxing had to feel like a moment. Designed to get photographed and shared — earned media built into the product experience itself.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-icon">🗣️</div>
-        <h3>Tone of Voice</h3>
-        <p>Warm, playful, a little cheeky. A voice that made Lokes sound like a friend who happens to make very good ice cream — not a brand trying to seem relatable.</p>
-      </div>
+<section class="c-sec">
+  <div class="wrap c-grid">
+    <div class="c-label rv">The Process</div>
+    <div class="c-body">
+      <h2 class="rv">From blank page to launch content.</h2>
+      <p class="rv">A brand launch isn't one deliverable — it's a sequence. Each step had to be done in order, because everything downstream depends on the decisions made upstream.</p>
+      <ol class="c-steps c-block rv">
+        <li class="c-step"><div class="week">Step 1</div><h4>Brand Discovery</h4><p>Deep dive into the founders' vision, the product story, and the target customer. What makes Lokes Lokes — before a single design decision gets made.</p></li>
+        <li class="c-step"><div class="week">Step 2</div><h4>Visual Identity</h4><p>Wordmark, colour palette, type system, and brand assets — built to scale across digital and physical. Warm, premium, approachable.</p></li>
+        <li class="c-step"><div class="week">Step 3</div><h4>Packaging Direction</h4><p>Art direction for the product packaging — briefed to production with full context on brand intent. Built for the unboxing moment, not just the shelf.</p></li>
+        <li class="c-step"><div class="week">Step 4</div><h4>Tone of Voice Guide</h4><p>How Lokes speaks — captions, replies, stories, copy. A practical guide the team could actually use, not a 40-page brand bible no one reads.</p></li>
+        <li class="c-step"><div class="week">Step 5</div><h4>Launch Content Series</h4><p>Pre-launch teaser, launch week content, and first-month social calendar. Scripted, directed, and produced — built to introduce the brand and drive first orders.</p></li>
+      </ol>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
-<!-- THE PROCESS -->
-<div class="wrap">
-  <section>
-    <div class="section-label">The Process</div>
-    <h2 class="section-h2">From blank page to launch content.</h2>
-    <p class="section-body">
-      A brand launch isn't one deliverable — it's a sequence. Each step had to be done in order,
-      because everything downstream depends on the decisions made upstream.
-    </p>
-
-    <div class="timeline">
-      <div class="tl-step">
-        <div class="tl-dot">🔍</div>
-        <div class="tl-content">
-          <h3>Brand Discovery</h3>
-          <p>Deep dive into the founders' vision, the product story, and the target customer. What makes Lokes Lokes — before a single design decision gets made.</p>
-        </div>
-      </div>
-      <div class="tl-step">
-        <div class="tl-dot">🎨</div>
-        <div class="tl-content">
-          <h3>Visual Identity</h3>
-          <p>Wordmark, colour palette, type system, and brand assets — built to scale across digital and physical. Warm, premium, approachable.</p>
-        </div>
-      </div>
-      <div class="tl-step">
-        <div class="tl-dot">📦</div>
-        <div class="tl-content">
-          <h3>Packaging Direction</h3>
-          <p>Art direction for the product packaging — briefed to production with full context on brand intent. Built for the unboxing moment, not just the shelf.</p>
-        </div>
-      </div>
-      <div class="tl-step">
-        <div class="tl-dot">✍️</div>
-        <div class="tl-content">
-          <h3>Tone of Voice Guide</h3>
-          <p>How Lokes speaks — captions, replies, stories, copy. A practical guide the team could actually use, not a 40-page brand bible no one reads.</p>
-        </div>
-      </div>
-      <div class="tl-step">
-        <div class="tl-dot">🚀</div>
-        <div class="tl-content">
-          <h3>Launch Content Series</h3>
-          <p>Pre-launch teaser, launch week content, and first-month social calendar. Scripted, directed, and produced — built to introduce the brand and drive first orders.</p>
-        </div>
-      </div>
+<section class="c-sec">
+  <div class="wrap c-grid">
+    <div class="c-label rv">The Results</div>
+    <div class="c-body">
+      <h2 class="rv">Month-on-month, every month.</h2>
+      <p class="rv">The real test of a brand launch isn't the first week — it's whether people come back. Lokes passed that test.</p>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
-<!-- RESULTS -->
-<div class="wrap">
-  <section>
-    <div class="section-label">The Results</div>
-    <h2 class="section-h2">Month-on-month, every month.</h2>
-    <p class="section-body">
-      The real test of a brand launch isn't the first week — it's whether people come back.
-      Lokes passed that test.
-    </p>
-
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-num"><span class="accent">+</span>50<span class="accent">%</span></div>
-        <div class="stat-label">MoM Sales Growth</div>
-        <div class="stat-desc">Month-over-month sales lift sustained after launch — not a spike, a trajectory.</div>
-      </div>
-
-      <div class="stat-box">
-        <div class="stat-num">D<span class="accent">2</span>C</div>
-        <div class="stat-label">100% Online</div>
-        <div class="stat-desc">No retail shelf. Every sale driven by content, brand trust, and word-of-mouth.</div>
-      </div>
-
-      <div class="stat-box">
-        <div class="stat-num"><span class="accent">0</span>→<span style="font-size: 0.7em;">fans</span></div>
-        <div class="stat-label">Community Built</div>
-        <div class="stat-desc">From no audience to a loyal base who recommend Lokes to friends without being asked.</div>
-      </div>
-
-      <div class="stat-box">
-        <div class="stat-num">1<span class="accent">×</span></div>
-        <div class="stat-label">Full Brand Built Solo</div>
-        <div class="stat-desc">Identity, packaging direction, voice, content — end-to-end. One creative director, zero gaps.</div>
-      </div>
+<section class="c-band">
+  <div class="wrap">
+    <div class="c-results rv">
+      <div><div class="n"><span data-count="50" data-prefix="+" data-suffix="%">+50%</span></div><b>MoM Sales Growth</b><p class="dsc">Month-over-month sales lift sustained after launch — not a spike, a trajectory.</p></div>
+      <div><div class="n">D2C</div><b>100% Online</b><p class="dsc">No retail shelf. Every sale driven by content, brand trust, and word-of-mouth.</p></div>
+      <div><div class="n">0→fans</div><b>Community Built</b><p class="dsc">From no audience to a loyal base who recommend Lokes to friends without being asked.</p></div>
+      <div><div class="n">1×</div><b>Full Brand Built Solo</b><p class="dsc">Identity, packaging direction, voice, content — end-to-end. One creative director, zero gaps.</p></div>
     </div>
+  </div>
+</section>
 
-    <div class="quote-banner">
+<section class="c-sec">
+  <div class="wrap c-grid">
+    <blockquote class="c-quote c-wide rv">
       <p>"People started tagging us in posts we didn't even know existed. That's when we knew the brand had taken on a life of its own."</p>
-      <div class="source">— The moment the brand started working without us</div>
-    </div>
-  </section>
-</div>
+      <cite>— The moment the brand started working without us</cite>
+    </blockquote>
+  </div>
+</section>
 
-<!-- WHAT I LEARNED -->
-<div class="wrap">
-  <section>
-    <div class="section-label">What I Learned</div>
-    <h2 class="section-h2">What F&amp;B brands actually need.</h2>
-    <p class="section-body">
-      Lokes taught me a lot about how people relate to food brands specifically —
-      and what separates brands people feel loyal to from ones they just try once.
-    </p>
-
-    <div class="learnings-list">
-      <div class="learning-item">
-        <div class="learning-num">01</div>
-        <div class="learning-text">
-          <h3>Packaging is your biggest content piece.</h3>
-          <p>In D2C, the box someone receives is the first physical interaction with your brand.
-          When it's designed to be shared, your customers become your distribution channel.
-          You don't need a big influencer budget if the product itself is worth photographing.</p>
-        </div>
-      </div>
-      <div class="learning-item">
-        <div class="learning-num">02</div>
-        <div class="learning-text">
-          <h3>Tone of voice is a competitive advantage most brands underinvest in.</h3>
-          <p>When the product quality is comparable, the brand that feels like a person wins.
-          A consistent, distinctive voice builds familiarity faster than any logo redesign.
-          And it's something a small brand can actually compete on against the big players.</p>
-        </div>
-      </div>
-      <div class="learning-item">
-        <div class="learning-num">03</div>
-        <div class="learning-text">
-          <h3>Launch content is a sequence, not a single post.</h3>
-          <p>A lot of brands treat the launch as one moment. The brands that grow
-          treat it as a narrative — teaser, reveal, proof, community, repeat.
-          Each piece builds context for the next one.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- CTA -->
-<div class="wrap">
-  <div class="cta-section">
-    <h2>Want to see more?</h2>
-    <p>More projects, more case studies, more brands built from the ground up.</p>
-    <div class="cta-buttons">
-      <a href="index.html" class="btn-primary">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Back to Portfolio
-      </a>
-      <a href="mailto:cht8987@gmail.com" class="btn-outline">
-        Get in Touch
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+<section class="c-sec alt">
+  <div class="wrap c-grid">
+    <div class="c-label rv">What I Learned</div>
+    <div class="c-body">
+      <h2 class="rv">What F&amp;B brands actually need.</h2>
+      <p class="rv">Lokes taught me a lot about how people relate to food brands specifically — and what separates brands people feel loyal to from ones they just try once.</p>
+      <ol class="c-steps c-block rv">
+        <li class="c-step"><div class="week">01</div><h4>Packaging is your biggest content piece.</h4><p>In D2C, the box someone receives is the first physical interaction with your brand. When it's designed to be shared, your customers become your distribution channel. You don't need a big influencer budget if the product itself is worth photographing.</p></li>
+        <li class="c-step"><div class="week">02</div><h4>Tone of voice is a competitive advantage most brands underinvest in.</h4><p>When the product quality is comparable, the brand that feels like a person wins. A consistent, distinctive voice builds familiarity faster than any logo redesign. And it's something a small brand can actually compete on against the big players.</p></li>
+        <li class="c-step"><div class="week">03</div><h4>Launch content is a sequence, not a single post.</h4><p>A lot of brands treat the launch as one moment. The brands that grow treat it as a narrative — teaser, reveal, proof, community, repeat. Each piece builds context for the next one.</p></li>
+      </ol>
     </div>
   </div>
-</div>
+</section>
 
-<footer>
-  <p>Elson 子洺 — Brand & Content Integrator</p>
+
+<section class="c-cta" id="contact">
+  <div class="wrap">
+    <div class="eyebrow rv">Let's talk</div>
+    <h2><span class="mask rv"><span>Want to</span></span><span class="mask rv" style="--d:1"><span>see <em>more?</em></span></span></h2>
+    <p class="lead rv">More projects, more case studies, more brands built from the ground up.</p>
+    <div class="ctas rv">
+      <a class="btn" href="index.html#work"><svg class="i" style="transform:scaleX(-1)"><use href="#arrow"/></svg>Back to Portfolio</a>
+      <a class="btn ghost" href="mailto:cht8987@gmail.com">Get in Touch <svg class="i"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="c-next" href="case-study-rezeki-gang.html">
+  <div class="wrap">
+    <div><small>Next case</small><b>Rezeki Gang</b><span class="d">0 to 367K in 12 months.</span></div>
+    <span class="go" aria-hidden="true"><svg class="i"><use href="#arrow"/></svg></span>
+  </div>
+</a>
+<footer class="c-foot">
+  <div class="wrap">
+    <span>&copy; 2026 Elson 子洺 · Brand &amp; Content Integrator · Malaysia</span>
+    <span>← <a href="index.html#work">Back to all cases</a></span>
+  </div>
 </footer>
-
-<script>
-/* Remember language choice site-wide */
-document.addEventListener('click', function(e) {
-  var a = e.target.closest('a.lang, a.nav-lang');
-  if (!a) return;
-  try {
-    var zh = /-zh\.html|portfolio-zh/.test(a.getAttribute('href') || '');
-    localStorage.setItem('elson-lang', zh ? 'zh' : 'en');
-    sessionStorage.setItem('lang-no-redirect', '1');
-  } catch(_) {}
-});
-</script>
+<script src="asset/js/case.js"></script>
 </body>
 </html>
