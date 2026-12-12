@@ -95,13 +95,13 @@ html.static{scroll-behavior:auto}
 .call i::after{content:"";position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--green)}
 .call.cl{left:var(--pad);right:calc(50% + 170px)}.call.cl i::after{right:0}
 .call.cr{right:var(--pad);left:calc(50% + 170px)}.call.cr i::after{left:0}
-.marq{position:absolute;left:0;right:0;bottom:0;height:var(--mq);background:var(--white);border-top:1px solid var(--ink);color:var(--ink);overflow:hidden;z-index:5;display:flex;align-items:center;}
-.marq-t{display:flex;justify-content:space-between;gap:24px;white-space:nowrap;width:100%;padding:0 var(--pad);font-size:13.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-.marq-t span{display:flex;align-items:center;gap:12px}
-.marq-t span:hover{color:var(--green-dark)}
-.marq-t span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+.marq{position:absolute;left:0;right:0;bottom:0;height:var(--mq);background:var(--white);border-top:1px solid var(--ink);color:var(--ink);overflow:hidden;z-index:5;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marq-t{display:flex;width:max-content;animation:mq 42s linear infinite;will-change:transform}
+.marq:hover .marq-t{animation-play-state:paused}
+.mg{display:flex;align-items:center;gap:44px;padding-right:44px;white-space:nowrap}
+.mg span{display:flex;align-items:center;gap:44px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(17px,1.5vw,22px);letter-spacing:0;text-transform:none;color:var(--ink)}
+.mg span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);flex:none}
 @keyframes mq{to{transform:translateX(-50%)}}
-
 /* ============ NUMBERS ============ */
 .nums{padding:clamp(40px,5vw,72px) 0 0;position:relative}
 .ngrid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,80px);border-top:1.5px solid var(--ink);padding-top:10px}
@@ -262,14 +262,13 @@ footer{position:relative;z-index:2;margin-top:110px;border-top:1px solid var(--l
   .hh,.hr{position:relative;left:auto;right:auto;top:auto;width:100%;max-width:100%;padding:0 var(--pad)}
   .hh h1{font-size:clamp(58px,19vw,110px)}
   .hr{border-top:0;padding-top:0;bottom:auto}
-  .marq-t{overflow:hidden;gap:14px;font-size:11px;letter-spacing:.08em}.marq-t span:nth-child(n+4){display:none}
   .portrait{position:relative;left:auto;bottom:auto;transform:none!important;height:auto;margin:-6px auto -14px;width:74%;max-width:330px;z-index:2}
   .portrait img{height:auto;width:100%}
   .halo{bottom:140px;width:420px}
     .hero-sub{margin:10px 0 0;max-width:none}
   .hero-cta{margin:22px 0 34px}
   .marq{position:relative;z-index:6}
-  .marq-t{font-size:17px}
+  
   .num.big .n{font-size:clamp(76px,24vw,130px)}
   .nrow{grid-template-columns:1fr}.nrow .num:nth-child(2){border-top:1px solid var(--line)}
   .b-open,.h-open{grid-template-columns:1fr}.b-open .big,.h-open .big{font-size:150px}
@@ -506,7 +505,7 @@ html.static .loop-svg .runner{display:none}
     <p class="hero-sub"><b>AI Business Systems.</b> I build the operating systems behind a business: automation for marketing, sales, management and reporting. <b>14 years in brands</b>, now in systems. Kuala Lumpur.</p>
     <div class="hero-cta"><a class="btn" href="https://wa.me/60126824349" target="_blank" rel="noopener">WhatsApp me <svg class="i"><use href="#arrow"/></svg></a><a class="btn ghost" href="#built">See what I built</a></div>
   </div>
-  <div class="marq"><div class="marq-t"><span>Nightly patrol</span><span>Backups</span><span>Memory sync</span><span>Hourly decision triage</span><span>Weekly AI reflection</span><span>Live dashboards</span></div></div>
+  <div class="marq" aria-label="systems"><div class="marq-t"><div class="mg"><span>Nightly patrol</span><span>Backups</span><span>Memory sync</span><span>Hourly decision triage</span><span>Weekly AI reflection</span><span>Live dashboards</span><span>WhatsApp inbox</span><span>50,000-contact broadcasts</span><span>32 AI business tools</span><span>Enterprise brain</span></div><div class="mg" aria-hidden="true"><span>Nightly patrol</span><span>Backups</span><span>Memory sync</span><span>Hourly decision triage</span><span>Weekly AI reflection</span><span>Live dashboards</span><span>WhatsApp inbox</span><span>50,000-contact broadcasts</span><span>32 AI business tools</span><span>Enterprise brain</span></div></div></div>
 </header>
 
 <!-- NUMBERS -->
