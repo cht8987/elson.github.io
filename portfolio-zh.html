@@ -58,6 +58,8 @@ nav .lang:hover{color:var(--ink);border-color:var(--ink)}
 nav .logo{font-family:var(--serif);font-weight:600;font-size:18px;margin-right:14px;white-space:nowrap}
 nav .links{display:flex;gap:2px}
 nav .links a{font-size:14px;font-weight:500;color:var(--ink-soft);padding:8px 13px;border-radius:999px;transition:.2s}
+nav .links a{white-space:nowrap}
+@media(max-width:1180px){nav .links a[href="#about"],nav .links a[href="#edu"]{display:none}}
 nav .links a:hover{color:var(--ink);background:var(--bg)}
 
 /* reveal */
@@ -134,21 +136,6 @@ section{position:relative}
 .loop-card .top{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;margin-bottom:34px;align-items:end}
 .loop-card h3{font-size:clamp(32px,3.8vw,60px)}
 .loop-card .top p{color:var(--ink-soft);font-size:18px;max-width:460px}
-.loop-svg{width:100%;height:auto;display:block;position:relative}
-.loop-svg.v{display:none}
-.loop-svg .base{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round}
-.loop-svg .ret{fill:none;stroke:var(--ink-muted);stroke-width:2;stroke-linecap:round;stroke-dasharray:2 9}
-.loop-svg .runner{fill:var(--green)}
-html.static .loop-svg .runner{display:none}
-.loop-svg .draw{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--off,1)}
-.loop-svg .node{fill:var(--white);stroke:var(--ink);stroke-width:2;transition:fill .4s,stroke .4s}
-.loop-svg .node.on{fill:var(--green);stroke:var(--green)}
-.loop-svg .human{fill:var(--ink);stroke:var(--ink)}
-.loop-svg text{font-family:var(--sans);font-size:28px;font-weight:600;fill:var(--ink)}
-.loop-svg text.s{font-size:22px;font-weight:400;fill:var(--ink-soft)}
-.loop-svg.v text{font-size:18px}.loop-svg.v text.s{font-size:15px}
-html.static .loop-svg .draw{stroke-dashoffset:0}
-html.static .loop-svg .node.nd{fill:var(--green);stroke:var(--green)}
 
 .t-pink{--tint:rgba(255,179,198,.5)}.t-mint{--tint:rgba(168,240,192,.6)}.t-blue{--tint:rgba(168,212,245,.55)}.t-purple{--tint:rgba(200,170,255,.4)}.t-amber{--tint:rgba(255,209,153,.55)}
 .plist{border-top:1.5px solid var(--ink)}
@@ -247,22 +234,6 @@ html.static .steps .fill{height:calc(100% - 20px)}
 .h-open{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,90px);align-items:center;margin-bottom:clamp(44px,5vw,70px)}
 .h-open .big{font-family:var(--serif);font-size:clamp(150px,18vw,280px);line-height:.72;font-weight:300;letter-spacing:-.03em;font-variation-settings:"wght" 300,"opsz" 144;color:var(--ink)}
 .h-open h2{font-size:clamp(34px,4.4vw,66px);margin:16px 0 20px;font-variation-settings:"wght" 440,"opsz" 144}
-.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(190px,21vw,310px);gap:16px}
-.gal figure{position:relative;border-radius:var(--r1);overflow:hidden;background:var(--bg)}
-.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2;border-radius:var(--r2)}
-.gal figure:nth-child(2){grid-column:span 2}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
-.gal figure:hover img{transform:scale(1.06)}
-.gal figcaption{position:absolute;left:12px;bottom:12px;background:var(--white);font-size:13.5px;font-weight:600;padding:6px 14px;border-radius:999px;transition:.4s var(--ease)}
-.gal figure:hover figcaption{background:var(--ink);color:#fff}
-.cs{margin-top:clamp(50px,6vw,90px);border-top:1.5px solid var(--ink)}
-.cs a{display:grid;grid-template-columns:60px 1.1fr 2fr 40px;gap:24px;align-items:center;padding:30px 4px;border-bottom:1px solid var(--line);transition:padding .4s var(--ease),color .3s}
-.cs a:hover{padding-left:20px;color:var(--green-dark)}
-.cs .y{font-family:var(--serif);font-style:italic;color:var(--ink-muted);font-size:20px}
-.cs h3{font-size:clamp(26px,2.8vw,40px);font-variation-settings:"wght" 460,"opsz" 144;transition:font-variation-settings .4s}
-.cs a:hover h3{font-variation-settings:"wght" 740,"opsz" 144}
-.cs p{font-size:17px;color:var(--ink-soft)}
-.cs .ar{font-size:24px;transition:transform .35s var(--ease)}.cs a:hover .ar{transform:translateX(6px)}
 
 /* ============ CONTACT ============ */
 .contact{background:var(--bg);overflow:hidden;text-align:center;padding:clamp(100px,13vw,200px) 0 0}
@@ -302,13 +273,9 @@ footer{position:relative;z-index:2;margin-top:110px;border-top:1px solid var(--l
   .num.big .n{font-size:clamp(76px,24vw,130px)}
   .nrow{grid-template-columns:1fr}.nrow .num:nth-child(2){border-top:1px solid var(--line)}
   .b-open,.h-open{grid-template-columns:1fr}.b-open .big,.h-open .big{font-size:150px}
-  .loop-svg.h{display:none}.loop-svg.v{display:block;max-width:340px;margin:20px auto 0}
   .prow{padding:30px 2px}
   .prow:hover{padding-left:2px;padding-right:2px}
   .quoted{grid-template-columns:1fr}.q{flex-direction:column;align-items:flex-start;gap:4px}
-  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:180px;gap:10px}
-  .gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}.gal figure:nth-child(2){grid-column:span 2}
-  .cs a{grid-template-columns:1fr 24px;gap:6px}.cs .y{display:none}.cs p{grid-column:1/2;grid-row:2}.cs .ar{grid-row:1;grid-column:2}
   .steps{padding-left:44px}.step .dot{left:-43px}
   .edu{border-radius:var(--r2) var(--r2) 0 0}
   .edu-h{font-size:clamp(40px,11vw,64px)}
@@ -331,6 +298,182 @@ h1,h2,h3{line-height:1.2;letter-spacing:0}
 .num p{max-width:260px}
 .tier .pr small{letter-spacing:.02em}
 @media(max-width:820px){.hh h1{font-size:clamp(46px,14.5vw,84px)}.edu-h{font-size:clamp(36px,10vw,56px)}.s-open h2{font-size:clamp(36px,10vw,56px)}.contact h2{font-size:clamp(40px,11.5vw,64px)}}
+
+/* ============ MERGE: ABOUT / SHOWCASE / WORK ============ */
+.about{background:var(--white);overflow:hidden}
+.ab{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,7vw,120px);align-items:center}
+.ab-ph{position:relative;max-width:520px;width:100%}
+.ab-ph::before{content:"";position:absolute;inset:26px -20px -20px 26px;background:var(--mint);border-radius:var(--r3);opacity:.65}
+.ab-ph img{position:relative;width:100%;height:auto;border-radius:var(--r3);background:var(--bg)}
+.ab h2{font-size:clamp(42px,5.4vw,88px);margin:0 0 30px;font-variation-settings:"wght" 440,"opsz" 144;line-height:1.02}
+.ab h2>span{display:block}
+.ab-tx>p{font-size:19px;color:var(--ink-soft);max-width:600px;margin-bottom:18px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink);margin-top:34px;max-width:600px}
+.fact{padding:16px 16px 0 0}
+.fact+.fact{padding-left:20px;border-left:1px solid var(--line)}
+.fact small{display:block;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-dark);margin-bottom:6px}
+.fact b{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2vw,30px);line-height:1.15}
+
+.h-open{grid-template-columns:1.25fr 1fr;align-items:end;margin-bottom:clamp(34px,4vw,56px)}
+.klabel{font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--green-dark);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.klabel::before{content:"";width:26px;height:1.5px;background:var(--green)}
+.track{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink)}
+.tk{padding:24px 24px 6px 0}
+.tk+.tk{padding-left:28px;border-left:1px solid var(--line)}
+.tk .n{font-family:var(--serif);font-size:clamp(60px,7vw,112px);line-height:.95;font-variant-numeric:lining-nums tabular-nums;font-variation-settings:"wght" 560,"opsz" 144;letter-spacing:-.015em}
+.tk:first-child .n{color:var(--green-dark)}
+.tk b{display:block;margin-top:14px;font-size:18px;font-weight:600}
+.tk small{display:block;font-size:15px;color:var(--ink-muted);margin-top:2px}
+
+.showcase{margin-top:clamp(64px,8vw,120px);scroll-margin-top:80px}
+.sc-head{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(28px,3vw,40px)}
+.sc-head h2{font-size:clamp(46px,6.8vw,112px);font-variation-settings:"wght" 420,"opsz" 144;line-height:1}
+.sc-head .lead{max-width:460px}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.pill{font-family:var(--sans);font-size:15px;font-weight:600;padding:11px 22px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
+.pill i{font-style:normal;font-weight:500;opacity:.55;margin-left:8px}
+.pill:hover{background:var(--white)}
+.pill[aria-pressed="true"]{background:var(--ink);color:#fff}
+.gmason{column-count:3;column-gap:20px}
+.gt{break-inside:avoid;margin:0 0 20px;position:relative;border-radius:var(--r1);overflow:hidden;background:var(--white)}
+.gt[hidden]{display:none}
+.gt-b{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;font:inherit}
+.gt img{width:100%;height:auto;transition:transform .9s var(--ease)}
+.gt:hover img{transform:scale(1.04)}
+.gt figcaption{position:absolute;left:10px;right:10px;bottom:10px;background:var(--white);border-radius:14px;padding:12px 16px 13px;transform:translateY(calc(100% + 16px));transition:transform .45s var(--ease);pointer-events:none}
+.gt:hover figcaption,.gt:focus-within figcaption{transform:none}
+.gt figcaption b{display:block;font-size:15px;line-height:1.3;font-weight:600}
+.gt figcaption span{display:block;font-size:13px;color:var(--ink-muted);margin-top:2px}
+@media(hover:none){.gt figcaption{position:static;transform:none;border-radius:0}}
+html.static .gt figcaption{position:static!important;transform:none!important;border-radius:0}
+.more{display:flex;justify-content:center;margin-top:14px}
+.more[hidden]{display:none}
+
+.lb{position:fixed;inset:0;z-index:100;background:#141416;display:none;align-items:center;justify-content:center;flex-direction:column;padding:64px 84px 28px}
+.lb.on{display:flex}
+.lb[hidden]{display:none}
+.lb>img{max-width:100%;max-height:calc(100svh - 170px);width:auto;height:auto;border-radius:12px;background:#222}
+.lb-c{color:#fff;margin-top:16px;text-align:center}
+.lb-c b{display:block;font-weight:600;font-size:17px}
+.lb-c span{font-size:14px;color:rgba(255,255,255,.7)}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px}
+.lb button:hover{background:var(--mint)}
+.lb-x{top:16px;right:16px}.lb-p{left:16px;top:50%;margin-top:-24px}.lb-n{right:16px;top:50%;margin-top:-24px}
+
+.wk{margin-top:clamp(70px,9vw,140px);scroll-margin-top:80px}
+.wk-head{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(30px,4vw,56px)}
+.wk-head h2{font-size:clamp(40px,5.6vw,92px);font-variation-settings:"wght" 430,"opsz" 144;line-height:1.02}
+.spread{display:grid;grid-template-columns:6fr 5fr;gap:clamp(28px,5.5vw,96px);align-items:center;padding:clamp(34px,4vw,60px) 0;border-top:1.5px solid var(--ink)}
+.spread:nth-child(even){grid-template-columns:5fr 6fr}
+.spread:nth-child(even) .sp-media{order:2}
+.sp-media{display:block;position:relative;aspect-ratio:6/5;border-radius:var(--r2);overflow:hidden;background:var(--fbg,var(--bg))}
+.sp-media img{width:100%;height:100%;object-fit:var(--fit,cover);transition:transform 1.1s var(--ease)}
+.spread:hover .sp-media img{transform:scale(1.045)}
+.sp-media .os{width:100%;height:100%;display:block}
+.sp-no{position:absolute;left:20px;top:14px;font-family:var(--serif);font-style:italic;font-size:30px;color:var(--ink);background:var(--white);border-radius:999px;padding:0 16px;line-height:1.5}
+.sp-body .cat{font-size:13.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--green-dark);margin-bottom:14px}
+.sp-body h3{font-size:clamp(40px,4.8vw,76px);font-variation-settings:"wght" 460,"opsz" 144;margin-bottom:16px}
+.sp-body .hl{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2vw,30px);line-height:1.25;color:var(--ink);margin-bottom:14px}
+.sp-body .desc{color:var(--ink-soft);font-size:17px;max-width:520px}
+.sp-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin:26px 0 8px}
+.sp-m>div{padding:16px 12px 0 0}
+.sp-m>div+div{padding-left:16px;border-left:1px solid var(--line)}
+.sp-m b{display:block;font-family:var(--serif);font-weight:560;font-size:clamp(22px,2vw,32px);line-height:1.1;letter-spacing:-.01em;font-variant-numeric:lining-nums;font-variation-settings:"opsz" 144;color:var(--ink)}
+.sp-m b .ck{width:.9em;height:.9em;color:var(--green-dark);stroke-width:2.4}
+.sp-m span{display:block;font-size:13.5px;color:var(--ink-muted);margin-top:4px;line-height:1.35}
+.sp-body .lnk{margin-top:26px;font-size:clamp(20px,1.8vw,26px)}
+.also{border-top:1.5px solid var(--ink);padding-top:22px;font-size:17px;color:var(--ink-soft)}
+.also a{border-bottom:1.5px solid var(--ink);color:var(--ink)}
+.also a:hover{color:var(--green-dark)}
+footer .soc{display:flex;gap:18px}
+footer .soc a:hover{color:var(--ink)}
+
+@media(max-width:1000px){
+  .gmason{column-count:2}
+  .ab{grid-template-columns:1fr}
+  .ab-ph{max-width:420px;margin:0 20px 0 0}
+  .h-open,.sc-head,.wk-head{grid-template-columns:1fr;gap:18px}
+  .spread,.spread:nth-child(even){grid-template-columns:1fr}
+  .spread:nth-child(even) .sp-media{order:0}
+}
+@media(max-width:640px){
+  .gmason{column-count:1}
+  .track{grid-template-columns:1fr}
+  .tk,.tk+.tk{padding:20px 0 16px;border-left:0}
+  .tk+.tk{border-top:1px solid var(--line)}
+  .lb{padding:64px 12px 24px}
+  .lb-p{left:8px;top:auto;bottom:18px;margin:0}.lb-n{right:8px;top:auto;bottom:18px;margin:0}
+  .facts{grid-template-columns:1fr 1fr 1fr}
+  .fact+.fact{padding-left:12px}.fact{padding-right:8px}
+  .sp-m>div+div{padding-left:10px}.sp-m>div{padding-right:6px}
+  .sp-m b{font-size:21px}
+}
+
+
+/* loop diagram (redesigned) */
+.loop-card .top{grid-template-columns:1.25fr 1fr;align-items:first baseline;gap:clamp(24px,5vw,80px)}
+.loop-card .top h3,.loop-card .top p{margin:0}
+.loop-card .top p{max-width:480px}
+.loop-svg{width:100%;height:auto;display:block;position:relative;overflow:visible}
+.loop-svg.v{display:none}
+.loop-svg .base{fill:none;stroke:rgba(29,29,31,.32);stroke-width:2}
+.loop-svg .ret{fill:none;stroke:var(--ink-muted);stroke-width:2;stroke-dasharray:3 9;stroke-linecap:round}
+.loop-svg .hd{fill:var(--ink-muted)}
+.loop-svg .chev{fill:none;stroke:var(--ink-muted);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.loop-svg .runner{fill:var(--green)}
+html.static .loop-svg .runner{display:none}
+.loop-svg .node{fill:var(--green);stroke:var(--green);stroke-width:2}
+.loop-svg .nn{font-family:var(--sans);font-size:20px;font-weight:600;fill:#fff;text-anchor:middle}
+.loop-svg .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
+.loop-svg .hum{fill:var(--ink)}
+.loop-svg .hk{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.loop-svg text{font-family:var(--sans)}
+.loop-svg text.t{font-size:26px;font-weight:600;fill:var(--ink)}
+.loop-svg text.s{font-size:20px;font-weight:400;fill:var(--ink-soft)}
+.loop-svg .pill{fill:none;stroke:var(--green-dark);stroke-width:1.5}
+.loop-svg text.pt{font-size:13px;font-weight:700;letter-spacing:.12em;fill:var(--green-dark)}
+.loop-svg.v text.t{font-size:18px}.loop-svg.v text.s{font-size:15px}.loop-svg.v text.pt{font-size:11px;letter-spacing:.08em}
+.js:not(.static) .loop-card:not(.live) .node{fill:var(--white);stroke:var(--ink)}
+.js:not(.static) .loop-card:not(.live) .nn{fill:var(--ink)}
+.js:not(.static) .loop-card.live .node{animation:nlit 12s infinite backwards;animation-delay:var(--t)}
+.js:not(.static) .loop-card.live .nn{animation:nnum 12s infinite backwards;animation-delay:var(--t)}
+.js:not(.static) .loop-card.live .ring{animation:rlit 12s infinite backwards;animation-delay:var(--t)}
+@keyframes nlit{0%{fill:#fff;stroke:#1D1D1F}1.5%,78%{fill:#34A853;stroke:#34A853}88%,100%{fill:#fff;stroke:#1D1D1F}}
+@keyframes nnum{0%{fill:#1D1D1F}1.5%,78%{fill:#fff}88%,100%{fill:#1D1D1F}}
+@keyframes rlit{0%{stroke:#1D1D1F;stroke-width:1.5}1.5%,78%{stroke:#34A853;stroke-width:3}88%,100%{stroke:#1D1D1F;stroke-width:1.5}}
+@media(max-width:820px){.loop-svg.h{display:none}.loop-svg.v{display:block;max-width:360px;margin:26px auto 0}.loop-card .top{grid-template-columns:1fr}}
+
+/* edu: integrated stack */
+.stack{margin-top:clamp(64px,7vw,110px);border-top:1.5px solid rgba(255,255,255,.5);padding-top:30px}
+.sk-head{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,110px);align-items:first baseline}
+.sk-head .k{grid-column:1/-1;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.sk-head .k::before{content:"";width:26px;height:1.5px;background:var(--green)}
+.sk-head h3{font-size:clamp(34px,4.2vw,64px);font-variation-settings:"wght" 440,"opsz" 144;margin:0}
+.sk-head h3 em{color:var(--green)}
+.sk-head p{font-size:19px;color:rgba(255,255,255,.9);max-width:560px;margin:0}
+.chain{list-style:none;display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;align-items:stretch;margin-top:clamp(30px,4vw,52px)}
+.lk{border:1.5px solid rgba(255,255,255,.3);border-radius:var(--r2);padding:24px 22px 28px;display:flex;flex-direction:column;gap:6px}
+.lk .no{width:32px;height:32px;border-radius:50%;background:var(--green);border:1.5px solid var(--green);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;color:#fff;margin-bottom:12px}
+.lk .lt{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.lk h4{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.1vw,32px);line-height:1.1;margin-bottom:12px;font-variation-settings:"opsz" 144}
+.lk ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:16px;color:rgba(255,255,255,.88);line-height:1.4}
+.lk li{padding-left:18px;position:relative}
+.lk li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.ar2{display:flex;align-items:center;justify-content:center;color:var(--green)}
+.ar2 svg{width:28px;height:28px;stroke-width:2}
+.js:not(.static) .stack:not(.live) .no{background:transparent;border-color:rgba(255,255,255,.5)}
+.js:not(.static) .stack:not(.live) .ar2{color:rgba(255,255,255,.4)}
+.js:not(.static) .stack.live .lk{animation:sklk 10s infinite backwards;animation-delay:var(--t)}
+.js:not(.static) .stack.live .no{animation:skno 10s infinite backwards;animation-delay:var(--t)}
+.js:not(.static) .stack.live .ar2{animation:skar 10s infinite backwards;animation-delay:var(--t)}
+@keyframes sklk{0%{border-color:rgba(255,255,255,.3)}5%,70%{border-color:#34A853}85%,100%{border-color:rgba(255,255,255,.3)}}
+@keyframes skno{0%{background:transparent;border-color:rgba(255,255,255,.5)}5%,70%{background:#34A853;border-color:#34A853}85%,100%{background:transparent;border-color:rgba(255,255,255,.5)}}
+@keyframes skar{0%{color:rgba(255,255,255,.4)}5%,70%{color:#34A853}85%,100%{color:rgba(255,255,255,.4)}}
+@media(max-width:1180px){
+  .sk-head{grid-template-columns:1fr;gap:16px}
+  .chain{grid-template-columns:1fr}
+  .ar2{height:44px}.ar2 svg{transform:rotate(90deg)}
+}
 </style>
 </head>
 <body>
@@ -352,6 +495,7 @@ h1,h2,h3{line-height:1.2;letter-spacing:0}
 <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
 <symbol id="pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
 <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.500 9.500c-.5-1-1.400-1.500-2.500-1.500-1.500 0-2.500.800-2.500 2s1 1.700 2.500 2 2.500.8 2.500 2-1 2-2.500 2c-1.100 0-2-.5-2.500-1.500M12 6v2M12 16v2"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.500 4.500L19 7.500"/></symbol>
 </defs>
 </svg>
@@ -359,7 +503,7 @@ h1,h2,h3{line-height:1.2;letter-spacing:0}
 <div id="bar"></div>
 <nav>
   <a class="logo" href="#top">Elson 子洺</a>
-  <div class="links"><a href="#built">我做的系统</a><a href="#edu">规模化案例</a><a href="#services">服务</a><a href="#heritage">品牌作品</a></div>
+  <div class="links"><a href="#built">我的系统</a><a href="#edu">规模化</a><a href="#services">服务</a><a href="#about">关于我</a><a href="#gallery">作品</a><a href="#work">案例</a></div>
   <a class="lang" href="index.html">EN</a>
   <a class="btn sm" href="#contact">联系我</a>
 </nav>
@@ -372,7 +516,7 @@ h1,h2,h3{line-height:1.2;letter-spacing:0}
     <p class="kick">品牌让人看见你。</p>
     <h1 id="hl" aria-label="系统让生意持续运转。"><span class="mask hm"><span>系统，</span></span><span class="mask hm" style="--d:1"><span>让生意</span></span><span class="mask hm" style="--d:2"><span><em>持续运转。</em></span></span></h1>
   </div>
-  <div class="portrait" id="portrait"><img src="asset/home/header.png" alt="Elson 子洺" fetchpriority="high"></div>
+  <div class="portrait" id="portrait"><img src="asset/thumbs/home-header.jpg" data-full="asset/home/header.png" alt="Elson 子洺" fetchpriority="high"></div>
   <div class="hr">
     <p class="hero-sub"><b>AI 业务系统。</b>我替企业搭建生意背后的运作系统：营销、销售、管理、报表的自动化。<b>14 年品牌经验</b>，现在专注做系统。吉隆坡。</p>
     <div class="hero-cta"><a class="btn" href="https://wa.me/60126824349" target="_blank" rel="noopener">WhatsApp 我 <svg class="i"><use href="#arrow"/></svg></a><a class="btn ghost" href="#built">看我做过的系统</a></div>
@@ -403,35 +547,8 @@ h1,h2,h3{line-height:1.2;letter-spacing:0}
 
   <div class="loop-card rv" id="loopcard">
     <div class="top"><h3>一套会<em>自我进化</em>的个人 AI 系统，关键处由我拍板。</h3><p>NPOS 每晚巡检、备份，并在多台机器之间同步记忆。每周 AI 做一次反思，提出的改动必须经我批准才会生效。</p></div>
-    <svg class="loop-svg h" viewBox="-110 0 1420 250" role="img" aria-label="循环：每晚巡检、备份、记忆同步、每周反思、人工批准">
-      <path class="base" d="M70 90 L1130 90"/>
-      <path class="draw" id="dp" pathLength="1" d="M70 90 L1130 90"/>
-      <path class="ret" id="retp" d="M1130 90 C 1210 90 1210 200 1130 200 L 70 200 C -10 200 -10 90 70 90"/>
-      <circle class="runner" r="7"><animateMotion dur="10s" repeatCount="indefinite" rotate="auto"><mpath href="#cycle"/></animateMotion></circle>
-      <path id="cycle" fill="none" d="M70 90 L1130 90 C 1210 90 1210 200 1130 200 L 70 200 C -10 200 -10 90 70 90"/>
-      <g class="nd-g">
-        <circle class="node nd" cx="70" cy="90" r="20"/><circle class="node nd" cx="335" cy="90" r="20"/><circle class="node nd" cx="600" cy="90" r="20"/><circle class="node nd" cx="865" cy="90" r="20"/><circle class="node human" cx="1130" cy="90" r="24"/>
-      </g>
-      <path d="M1121 90l6 6 10-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="70" y="136" text-anchor="middle">每晚巡检</text><text class="s" x="70" y="178" text-anchor="middle">检查每个系统</text>
-      <text x="335" y="136" text-anchor="middle">自动备份</text><text class="s" x="335" y="178" text-anchor="middle">每晚进行</text>
-      <text x="600" y="136" text-anchor="middle">记忆同步</text><text class="s" x="600" y="178" text-anchor="middle">多台机器之间</text>
-      <text x="865" y="136" text-anchor="middle">每周反思</text><text class="s" x="865" y="178" text-anchor="middle">AI 提出改动</text>
-      <text x="1130" y="136" text-anchor="middle">我来批准</text><text class="s" x="1130" y="178" text-anchor="middle">批准后才生效</text>
-      <text class="s" x="600" y="236" text-anchor="middle">然后循环再来一轮</text>
-    </svg>
-    <svg class="loop-svg v" viewBox="0 0 300 520" role="img" aria-label="循环：每晚巡检、备份、记忆同步、每周反思、人工批准">
-      <path class="base" d="M40 40 L40 440"/>
-      <path class="draw" pathLength="1" d="M40 40 L40 440"/>
-      <circle class="node nd" cx="40" cy="40" r="15"/><circle class="node nd" cx="40" cy="140" r="15"/><circle class="node nd" cx="40" cy="240" r="15"/><circle class="node nd" cx="40" cy="340" r="15"/><circle class="node human" cx="40" cy="440" r="18"/>
-      <path d="M33 440l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="76" y="44">每晚巡检</text><text class="s" x="76" y="66">检查每个系统</text>
-      <text x="76" y="144">自动备份</text><text class="s" x="76" y="166">每晚进行</text>
-      <text x="76" y="244">记忆同步</text><text class="s" x="76" y="266">多台机器之间</text>
-      <text x="76" y="344">每周反思</text><text class="s" x="76" y="366">AI 提出改动</text>
-      <text x="76" y="444">我来批准</text><text class="s" x="76" y="466">批准后才生效</text>
-      <text class="s" x="76" y="506">然后循环再来一轮</text>
-    </svg>
+    <svg class="loop-svg h" viewBox="0 0 1360 360" role="img" aria-label="闭环：每晚巡检、自动备份、记忆同步、每周反思、我来批准，然后回到第一步"><path class="base" d="M190 90H1120"/><path class="ret" d="M1190 90H1280A40 40 0 0 1 1320 130V260A40 40 0 0 1 1280 300H80A40 40 0 0 1 40 260V130A40 40 0 0 1 80 90H158"/><path class="hd" d="M156 80 168 90 156 100z"/><g class="chev"><path transform="translate(680 300) rotate(180)" d="M-7-7 7 0-7 7"/><path transform="translate(1320 195) rotate(90)" d="M-7-7 7 0-7 7"/><path transform="translate(40 195) rotate(-90)" d="M-7-7 7 0-7 7"/></g><g class="st" style="--t:0s"><circle class="node" cx="190" cy="90" r="22"/><text class="nn" x="190" y="97">1</text></g><g class="st" style="--t:0.99s"><circle class="node" cx="430" cy="90" r="22"/><text class="nn" x="430" y="97">2</text></g><g class="st" style="--t:1.98s"><circle class="node" cx="670" cy="90" r="22"/><text class="nn" x="670" y="97">3</text></g><g class="st" style="--t:2.97s"><circle class="node" cx="910" cy="90" r="22"/><text class="nn" x="910" y="97">4</text></g><g class="st hs" style="--t:3.96s"><circle class="ring" cx="1150" cy="90" r="40"/><circle class="hum" cx="1150" cy="90" r="30"/><path class="hk" d="M1137 90l9 9 17-19"/></g><text class="t" x="190" y="160" text-anchor="middle">每晚巡检</text><text class="s" x="190" y="190" text-anchor="middle">检查每个系统</text><text class="t" x="430" y="160" text-anchor="middle">自动备份</text><text class="s" x="430" y="190" text-anchor="middle">每晚进行</text><text class="t" x="670" y="160" text-anchor="middle">记忆同步</text><text class="s" x="670" y="190" text-anchor="middle">多台机器之间</text><text class="t" x="910" y="160" text-anchor="middle">每周反思</text><text class="s" x="910" y="190" text-anchor="middle">AI 提出改动</text><text class="t" x="1150" y="160" text-anchor="middle">我来批准</text><text class="s" x="1150" y="190" text-anchor="middle">批准后才生效</text><rect class="pill" x="1047" y="212" width="206" height="32" rx="16"/><text class="pt" x="1150" y="233" text-anchor="middle">5 · 人工把关</text><text class="s en" x="680" y="342" text-anchor="middle">然后循环再来一轮</text><circle class="runner" r="7"><animateMotion dur="12s" begin="indefinite" repeatCount="indefinite" path="M190 90H1280A40 40 0 0 1 1320 130V260A40 40 0 0 1 1280 300H80A40 40 0 0 1 40 260V130A40 40 0 0 1 80 90H190"/></circle></svg>
+    <svg class="loop-svg v" viewBox="0 0 340 790" role="img" aria-label="闭环：每晚巡检、自动备份、记忆同步、每周反思、我来批准，然后回到第一步"><path class="base" d="M60 100V600"/><path class="ret" d="M60 680V706A30 30 0 0 0 90 736H288A30 30 0 0 0 318 706V54A30 30 0 0 0 288 24H90A30 30 0 0 0 60 54V68"/><path class="hd" d="M50 66 60 78 70 66z"/><g class="chev"><path transform="translate(190 736) rotate(180)" d="M-7-7 7 0-7 7"/><path transform="translate(318 400) rotate(-90)" d="M-7-7 7 0-7 7"/><path transform="translate(190 24) rotate(180)" d="M-7-7 7 0-7 7"/></g><g class="st" style="--t:0s"><circle class="node" cx="60" cy="100" r="22"/><text class="nn" x="60" y="107">1</text></g><g class="st" style="--t:0.85s"><circle class="node" cx="60" cy="230" r="22"/><text class="nn" x="60" y="237">2</text></g><g class="st" style="--t:1.69s"><circle class="node" cx="60" cy="360" r="22"/><text class="nn" x="60" y="367">3</text></g><g class="st" style="--t:2.54s"><circle class="node" cx="60" cy="490" r="22"/><text class="nn" x="60" y="497">4</text></g><g class="st hs" style="--t:3.51s"><circle class="ring" cx="60" cy="640" r="40"/><circle class="hum" cx="60" cy="640" r="30"/><path class="hk" d="M47 640l9 9 17-19"/></g><text class="t" x="108" y="98">每晚巡检</text><text class="s" x="108" y="122">检查每个系统</text><text class="t" x="108" y="228">自动备份</text><text class="s" x="108" y="252">每晚进行</text><text class="t" x="108" y="358">记忆同步</text><text class="s" x="108" y="382">多台机器之间</text><text class="t" x="108" y="488">每周反思</text><text class="s" x="108" y="512">AI 提出改动</text><text class="t" x="108" y="638">我来批准</text><text class="s" x="108" y="662">批准后才生效</text><rect class="pill" x="108" y="676" width="196" height="28" rx="14"/><text class="pt" x="206" y="695" text-anchor="middle">5 · 人工把关</text><text class="s en" x="190" y="770" text-anchor="middle">然后循环再来一轮</text><circle class="runner" r="6"><animateMotion dur="12s" begin="indefinite" repeatCount="indefinite" path="M60 100V706A30 30 0 0 0 90 736H288A30 30 0 0 0 318 706V54A30 30 0 0 0 288 24H90A30 30 0 0 0 60 54V100"/></circle></svg>
   </div>
 
   <div class="plist" id="plist">
@@ -464,14 +581,16 @@ h1,h2,h3{line-height:1.2;letter-spacing:0}
       <div class="flow"><span>排队</span><i></i><span>付款</span><i></i><span>报名</span><i></i><span>开通账号</span></div></div>
     <div class="step rv"><span class="dot"></span><div class="k">系统 02</div><h3>跟 AI 聊天就能管生意</h3><p>员工直接和 ChatGPT 或 Claude 对话，通过 <b>32 个 AI 业务工具</b>把事办完。</p>
       <div class="chips"><span>查询数据</span><span>录入订单</span><span>登记付款</span></div></div>
-    <div class="step rv"><span class="dot"></span><div class="k">系统 03</div><h3>数据总部桌面应用</h3><p>每晚自动汇总数据，报表自己生成。</p>
-      <div class="chips"><span>桌面应用</span><span>每晚自动汇总</span><span>自动报表</span></div></div>
+    <div class="step rv"><span class="dot"></span><div class="k">系统 03</div><h3>数据总部桌面应用</h3><p>每晚自动把学习平台的数据汇总到一张桌面：续报与营收看板、目标追踪、自动报表，还有一个可以直接问数字的 AI 助理。</p>
+      <div class="chips"><span>桌面应用</span><span>每晚自动汇总</span><span>数据看板</span><span>目标追踪</span></div></div>
     <div class="step rv"><span class="dot"></span><div class="k">系统 04</div><h3>旧课程平台迁移</h3><p>完成 98 门课程的迁移对照，前 10 门课程已迁完：<b>179 个回放视频</b>和 <b>448 份 PDF</b>。</p>
       <div class="chips"><span>98 门课程对照</span><span>前 10 门课程已迁移</span></div></div>
     <div class="step rv"><span class="dot"></span><div class="k">系统 05</div><h3>课堂游戏搬回自己的服务器</h3><p>从第三方账号搬到机构自己的服务器，每天备份，出状况自动告警。</p>
       <div class="chips"><span>自有服务器</span><span>每日备份</span><span>自动告警</span></div></div>
   </div>
-</div></div></section>
+</div>
+  <div class="stack rv" id="stack"><div class="sk-head"><div class="k">整合一体的系统</div><h3>营运、数据与记忆，<em>整合一体。</em></h3><p>学习平台负责每天的营运，数据总部每晚读取它，企业大脑把它记下来，AI 助理再把这一切用起来。</p></div><ol class="chain" aria-label="流程：LMS 营运数据每晚汇入数据总部，再进入企业大脑记忆层，由 AI 助理取用"><li class="lk" style="--t:0.0s"><span class="no">1</span><div class="lt">营运</div><h4>LMS 学习平台</h4><ul><li>报名与续报</li><li>课堂与直播课</li><li>测验与作业批改</li><li>家长报告</li><li>WhatsApp 收据与付款提醒</li><li>学生与家长双语界面</li></ul></li><li class="ar2" aria-hidden="true" style="--t:0.75s"><svg class="i"><use href="#arrow"/></svg></li><li class="lk" style="--t:1.5s"><span class="no">2</span><div class="lt">数据</div><h4>营运数据总部</h4><ul><li>每晚自动汇总</li><li>续报与营收看板</li><li>目标追踪</li><li>桌面应用</li></ul></li><li class="ar2" aria-hidden="true" style="--t:2.25s"><svg class="i"><use href="#arrow"/></svg></li><li class="lk" style="--t:3.0s"><span class="no">3</span><div class="lt">记忆</div><h4>企业大脑</h4><ul><li>公司知识自动采集</li><li>每位客户各有记忆</li><li>机器先审核，人只看例外</li><li>每日摘要，可随时撤销</li><li>Company Workspace 里的记忆层</li></ul></li><li class="ar2" aria-hidden="true" style="--t:3.75s"><svg class="i"><use href="#arrow"/></svg></li><li class="lk" style="--t:4.5s"><span class="no">4</span><div class="lt">助理</div><h4>懂业务的 AI</h4><ul><li>员工用 ChatGPT 或 Claude 对话：32 个业务工具</li><li>向数据总部直接问数字</li><li>建在企业大脑之上的文档助理</li></ul></li></ol></div>
+</div></section>
 
 <!-- SERVICES -->
 <section class="sec svc" id="services"><div class="sb" style="width:460px;height:460px;background:var(--mint);left:-140px;top:80px"></div><div class="sb" style="width:380px;height:380px;background:var(--amber);right:-120px;bottom:60px;opacity:.26"></div><div class="wrap">
@@ -499,37 +618,19 @@ h1,h2,h3{line-height:1.2;letter-spacing:0}
 </div></section>
 
 <!-- HERITAGE -->
+<section class="sec about" id="about"><div class="wrap"><div class="ab"><div class="ab-ph rv"><img loading="lazy" decoding="async" src="asset/thumbs/home-about-section.jpg" data-full="asset/home/about%20section.png" width="896" height="1195" alt="Elson 子洺"></div><div class="ab-tx"><h2><span class="rv">一个人。<br>完整的品牌能力。</span></h2><p class="rv" style="--d:1">你好，我是 Elson 子洺。过去 14 年，我是那个创始人在「有好产品、不知道如何让它成为品牌」时第一个打电话来找的人——更别说让人主动观看、分享和购买。</p><p class="rv" style="--d:2">我介于策略师、创意总监和内容制作人之间。我写品牌定位、设计视觉识别，然后真正去拍摄、剪辑、运营社交账号。大多数机构给你一份 PPT，我给你一个已经在运转的品牌。</p><p class="rv" style="--d:3">如今，我把同一套系统思维带进企业本身：自动化、实时看板与 AI 工作流，建立在我每天都在运行的系统之上。品牌、内容，现在是系统：同一门手艺，更大的画布。</p><div class="facts rv" style="--d:4"><div class="fact"><small>所在地</small><b>吉隆坡</b></div><div class="fact"><small>从业年限</small><b>14 年</b></div><div class="fact"><small>专注市场</small><b>东南亚</b></div></div></div></div></div></section>
+
 <section class="sec heri" id="heritage"><div class="wrap">
-  <div class="h-open">
-    <div class="big rv" aria-hidden="true">14</div>
-    <div><div class="eyebrow rv">品牌与内容的底子</div><h2><span class="mask rv"><span>多年来让品牌</span></span><span class="mask rv" style="--d:1"><span>被人看见。</span></span></h2><p class="lead rv">策略、设计、内容、社媒增长，一个人全包。系统思维就是从这里开始的。</p></div>
-  </div>
-  <div class="gal">
-    <figure class="rv"><img loading="lazy" src="asset/home/portfolio%20gallery/4.png" alt="Golden Mask 模特形象照"><figcaption>Golden Mask &middot; 模特形象</figcaption></figure>
-    <figure class="rv"><img loading="lazy" src="asset/home/portfolio%20gallery/Pos2.jpg" alt="Heewon 社媒活动"><figcaption>Heewon &middot; 社媒活动</figcaption></figure>
-    <figure class="rv"><img loading="lazy" src="asset/home/portfolio%20gallery/1.png" alt="鱼生食品摄影"><figcaption>鱼生 &middot; 产品摄影</figcaption></figure>
-    <figure class="rv"><img loading="lazy" src="asset/home/portfolio%20gallery/19.png" alt="福安康鸡肉松海报"><figcaption>福安康 &middot; 活动海报</figcaption></figure>
-    <figure class="rv"><img loading="lazy" src="asset/home/portfolio%20gallery/18.png" alt="Forest Bakery 贝果"><figcaption>Forest Bakery &middot; 贝果</figcaption></figure>
-    <figure class="rv"><img loading="lazy" src="asset/home/portfolio%20gallery/14.png" alt="Golden Mask 绿色版"><figcaption>Golden Mask &middot; 绿色版</figcaption></figure>
-    <figure class="rv"><img loading="lazy" src="asset/home/portfolio%20gallery/10.png" alt="肉干摄影"><figcaption>福安康 &middot; 肉干</figcaption></figure>
-    <figure class="rv"><img loading="lazy" src="asset/home/portfolio%20gallery/21.png" alt="Golden Mask 产品包装盒"><figcaption>Golden Mask &middot; 产品包装</figcaption></figure>
-    <figure class="rv"><img loading="lazy" src="asset/home/portfolio%20gallery/15.png" alt="福安康礼盒包装"><figcaption>福安康食品 &middot; 礼盒包装</figcaption></figure>
-    <figure class="rv"><img loading="lazy" src="asset/home/portfolio%20gallery/Pos4.jpg" alt="Heewon 活动海报"><figcaption>Heewon &middot; 活动海报</figcaption></figure>
-    <figure class="rv"><img loading="lazy" src="asset/home/portfolio%20gallery/7.png" alt="Golden Mask 营销活动"><figcaption>Golden Mask &middot; 营销活动</figcaption></figure>
-    <figure class="rv"><img loading="lazy" src="asset/home/portfolio%20gallery/22.png" alt="产品平铺摄影"><figcaption>产品平铺摄影</figcaption></figure>
-  </div>
-  <div class="cs">
-    <a class="rv" href="case-study-rezeki-gang-zh.html"><span class="y">01</span><h3>Rezeki Gang</h3><p>TikTok IP 12 个月从 0 做到 36.7 万粉丝，最高单条视频 361 万次观看。</p><svg class="i ar"><use href="#arrow"/></svg></a>
-    <a class="rv" href="case-study-double-bells-zh.html"><span class="y">02</span><h3>Double Bells MY</h3><p>带 5 人团队，粉丝从 16 万扭转增长到 24.4 万。</p><svg class="i ar"><use href="#arrow"/></svg></a>
-    <a class="rv" href="case-study-golden-mask-zh.html"><span class="y">03</span><h3>Golden Mask</h3><p>3 周内推出的口罩品牌，高峰月营业额 RM200K，100 多位代理。</p><svg class="i ar"><use href="#arrow"/></svg></a>
-    <a class="rv" href="case-study-forest-bakery-zh.html"><span class="y">04</span><h3>Forest Bakery</h3><p>共同创办手工烘焙坊：完整品牌形象与摄影。</p><svg class="i ar"><use href="#arrow"/></svg></a>
-    <a class="rv" href="case-study-fuan-kang-zh.html"><span class="y">05</span><h3>福安康食品</h3><p>新年食品品牌，全盘营运，5 条以上产品线。</p><svg class="i ar"><use href="#arrow"/></svg></a>
-    <a class="rv" href="case-study-evoluc-zh.html"><span class="y">06</span><h3>Evoluc Marketing</h3><p>多品牌孵化平台，旗下 5 个以上品牌。</p><svg class="i ar"><use href="#arrow"/></svg></a>
-    <a class="rv" href="case-study-heewon-app-zh.html"><span class="y">07</span><h3>Heewon APP</h3><p>主导一款游戏化营销应用的开发。</p><svg class="i ar"><use href="#arrow"/></svg></a>
-    <a class="rv" href="case-study-lokes-ice-cream-zh.html"><span class="y">08</span><h3>Lokes Ice Cream</h3><p>品牌案例。</p><svg class="i ar"><use href="#arrow"/></svg></a>
-    <a class="rv" href="case-study-personal-os-zh.html"><span class="y">09</span><h3>Personal OS</h3><p>我的 AI 系统的早期开源版本。</p><svg class="i ar"><use href="#arrow"/></svg></a>
-  </div>
+  <div class="h-open"><div><h2><span class="mask rv"><span>多年来让品牌</span></span><span class="mask rv" style="--d:1"><span>被人看见。</span></span></h2></div><p class="lead rv">策略、设计、内容、社媒增长，一个人全包。系统思维就是从这里开始的。</p></div>
+  <p class="klabel rv">品牌战绩</p><div class="track"><div class="tk rv" style="--d:0"><div class="n">367K</div><b>账号粉丝增长</b><small>自营与客户账号</small></div><div class="tk rv" style="--d:1"><div class="n">3M+</div><b>单条视频最高播放</b><small>纯自然流量，零投放</small></div><div class="tk rv" style="--d:2"><div class="n">10+</div><b>从零打造的品牌</b><small>餐饮 · 零售 · 创作者 IP</small></div></div>
+  <div class="showcase" id="gallery"><div class="sc-head"><h2>品牌设计。<br><em>摄影。</em></h2><div><p class="lead rv">横跨 14 年项目的品牌视觉、设计系统、包装与摄影精选。点击任一作品可查看大图。</p></div></div>
+  <div class="pills rv" role="group" aria-label="作品筛选"><button type="button" class="pill" data-f="all" aria-pressed="true">全部<i>39</i></button><button type="button" class="pill" data-f="brand" aria-pressed="false">品牌设计<i>26</i></button><button type="button" class="pill" data-f="photo" aria-pressed="false">摄影<i>13</i></button></div>
+  <div class="gmason" id="gmason"><figure class="gt rv" data-cat="photo"><button type="button" class="gt-b" aria-label="Golden Mask — 模特宣传"><img loading="lazy" decoding="async" src="asset/thumbs/home-portfolio-gallery-4.jpg" data-full="asset/home/portfolio%20gallery/4.png" width="600" height="600" alt="Golden Mask — 模特宣传"></button><figcaption><b>Golden Mask — 模特宣传</b><span>宣传摄影 · 2021</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Heewon — 社交媒体推广"><img loading="lazy" decoding="async" src="asset/thumbs/home-portfolio-gallery-Pos2.jpg" data-full="asset/home/portfolio%20gallery/Pos2.jpg" width="2000" height="2000" alt="Heewon — 社交媒体推广"></button><figcaption><b>Heewon — 社交媒体推广</b><span>营销设计 · 2023</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="福安康 — 宣传海报"><img loading="lazy" decoding="async" src="asset/thumbs/home-portfolio-gallery-19.jpg" data-full="asset/home/portfolio%20gallery/19.png" width="700" height="930" alt="福安康 — 宣传海报"></button><figcaption><b>福安康 — 宣传海报</b><span>品牌设计 · 2022</span></figcaption></figure><figure class="gt rv" data-cat="photo"><button type="button" class="gt-b" aria-label="捞生 — 产品摄影"><img loading="lazy" decoding="async" src="asset/thumbs/home-portfolio-gallery-1.jpg" data-full="asset/home/portfolio%20gallery/1.png" width="800" height="800" alt="捞生 — 产品摄影"></button><figcaption><b>捞生 — 产品摄影</b><span>食品摄影 · 2024</span></figcaption></figure><figure class="gt rv" data-cat="photo"><button type="button" class="gt-b" aria-label="Golden Mask — 宣传三人组"><img loading="lazy" decoding="async" src="asset/thumbs/golden-mask-Shooting-design-16.jpg" data-full="asset/golden%20mask/Shooting%26design/16.png" width="400" height="600" alt="Golden Mask — 宣传三人组"></button><figcaption><b>Golden Mask — 宣传三人组</b><span>宣传摄影</span></figcaption></figure><figure class="gt rv" data-cat="photo"><button type="button" class="gt-b" aria-label="森林烘焙坊 — 贝果"><img loading="lazy" decoding="async" src="asset/thumbs/home-portfolio-gallery-18.jpg" data-full="asset/home/portfolio%20gallery/18.png" width="500" height="350" alt="森林烘焙坊 — 贝果"></button><figcaption><b>森林烘焙坊 — 贝果</b><span>食品摄影 · 2024</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Heewon — 宣传海报"><img loading="lazy" decoding="async" src="asset/thumbs/home-portfolio-gallery-Pos4.jpg" data-full="asset/home/portfolio%20gallery/Pos4.jpg" width="2000" height="2000" alt="Heewon — 宣传海报"></button><figcaption><b>Heewon — 宣传海报</b><span>营销设计 · 2023</span></figcaption></figure><figure class="gt rv" data-cat="photo"><button type="button" class="gt-b" aria-label="Golden Mask — 绿色系列"><img loading="lazy" decoding="async" src="asset/thumbs/home-portfolio-gallery-14.jpg" data-full="asset/home/portfolio%20gallery/14.png" width="600" height="600" alt="Golden Mask — 绿色系列"></button><figcaption><b>Golden Mask — 绿色系列</b><span>宣传摄影 · 2021</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="福安康食品 — 礼品包装"><img loading="lazy" decoding="async" src="asset/thumbs/home-portfolio-gallery-15.jpg" data-full="asset/home/portfolio%20gallery/15.png" width="500" height="700" alt="福安康食品 — 礼品包装"></button><figcaption><b>福安康食品 — 礼品包装</b><span>包装设计 · 2022</span></figcaption></figure><figure class="gt rv" data-cat="photo"><button type="button" class="gt-b" aria-label="福安康 — 肉干"><img loading="lazy" decoding="async" src="asset/thumbs/home-portfolio-gallery-10.jpg" data-full="asset/home/portfolio%20gallery/10.png" width="800" height="550" alt="福安康 — 肉干"></button><figcaption><b>福安康 — 肉干</b><span>食品摄影 · 2022</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Golden Mask — 产品礼盒"><img loading="lazy" decoding="async" src="asset/thumbs/home-portfolio-gallery-21.jpg" data-full="asset/home/portfolio%20gallery/21.png" width="500" height="350" alt="Golden Mask — 产品礼盒"></button><figcaption><b>Golden Mask — 产品礼盒</b><span>包装设计 · 2021</span></figcaption></figure><figure class="gt rv" data-cat="photo"><button type="button" class="gt-b" aria-label="产品平铺摄影"><img loading="lazy" decoding="async" src="asset/thumbs/home-portfolio-gallery-22.jpg" data-full="asset/home/portfolio%20gallery/22.png" width="500" height="350" alt="产品平铺摄影"></button><figcaption><b>产品平铺摄影</b><span>产品摄影 · 2023</span></figcaption></figure><figure class="gt rv" data-cat="photo"><button type="button" class="gt-b" aria-label="Golden Mask — 宣传拍摄"><img loading="lazy" decoding="async" src="asset/thumbs/home-portfolio-gallery-7.jpg" data-full="asset/home/portfolio%20gallery/7.png" width="600" height="600" alt="Golden Mask — 宣传拍摄"></button><figcaption><b>Golden Mask — 宣传拍摄</b><span>宣传摄影 · 2021</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="森林烘焙坊 — 主标识"><img loading="lazy" decoding="async" src="asset/thumbs/forest-bakery-forest-bakery-black-logo-01.jpg" data-full="asset/forest%20bakery/forest%20bakery%20black%20logo-01.png" width="2550" height="2550" alt="森林烘焙坊 — 主标识"></button><figcaption><b>森林烘焙坊 — 主标识</b><span>品牌设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="福安康 — 贡品海报"><img loading="lazy" decoding="async" src="asset/thumbs/fuankang-14.jpg" data-full="asset/fuankang/14.png" width="800" height="550" alt="福安康 — 贡品海报"></button><figcaption><b>福安康 — 贡品海报</b><span>品牌设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Golden Mask — KF94 及 KF99 产品系列"><img loading="lazy" decoding="async" src="asset/thumbs/golden-mask-Shooting-design-1.jpg" data-full="asset/golden%20mask/Shooting%26design/1.png" width="600" height="600" alt="Golden Mask — KF94 及 KF99 产品系列"></button><figcaption><b>Golden Mask — KF94 及 KF99 产品系列</b><span>品牌设计</span></figcaption></figure><figure class="gt rv" data-cat="photo"><button type="button" class="gt-b" aria-label="森林烘焙坊 — 三明治系列"><img loading="lazy" decoding="async" src="asset/forest%20bakery/case/16.png" width="500" height="350" alt="森林烘焙坊 — 三明治系列"></button><figcaption><b>森林烘焙坊 — 三明治系列</b><span>食品摄影</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Double Bells — Vico Didi &amp; Friends 产品活动"><img loading="lazy" decoding="async" src="asset/thumbs/double-bells-FB-SOCIAL-POST-CASE2.jpg" data-full="asset/double%20bells/FB%20SOCIAL%20POST%20CASE2.jpg" width="1290" height="1854" alt="Double Bells — Vico Didi &amp; Friends 产品活动"></button><figcaption><b>Double Bells — Vico Didi &amp; Friends 产品活动</b><span>营销设计</span></figcaption></figure><figure class="gt rv" data-cat="photo"><button type="button" class="gt-b" aria-label="Golden Mask — 豪华商场 Slim Face"><img loading="lazy" decoding="async" src="asset/thumbs/golden-mask-Shooting-design-3.jpg" data-full="asset/golden%20mask/Shooting%26design/3.png" width="600" height="600" alt="Golden Mask — 豪华商场 Slim Face"></button><figcaption><b>Golden Mask — 豪华商场 Slim Face</b><span>宣传摄影</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Heewon — 推广海报"><img loading="lazy" decoding="async" src="asset/thumbs/heewon-poster-Post1.jpg" data-full="asset/heewon/poster/Post1.jpg" width="2000" height="2000" alt="Heewon — 推广海报"></button><figcaption><b>Heewon — 推广海报</b><span>营销设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="森林烘焙坊 — 芋泥盒子蛋糕"><img loading="lazy" decoding="async" src="asset/thumbs/forest-bakery-case-9.jpg" data-full="asset/forest%20bakery/case/9.png" width="600" height="600" alt="森林烘焙坊 — 芋泥盒子蛋糕"></button><figcaption><b>森林烘焙坊 — 芋泥盒子蛋糕</b><span>品牌设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Double Bells — 月度之星 Mango Frulato"><img loading="lazy" decoding="async" src="asset/thumbs/double-bells-FB-SOCIAL-POST-CASE3.jpg" data-full="asset/double%20bells/FB%20SOCIAL%20POST%20CASE3.jpg" width="1290" height="1835" alt="Double Bells — 月度之星 Mango Frulato"></button><figcaption><b>Double Bells — 月度之星 Mango Frulato</b><span>营销设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Golden Mask — KF94 新品宣传横幅"><img loading="lazy" decoding="async" src="asset/golden%20mask/Shooting%26design/17.png" width="500" height="250" alt="Golden Mask — KF94 新品宣传横幅"></button><figcaption><b>Golden Mask — KF94 新品宣传横幅</b><span>营销设计</span></figcaption></figure><figure class="gt rv" data-cat="photo"><button type="button" class="gt-b" aria-label="福安康 — 捞生"><img loading="lazy" decoding="async" src="asset/thumbs/fuankang-3.jpg" data-full="asset/fuankang/3.png" width="800" height="800" alt="福安康 — 捞生"></button><figcaption><b>福安康 — 捞生</b><span>食品摄影</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Heewon — 推广海报"><img loading="lazy" decoding="async" src="asset/thumbs/heewon-poster-Pos3.jpg" data-full="asset/heewon/poster/Pos3.jpg" width="2000" height="2000" alt="Heewon — 推广海报"></button><figcaption><b>Heewon — 推广海报</b><span>营销设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="森林烘焙坊 — 实体印刷品牌展板"><img loading="lazy" decoding="async" src="asset/thumbs/forest-bakery-Printing-Board.jpg" data-full="asset/forest%20bakery/Printing%20Board.png" width="500" height="500" alt="森林烘焙坊 — 实体印刷品牌展板"></button><figcaption><b>森林烘焙坊 — 实体印刷品牌展板</b><span>品牌设计</span></figcaption></figure><figure class="gt rv" data-cat="photo"><button type="button" class="gt-b" aria-label="Golden Mask — 奢华环境双模特"><img loading="lazy" decoding="async" src="asset/thumbs/golden-mask-Shooting-design-5.jpg" data-full="asset/golden%20mask/Shooting%26design/5.png" width="600" height="600" alt="Golden Mask — 奢华环境双模特"></button><figcaption><b>Golden Mask — 奢华环境双模特</b><span>宣传摄影</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Double Bells — Cabaran RM50 Berapa Sajian"><img loading="lazy" decoding="async" src="asset/thumbs/double-bells-FB-SOCIAL-POST-CASE1.jpg" data-full="asset/double%20bells/FB%20SOCIAL%20POST%20CASE1.jpg" width="1290" height="1930" alt="Double Bells — Cabaran RM50 Berapa Sajian"></button><figcaption><b>Double Bells — Cabaran RM50 Berapa Sajian</b><span>营销设计</span></figcaption></figure><figure class="gt rv" data-cat="photo"><button type="button" class="gt-b" aria-label="森林烘焙坊 — 中秋月饼礼盒"><img loading="lazy" decoding="async" src="asset/thumbs/forest-bakery-case-19.jpg" data-full="asset/forest%20bakery/case/19.png" width="500" height="350" alt="森林烘焙坊 — 中秋月饼礼盒"></button><figcaption><b>森林烘焙坊 — 中秋月饼礼盒</b><span>产品摄影</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Heewon — App 界面"><img loading="lazy" decoding="async" src="asset/thumbs/heewon-Untitled-design-2.jpg" data-full="asset/heewon/Untitled%20design/2.png" width="1080" height="1920" alt="Heewon — App 界面"></button><figcaption><b>Heewon — App 界面</b><span>App 设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Golden Mask — 莫兰迪系列新品"><img loading="lazy" decoding="async" src="asset/golden%20mask/Shooting%26design/18.png" width="500" height="250" alt="Golden Mask — 莫兰迪系列新品"></button><figcaption><b>Golden Mask — 莫兰迪系列新品</b><span>营销设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="福安康 — 产品"><img loading="lazy" decoding="async" src="asset/thumbs/fuankang-17.jpg" data-full="asset/fuankang/17.png" width="800" height="550" alt="福安康 — 产品"></button><figcaption><b>福安康 — 产品</b><span>品牌设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Double Bells — Didi &amp; Friends Crunchies 上市"><img loading="lazy" decoding="async" src="asset/thumbs/double-bells-FB-SOCIAL-POST-CASE4.jpg" data-full="asset/double%20bells/FB%20SOCIAL%20POST%20CASE4.jpg" width="1290" height="1846" alt="Double Bells — Didi &amp; Friends Crunchies 上市"></button><figcaption><b>Double Bells — Didi &amp; Friends Crunchies 上市</b><span>营销设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Heewon — 推广海报"><img loading="lazy" decoding="async" src="asset/thumbs/heewon-poster-Pos7.jpg" data-full="asset/heewon/poster/Pos7.jpg" width="2000" height="2000" alt="Heewon — 推广海报"></button><figcaption><b>Heewon — 推广海报</b><span>营销设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Evoluc — 品牌设计图"><img loading="lazy" decoding="async" src="asset/thumbs/evoluc-artwork-11.jpg" data-full="asset/evoluc/artwork/11.png" width="700" height="930" alt="Evoluc — 品牌设计图"></button><figcaption><b>Evoluc — 品牌设计图</b><span>品牌设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Heewon — App 界面"><img loading="lazy" decoding="async" src="asset/thumbs/heewon-Untitled-design-4.jpg" data-full="asset/heewon/Untitled%20design/4.png" width="1080" height="1920" alt="Heewon — App 界面"></button><figcaption><b>Heewon — App 界面</b><span>App 设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="森林烘焙坊 — 巴斯克芝士蛋糕"><img loading="lazy" decoding="async" src="asset/thumbs/forest-bakery-case-1.jpg" data-full="asset/forest%20bakery/case/1.png" width="600" height="600" alt="森林烘焙坊 — 巴斯克芝士蛋糕"></button><figcaption><b>森林烘焙坊 — 巴斯克芝士蛋糕</b><span>品牌设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Evoluc — 品牌设计图"><img loading="lazy" decoding="async" src="asset/thumbs/evoluc-artwork-7.jpg" data-full="asset/evoluc/artwork/7.png" width="1080" height="700" alt="Evoluc — 品牌设计图"></button><figcaption><b>Evoluc — 品牌设计图</b><span>品牌设计</span></figcaption></figure><figure class="gt rv" data-cat="brand"><button type="button" class="gt-b" aria-label="Golden Mask — 品牌徽章"><img loading="lazy" decoding="async" src="asset/golden%20mask/logo-profile-NEW.jpg" width="570" height="579" alt="Golden Mask — 品牌徽章"></button><figcaption><b>Golden Mask — 品牌徽章</b><span>品牌设计</span></figcaption></figure></div>
+  <div class="more"><button type="button" class="btn ghost" id="gmore" data-more="查看全部 {n} 件作品" data-less="收起"></button></div></div>
+  <div class="wk" id="work"><div class="wk-head"><h2>从零开始的品牌，<em>与产品。</em></h2><p class="lead rv">行业各异，打法一致：精准定位、赢得注意力的内容、持续复利的增长——从餐饮品牌到开源 AI 操作系统。</p></div>
+  <div class="spreads"><article class="spread"><a class="sp-media rv" href="case-study-rezeki-gang-zh.html" style="--fit:contain;--fbg:#E6F1FB" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="asset/rezeki%20gang/New%20Project.png" width="472" height="466" alt="Rezeki Gang TikTok 主页"><span class="sp-no">01</span></a><div class="sp-body rv" style="--d:1"><div class="cat">创作者 IP · TikTok · 独立操盘</div><h3>Rezeki Gang</h3><p class="hl">TikTok IP 从 0 做到 367K。</p><p class="desc">以独立创意总监身份，将 @heewon_rezeki.gang 从零增长至 36.7万粉丝，历时 12 个月。策略、脚本、导演、剪辑、数据分析，全由一人完成。</p><div class="sp-m"><div><b>367K</b><span>粉丝数</span></div><div><b>361万</b><span>最高单条播放</span></div><div><b>12个月</b><span>从 0 到规模化</span></div></div><a class="lnk" href="case-study-rezeki-gang-zh.html">阅读完整案例<svg class="i"><use href="#arrow"/></svg></a></div></article><article class="spread"><a class="sp-media rv" href="case-study-personal-os-zh.html" style="--fbg:#1D1D1F" tabindex="-1" aria-hidden="true"><svg class="os" viewBox="0 0 400 330" role="img" aria-label="Personal OS：六个相互连接的组件"><g fill="none" stroke="#fff" stroke-width="1.5" stroke-opacity=".55"><path d="M200 165 200 40M200 165 308 102M200 165 308 228M200 165 200 290M200 165 92 228M200 165 92 102"/><path stroke-dasharray="2 7" d="M200 40 308 102 308 228 200 290 92 228 92 102z"/></g><g fill="#1D1D1F" stroke="#fff" stroke-width="2"><circle cx="200" cy="40" r="15"/><circle cx="308" cy="102" r="15"/><circle cx="308" cy="228" r="15"/><circle cx="200" cy="290" r="15"/><circle cx="92" cy="228" r="15"/><circle cx="92" cy="102" r="15"/></g><circle cx="200" cy="165" r="26" fill="#34A853"/></svg><span class="sp-no">02</span></a><div class="sp-body rv" style="--d:1"><div class="cat">AI 产品 · 开源 · 一人打造 · 2026</div><h3>Personal OS</h3><p class="hl">给自己造了一套 AI 操作系统，然后开源。</p><p class="desc">设计并交付基于 Markdown 的 AI 第二大脑——桌面核心、手机 App、夜间自动化管家。一个人指挥 AI 代理团队完成开发，已在 GitHub 开源上线。</p><div class="sp-m"><div><b>6</b><span>大生态组件</span></div><div><b>v0.7</b><span>开源版本</span></div><div><b>0</b><span>第三方依赖</span></div></div><a class="lnk" href="case-study-personal-os-zh.html">阅读完整案例<svg class="i"><use href="#arrow"/></svg></a></div></article><article class="spread"><a class="sp-media rv" href="case-study-double-bells-zh.html" style="--fit:contain;--fbg:#0D0D0F" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="asset/double%20bells/Phone%20Screen.png" width="400" height="600" alt="Double Bells TikTok 主页"><span class="sp-no">03</span></a><div class="sp-body rv" style="--d:1"><div class="cat">餐饮 · TikTok 运营 · 5人团队</div><h3>Double Bells MY</h3><p class="hl">扭转一个停滞的账号。</p><p class="desc">接手一个 16 万粉丝却停止增长的账号，围绕街头采访与互动游戏重建内容策略，带领 5 人团队将账号做到 24.4 万粉丝。</p><div class="sp-m"><div><b>160K→244K</b><span>粉丝数</span></div><div><b>123万</b><span>最高单条播放</span></div><div><b>6个月</b><span>扭转周期</span></div></div><a class="lnk" href="case-study-double-bells-zh.html">阅读完整案例<svg class="i"><use href="#arrow"/></svg></a></div></article><article class="spread"><a class="sp-media rv" href="case-study-forest-bakery-zh.html" style="--fit:cover;--fbg:#A8F0C0" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="asset/thumbs/forest-bakery-case-1.jpg" data-full="asset/forest%20bakery/case/1.png" width="600" height="600" alt="原味与伯爵红茶巴斯克芝士蛋糕"><span class="sp-no">04</span></a><div class="sp-body rv" style="--d:1"><div class="cat">个人创业 · 品牌设计 · 摄影</div><h3>Forest Bakery</h3><p class="hl">联合创办一个烘焙品牌，全程独立建构。</p><p class="desc">联合创办一家精品烘焙坊，设计 Ø 品牌 Logo、建立视觉识别系统，使用 Nikon Z62 拍摄所有产品照片，并运营小红书、IG 与 FB 长达 18 个月。</p><div class="sp-m"><div><b>900</b><span>小红书粉丝</span></div><div><b>Ø</b><span>品牌完整建构</span></div><div><b>1.5年</b><span>创始人主导</span></div></div><a class="lnk" href="case-study-forest-bakery-zh.html">阅读完整案例<svg class="i"><use href="#arrow"/></svg></a></div></article><article class="spread"><a class="sp-media rv" href="case-study-golden-mask-zh.html" style="--fit:cover;--fbg:#FFD199" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="asset/thumbs/golden-mask-Shooting-design-1.jpg" data-full="asset/golden%20mask/Shooting%26design/1.png" width="600" height="600" alt="Golden Mask KF94 及 KF99 产品系列"><span class="sp-no">05</span></a><div class="sp-body rv" style="--d:1"><div class="cat">电商 · 品牌 · 代理体系 · 2021</div><h3>Golden Mask</h3><p class="hl">3 周建立口罩品牌，单月 RM20万峰值。</p><p class="desc">在 3 周内完成 GOLDEN MASK 的品牌设计、WordPress 电商建站，以及百人代理分销体系搭建，单月营收达 RM20 万峰值。</p><div class="sp-m"><div><b>RM20万</b><span>月峰值营收</span></div><div><b>100+</b><span>代理数量</span></div><div><b>3周</b><span>从零到上线</span></div></div><a class="lnk" href="case-study-golden-mask-zh.html">阅读完整案例<svg class="i"><use href="#arrow"/></svg></a></div></article><article class="spread"><a class="sp-media rv" href="case-study-fuan-kang-zh.html" style="--fit:cover;--fbg:#FFB3C6" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="asset/thumbs/fuankang-17.jpg" data-full="asset/fuankang/17.png" width="800" height="550" alt="福安康礼盒与鸡肉松罐"><span class="sp-no">06</span></a><div class="sp-body rv" style="--d:1"><div class="cat">食品品牌 · 全职能 CEO · 2022–2023</div><h3>福安康食品</h3><p class="hl">一人独揽整个农历新年食品品牌所有职能。</p><p class="desc">管理一个农历新年食品品牌的所有运营层面——采购、库存、财务与 B2B 配送，横跨 5+ 条产品线。一堂关于季节性生意天花板的真实课程。</p><div class="sp-m"><div><b>5+</b><span>产品线</span></div><div><b>CEO</b><span>独立负责</span></div><div><b>1年</b><span>全面运营</span></div></div><a class="lnk" href="case-study-fuan-kang-zh.html">阅读完整案例<svg class="i"><use href="#arrow"/></svg></a></div></article><article class="spread"><a class="sp-media rv" href="case-study-evoluc-zh.html" style="--fit:contain;--fbg:#A8D4F5" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="asset/evoluc/logo.png" width="500" height="500" alt="Evoluc Marketing 标志"><span class="sp-no">07</span></a><div class="sp-body rv" style="--d:1"><div class="cat">多品牌 · 孵化平台 · CEO · 2021–2024</div><h3>Evoluc Marketing</h3><p class="hl">3 年，5+ 个品牌，33% 股权，0% 否决权。</p><p class="desc">联合创办一个多品牌孵化平台，从零打造 5+ 个品牌。三年深度体验：当你有 CEO 头衔却没有匹配的决策权时，会发生什么。</p><div class="sp-m"><div><b>5+</b><span>品牌构建</span></div><div><b>3年</b><span>运营时长</span></div><div><b>33%</b><span>持股比例</span></div></div><a class="lnk" href="case-study-evoluc-zh.html">阅读完整案例<svg class="i"><use href="#arrow"/></svg></a></div></article><article class="spread"><a class="sp-media rv" href="case-study-heewon-app-zh.html" style="--fit:cover;--fbg:#C8AAFF" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="asset/thumbs/heewon-poster-Post1.jpg" data-full="asset/heewon/poster/Post1.jpg" width="2000" height="2000" alt="Heewon Pet World 游戏上线海报"><span class="sp-no">08</span></a><div class="sp-body rv" style="--d:1"><div class="cat">产品 · 应用 · 项目负责人 · 2023–2024</div><h3>Heewon APP</h3><p class="hl">主导逾 RM100 万 App 开发，按时交付，零用户。</p><p class="desc">全程负责一款游戏化营销 App 的开发——历时 1.5 年，投入 RM300–500 万，协调两支开发团队。技术完美交付。先有鸡还是先有蛋的困境，直接催生了后来的 Rezeki Gang 转型。</p><div class="sp-m"><div><b>RM1M+</b><span>总投入</span></div><div><b><svg class="i ck"><use href="#check"/></svg></b><span>成功上线</span></div><div><b>1.5年</b><span>开发历时</span></div></div><a class="lnk" href="case-study-heewon-app-zh.html">阅读完整案例<svg class="i"><use href="#arrow"/></svg></a></div></article></div><p class="also rv">另有：<a href="case-study-lokes-ice-cream-zh.html">Lokes Ice Cream 品牌案例</a></p></div>
 </div></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gallery" hidden><button type="button" class="lb-x" aria-label="关闭"><svg class="i"><use href="#x"/></svg></button><button type="button" class="lb-p" aria-label="上一张"><svg class="i" style="transform:scaleX(-1)"><use href="#arrow"/></svg></button><button type="button" class="lb-n" aria-label="下一张"><svg class="i"><use href="#arrow"/></svg></button><img alt=""><div class="lb-c"><b></b><span></span></div></div>
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
@@ -609,7 +710,7 @@ if(!S)$$('[data-mag],.hero-cta .btn').forEach(function(b){
 /* work list: hover preview card following the cursor */
 var pk=$('#peek');
 if(!S&&pk&&window.matchMedia('(hover:hover)').matches){
-  var px=0,py=0,tx=0,ty=0,run=false;
+  var px=0,py=0,tx=0,ty=0,run=false;function cl(e){var r=$('#plist').getBoundingClientRect(),x=e.clientX+30;if(x+250>r.right)x=e.clientX-280;return Math.max(r.left,Math.min(x,r.right-250))}
   function loop(){px+=(tx-px)*.18;py+=(ty-py)*.18;pk.style.transform='translate('+px+'px,'+py+'px)';if(run)requestAnimationFrame(loop)}
   $$('.prow').forEach(function(r){
     r.addEventListener('mouseenter',function(e){
@@ -617,11 +718,50 @@ if(!S&&pk&&window.matchMedia('(hover:hover)').matches){
       pk.querySelector('.pv').textContent=r.querySelector('.no').textContent;
       pk.querySelector('b').textContent=r.querySelector('h3').textContent;
       pk.querySelector('span').textContent=r.dataset.fact;
-      px=tx=e.clientX+30;py=ty=e.clientY-60;pk.classList.add('on');if(!run){run=true;loop()}});
-    r.addEventListener('mousemove',function(e){tx=Math.min(e.clientX+30,innerWidth-280);ty=e.clientY-60});
+      px=tx=cl(e);py=ty=e.clientY-60;pk.classList.add('on');if(!run){run=true;loop()}});
+    r.addEventListener('mousemove',function(e){tx=cl(e);ty=e.clientY-60});
     r.addEventListener('mouseleave',function(){pk.classList.remove('on');run=false});
   });
 }
+})();
+</script>
+<script>
+(function(){
+var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return[].slice.call((c||document).querySelectorAll(s))};
+var tiles=$$('.gt'),pills=$$('.pill'),more=$('#gmore'),lb=$('#lb');
+if(!tiles.length)return;
+var LIM=15,filter='all',expanded=/[?&]shot=1/.test(location.search),cur=-1;
+function apply(){
+  var shown=0,tot=0;
+  tiles.forEach(function(t){var m=filter==='all'||t.dataset.cat===filter;if(m)tot++;var s=m&&(expanded||shown<LIM);if(s)shown++;t.hidden=!s});
+  var wrap=more.parentNode;
+  if(tot<=LIM){wrap.hidden=true}else{wrap.hidden=false;more.textContent=expanded?more.dataset.less:more.dataset.more.replace('{n}',tot)}
+}
+pills.forEach(function(p){p.addEventListener('click',function(){filter=p.dataset.f;pills.forEach(function(q){q.setAttribute('aria-pressed',q===p?'true':'false')});apply()})});
+more.addEventListener('click',function(){expanded=!expanded;apply()});
+apply();
+/* lightbox */
+var img=$('img',lb),cb=$('.lb-c b',lb),cs=$('.lb-c span',lb),last=null;
+function vis(){return tiles.filter(function(t){return !t.hidden})}
+function show(i){var v=vis();if(!v.length)return;cur=(i+v.length)%v.length;var t=v[cur],im=$('img',t);img.src=im.dataset.full||im.currentSrc||im.src;img.alt=im.alt;cb.textContent=$('figcaption b',t).textContent;cs.textContent=$('figcaption span',t).textContent}
+function open(t){last=document.activeElement;lb.hidden=false;lb.classList.add('on');document.body.style.overflow='hidden';show(vis().indexOf(t));$('.lb-x',lb).focus()}
+function close(){lb.classList.remove('on');lb.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+tiles.forEach(function(t){$('.gt-b',t).addEventListener('click',function(){open(t)})});
+$('.lb-x',lb).addEventListener('click',close);
+$('.lb-p',lb).addEventListener('click',function(){show(cur-1)});
+$('.lb-n',lb).addEventListener('click',function(){show(cur+1)});
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1)});
+})();
+
+</script>
+<script>
+(function(){
+var lc=document.getElementById('loopcard'),sk=document.getElementById('stack');
+if(!('IntersectionObserver' in window)||document.documentElement.classList.contains('static'))return;
+function watch(el,fn){if(!el)return;new IntersectionObserver(function(es){es.forEach(function(e){fn(e.isIntersecting)})},{threshold:.35}).observe(el)}
+watch(lc,function(on){lc.classList.toggle('live',on);if(on)[].slice.call(lc.querySelectorAll('animateMotion')).forEach(function(a){try{a.beginElement()}catch(e){}})});
+watch(sk,function(on){sk.classList.toggle('live',on)});
 })();
 </script>
 </body>
