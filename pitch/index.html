@@ -90,6 +90,9 @@ aside.note{display:none}
 
 /* ---------- 1 cover ---------- */
 #net{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.9}
+.cover-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.42}
+.cover:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--night) 18%,rgba(14,15,16,.72) 55%,rgba(14,15,16,.35));pointer-events:none}
+#net{opacity:.5!important}
 .cover .inner{max-width:1240px}
 .cover .glow{position:absolute;width:60vmax;height:60vmax;right:-20vmax;top:-20vmax;border-radius:50%;background:radial-gradient(circle,rgba(52,168,83,.18),transparent 62%);z-index:0;animation:breathe 9s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.12);opacity:.7}}
@@ -261,7 +264,7 @@ aside.note{display:none}
 .bar-row .track{height:58px;border-radius:16px;background:rgba(255,255,255,.05);overflow:hidden}
 .bar-row .fill{height:100%;width:0;border-radius:16px;transition:width 1.8s var(--ease);display:flex;align-items:center;padding:0 18px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
 .bar-row.a .fill{background:linear-gradient(90deg,#5b3b36,#C0563F);color:#fff}
-.bar-row.b .fill{background:linear-gradient(90deg,#1E7E34,#34A853);color:#fff}
+.bar-row.b .fill{overflow:visible;white-space:nowrap;background:linear-gradient(90deg,#1E7E34,#34A853);color:#fff}
 .tbd{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:99px;background:var(--amber);color:#5a3a00;vertical-align:middle;margin-left:6px}
 .compare{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
 .compare div{border:1px solid var(--night-line);border-radius:20px;padding:16px;font-size:14px;color:rgba(244,244,242,.6);line-height:1.5}
@@ -451,6 +454,7 @@ html[data-l=en] .drow .hu:before{content:"YOU"}
 .fw-card{width:38%}
 .fw-start{left:-4%;top:0;max-width:26%}
 
+.price small.from{font-size:.45em;font-family:var(--sans);font-weight:500;opacity:.7;margin-left:2px}.price small.pnote{display:block;font-size:12.5px;font-family:var(--sans);font-weight:500;color:var(--ink-muted);margin-top:4px;letter-spacing:0}.bar-row small.from{font-size:.6em;font-weight:500;opacity:.7}
 /* ---------- static / reduced motion ---------- */
 html.static *,html.static *:before,html.static *:after{animation:none!important;transition:none!important}
 html.static .st,html.static .line-mask>span,html.static .layer,html.static .guard,html.static .sc{opacity:1;transform:none}
@@ -519,6 +523,7 @@ html.static .st,html.static .line-mask>span,html.static .layer,html.static .guar
 
 <!-- 01 COVER -->
 <section class="slide dark cover" data-name="cover">
+  <video class="cover-vid" src="img/opening.mp4" poster="img/opening.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="glow" aria-hidden="true"></div>
   <div class="inner">
@@ -843,7 +848,7 @@ html.static .st,html.static .line-mask>span,html.static .layer,html.static .guar
     <div>
       <div class="bars">
         <div class="bar-row a st d2"><div class="top-l"><span><span class="zh">多请 3 位客服／行政（一年）</span><span class="en">3 more admin / CS staff (per year)</span></span><b>RM 108,000</b></div><div class="track"><div class="fill" data-w="100"><span class="zh">月薪 RM 3,000 × 12 个月 × 3 人，还没算 EPF、培训、流失</span><span class="en">RM 3,000 × 12 × 3, before EPF, training and turnover</span></span></div></div></div>
-        <div class="bar-row b st d3"><div class="top-l"><span><span class="zh">一套营运系统</span><span class="en">One business system</span></span><b>RM —<span class="tbd"><span class="zh">配套待定</span><span class="en">TBC</span></span></b></div><div class="track"><div class="fill" data-w="34"><span class="zh">一次建好・每月维护</span><span class="en">Build once · monthly care</span></span></div></div></div>
+        <div class="bar-row b st d3"><div class="top-l"><span><span class="zh">一套营运系统</span><span class="en">One business system</span></span><b>RM 15,000<small class="from"><span class="zh"> 起</span><span class="en">+</span></small></b></div><div class="track"><div class="fill" data-w="14"><span class="zh">一次建好・按里程碑付款</span><span class="en">Build once · milestone payments</span></span></div></div></div>
       </div>
       <div class="compare st d4">
         <div><b><span class="zh">24 小时</span><span class="en">24 hours</span></b><span class="zh">不请假、不会忘记跟进</span><span class="en">No leave, no forgotten follow-ups</span></div>
@@ -865,7 +870,7 @@ html.static .st,html.static .line-mask>span,html.static .layer,html.static .guar
         <div class="iv st d2"><span class="tg"><span class="zh">一次性</span><span class="en">One-off</span></span><h3><span class="zh">① 设备</span><span class="en">① Hardware</span></h3><p><span class="zh">AI 大多在云端跑，现有电脑多数够用。要 24 小时跑自动化，才加一台小主机。</span><span class="en">Most AI runs in the cloud; existing laptops usually suffice. Add one small always-on machine for 24/7 automation.</span></p><div class="pr"><span class="zh">例：Mac mini（M6）</span><span class="en">e.g. Mac mini (M6)</span><b>RM 3,799 <small><span class="zh">起</span><span class="en">from</span></small></b></div></div>
         <div class="iv st d3"><span class="tg"><span class="zh">每人每月</span><span class="en">Per seat / month</span></span><h3><span class="zh">② AI 订阅</span><span class="en">② AI subscriptions</span></h3><p><span class="zh">员工日常用的 AI 助理，选一家就好。已有 Google Workspace 的，已内含 Gemini。</span><span class="en">One AI assistant for daily work — pick one. Google Workspace plans already include Gemini.</span></p><div class="pr"><span>ChatGPT Business / Claude Team</span><b>US$20–25 <small><span class="zh">/人/月</span><span class="en">/seat/mo</span></small></b></div></div>
         <div class="iv st d4"><span class="tg"><span class="zh">按用量</span><span class="en">Usage-based</span></span><h3><span class="zh">③ API 与讯息</span><span class="en">③ API &amp; messaging</span></h3><p><span class="zh">AI 客服、自动报告、内容生成按用量算；WhatsApp 官方 API 按讯息算。</span><span class="en">AI service, reports and content are billed by usage; the official WhatsApp API is billed per message.</span></p><div class="pr"><span><span class="zh">WhatsApp 营销讯息</span><span class="en">WhatsApp marketing msg</span></span><b>≈ US$0.10 <small><span class="zh">/则</span><span class="en">/msg</span></small></b></div></div>
-        <div class="iv st d5"><span class="tg"><span class="zh">建置＋维护</span><span class="en">Build + care</span></span><h3><span class="zh">④ 系统建置</span><span class="en">④ System build</span></h3><p><span class="zh">把工具接成你的企业 OS：一次建置，之后每月维护与优化。</span><span class="en">Connecting it all into your Business OS: build once, then monthly care and tuning.</span></p><div class="pr"><span><span class="zh">见合作方式</span><span class="en">See packages</span></span><b>RM —<span class="tbd"><span class="zh">待定</span><span class="en">TBC</span></span></b></div></div>
+        <div class="iv st d5"><span class="tg"><span class="zh">建置＋维护</span><span class="en">Build + care</span></span><h3><span class="zh">④ 系统建置</span><span class="en">④ System build</span></h3><p><span class="zh">把工具接成你的企业 OS：一次建置，之后每月维护与优化。</span><span class="en">Connecting it all into your Business OS: build once, then monthly care and tuning.</span></p><div class="pr"><span><span class="zh">速赢方案起</span><span class="en">Quick win from</span></span><b>RM 5,000</b></div></div>
       </div>
       <div class="calc st d3">
         <h4><span class="zh">预算估算器</span><span class="en">Budget estimator</span></h4>
@@ -895,13 +900,13 @@ html.static .st,html.static .line-mask>span,html.static .layer,html.static .guar
     <div class="kicker st"><span class="zh">合作方式</span><span class="en">How we work together</span></div>
     <h2 class="h-l st d1"><span class="zh">先诊断，再做一个见效的，<br>最后接成整套。</span><span class="en">Diagnose first. Ship one quick win.<br>Then connect the whole business.</span></h2>
     <div class="pk-wrap">
-      <div class="pk s1 st d2"><span class="no">01</span><h3><span class="zh">业务诊断</span><span class="en">Business diagnosis</span></h3><div class="price">RM —<span class="tbd"><span class="zh">待定</span><span class="en">TBC</span></span></div><div class="dur"><span class="zh">1–2 星期</span><span class="en">1–2 weeks</span></div><ul><li><span class="zh">访谈老板和团队、看现有流程</span><span class="en">Interviews and a walk-through of your workflow</span></li><li><span class="zh">找出最花时间、最漏钱的 3 个地方</span><span class="en">The 3 biggest time and money leaks</span></li><li><span class="zh">一份可以照着做的路线图</span><span class="en">A roadmap you can act on</span></li></ul></div>
-      <div class="pk s2 st d3"><span class="no">02</span><h3><span class="zh">快速见效</span><span class="en">Quick win</span></h3><div class="price">RM —<span class="tbd"><span class="zh">待定</span><span class="en">TBC</span></span></div><div class="dur"><span class="zh">2–4 星期 · 一个模块</span><span class="en">2–4 weeks · one module</span></div><ul><li><span class="zh">例如：AI 客服、自动跟进、每日老板报告</span><span class="en">e.g. AI customer service, auto follow-up, daily owner report</span></li><li><span class="zh">接上你现有的 WhatsApp 和资料</span><span class="en">Connected to your WhatsApp and data</span></li><li><span class="zh">教团队用到会</span><span class="en">Team trained until it sticks</span></li></ul></div>
-      <div class="pk s3 st d4"><span class="ribbon"><span class="zh">完整</span><span class="en">Full</span></span><span class="no">03</span><h3><span class="zh">企业营运系统</span><span class="en">Business OS</span></h3><div class="price">RM —<span class="tbd"><span class="zh">待定</span><span class="en">TBC</span></span></div><div class="dur"><span class="zh">1–3 个月 · 按里程碑付款</span><span class="en">1–3 months · milestone payments</span></div><ul><li><span class="zh">营销、成交、团队、数据接成一套</span><span class="en">Marketing, sales, team and data in one system</span></li><li><span class="zh">营运数据总部 + 企业大脑记忆层</span><span class="en">Operations data HQ + enterprise brain</span></li><li><span class="zh">每周自我检讨，改动经你批准</span><span class="en">Weekly self-review, changes need your approval</span></li></ul></div>
+      <div class="pk s1 st d2"><span class="no">01</span><h3><span class="zh">业务诊断</span><span class="en">Business diagnosis</span></h3><div class="price">RM 2,500<small class="pnote"><span class="zh">固定价 · 30 天内搭建全额抵扣</span><span class="en">Fixed · credited if you build within 30 days</span></small></div><div class="dur"><span class="zh">1–2 星期</span><span class="en">1–2 weeks</span></div><ul><li><span class="zh">访谈老板和团队、看现有流程</span><span class="en">Interviews and a walk-through of your workflow</span></li><li><span class="zh">找出最花时间、最漏钱的 3 个地方</span><span class="en">The 3 biggest time and money leaks</span></li><li><span class="zh">一份可以照着做的路线图</span><span class="en">A roadmap you can act on</span></li></ul></div>
+      <div class="pk s2 st d3"><span class="no">02</span><h3><span class="zh">快速见效</span><span class="en">Quick win</span></h3><div class="price">RM 5,000<small class="from"><span class="zh"> 起</span><span class="en">+</span></small></div><div class="dur"><span class="zh">2–4 星期 · 一个模块</span><span class="en">2–4 weeks · one module</span></div><ul><li><span class="zh">例如：AI 客服、自动跟进、每日老板报告</span><span class="en">e.g. AI customer service, auto follow-up, daily owner report</span></li><li><span class="zh">接上你现有的 WhatsApp 和资料</span><span class="en">Connected to your WhatsApp and data</span></li><li><span class="zh">教团队用到会</span><span class="en">Team trained until it sticks</span></li></ul></div>
+      <div class="pk s3 st d4"><span class="ribbon"><span class="zh">完整</span><span class="en">Full</span></span><span class="no">03</span><h3><span class="zh">企业营运系统</span><span class="en">Business OS</span></h3><div class="price">RM 15,000<small class="from"><span class="zh"> 起</span><span class="en">+</span></small></div><div class="dur"><span class="zh">1–3 个月 · 按里程碑付款</span><span class="en">1–3 months · milestone payments</span></div><ul><li><span class="zh">营销、成交、团队、数据接成一套</span><span class="en">Marketing, sales, team and data in one system</span></li><li><span class="zh">营运数据总部 + 企业大脑记忆层</span><span class="en">Operations data HQ + enterprise brain</span></li><li><span class="zh">每周自我检讨，改动经你批准</span><span class="en">Weekly self-review, changes need your approval</span></li></ul></div>
     </div>
     <div class="stair st d5"><span class="zh">每一步都可以停在这里</span><span class="en">You can stop after any step</span><i></i><span class="zh">做得好才走下一步</span><span class="en">Move on only when it works</span></div>
   </div>
-  <aside class="note"><span class="zh">【待 Elson 填】三档的名称、价钱、天数照新配套改；如果新配套不是三档，告诉我重排。</span><span class="en">[For Elson] Update names, prices and durations to the new packages; if it isn't three tiers, I'll re-lay it out.</span></aside>
+  <aside class="note"><span class="zh">价钱照作品集 /plan/ 原有价：诊断 RM 2,500（30 天内搭建全额抵扣）、速赢 RM 5,000 起、企业 OS RM 15,000 起；维护与顾问按规模另报。新配套定了再换。</span><span class="en">Prices follow the portfolio /plan/ page: diagnosis RM 2,500 (credited within 30 days), quick win from RM 5,000, Business OS from RM 15,000; care and consulting quoted by size.</span></aside>
 </section>
 
 <!-- 12 CTA -->
