@@ -365,6 +365,25 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
 .stagger-grid > * { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
 .stagger-grid > *.visible { opacity: 1; transform: none; }
 .stagger-grid > *:nth-child(1){transition-delay:.05s} .stagger-grid > *:nth-child(2){transition-delay:.15s} .stagger-grid > *:nth-child(3){transition-delay:.25s}
+
+/* ── AI Business Systems (2026-12-12) ── */
+.ai-section { padding: 20px 0 100px; }
+.ai-head { max-width: 760px; margin-bottom: 40px; }
+.ai-head h2 { font-family: 'Fraunces', 'PingFang SC', serif; font-size: clamp(32px,4vw,48px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 14px 0 14px; }
+.ai-head h2 em { font-style: italic; font-weight: 500; color: var(--green-dark); }
+.ai-head p { font-size: 17px; color: var(--ink-muted); line-height: 1.7; }
+.ai-grid { grid-template-columns: repeat(4, 1fr); }
+.ai-grid .price-amt { font-size: 28px; }
+.ai-grid .service-card { padding: 28px 24px; }
+.ai-grid .service-title { font-size: 22px; }
+.ai-grid .service-price { flex-direction: column; align-items: flex-start; }
+.ai-grid .price-amt { white-space: nowrap; }
+.ai-grid .service-cta { margin-top: 12px; }
+.ai-systems { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; color: var(--ink-muted); }
+.ai-systems span.chip { background: white; border: 1px solid var(--line); border-radius: 100px; padding: 7px 14px; color: var(--ink); font-weight: 500; }
+.ai-fine { margin-top: 18px; font-size: 13px; color: var(--ink-muted); }
+@media (max-width: 1000px) { .ai-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .ai-grid { grid-template-columns: 1fr; } }
 </style>
   <script defer src="https://stats.ecms.my/script.js" data-website-id="4388ad13-4671-44e0-9a4c-24cfae469e49" data-host-url="https://stats.ecms.my"></script>
 </head>
@@ -398,7 +417,8 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
     <div class="hero-btns">
       <a href="https://wa.me/60126824349" class="btn-primary">WhatsApp 咨询</a>
       <a href="https://elson-price-catalog.vercel.app/index-zh.html" class="btn-ghost">查看价目表 →</a>
-      <a href="index-zh.html#work" class="btn-ghost">← 查看案例</a>
+      <a href="#ai-systems" class="btn-ghost">AI 业务系统 ↓</a>
+      <a href="portfolio-zh.html#work" class="btn-ghost">← 查看案例</a>
     </div>
   </div>
 </header>
@@ -488,6 +508,113 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
       </div>
 
     </div>
+  </div>
+</section>
+
+<!-- AI 业务系统（2026-12-12） -->
+<section class="ai-section" id="ai-systems">
+  <div class="wrap">
+    <div class="ai-head">
+      <div class="section-tag">AI 业务系统</div>
+      <h2>品牌背后的系统——<em>每天自己跑</em>。</h2>
+      <p>除了品牌与内容，我也打造生意背后的营运系统：营销、销售、管理、报表的自动化，客制化资料库与即时数据面板，以及用 AI 优化的工作流程。每个合作都从诊断开始。</p>
+    </div>
+    <div class="services-grid ai-grid stagger-grid">
+
+      <div class="service-card">
+        <div class="service-badge">建议起点</div>
+        <div class="service-icon">🔍</div>
+        <div class="service-title">业务诊断</div>
+        <p class="service-desc">用 1–2 周看清楚时间和钱漏在哪里——先看清楚，再决定做什么。</p>
+        <div class="service-includes">您会拿到</div>
+        <ul class="service-list">
+          <li>现况流程图＋浪费估算</li>
+          <li>按回报排序的机会清单</li>
+          <li>90 天路线图＋落地报价</li>
+          <li>30 天内签落地，全额抵扣</li>
+        </ul>
+        <div class="service-price">
+          <div>
+            <span class="from-label">固定价</span>
+            <div class="price-amt">RM 2,500</div>
+            <div class="price-note">1–2 周 · 一次付清</div>
+          </div>
+          <a href="https://wa.me/60126824349" class="service-cta">预约诊断 →</a>
+        </div>
+      </div>
+
+
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <div class="service-title">快速落地包</div>
+        <p class="service-desc">挑一个模块、固定范围、做到好——最快感受到差别。</p>
+        <div class="service-includes">任选一个</div>
+        <ul class="service-list">
+          <li>WhatsApp AI 客服＋跟进</li>
+          <li>报表自动化＋数据面板</li>
+          <li>客户资料库整理</li>
+          <li>SOP＋员工 AI 助理</li>
+        </ul>
+        <div class="service-price">
+          <div>
+            <span class="from-label">起</span>
+            <div class="price-amt">RM 5,000</div>
+            <div class="price-note">2–4 周 · 50%／50% 付款</div>
+          </div>
+          <a href="https://wa.me/60126824349" class="service-cta">获取报价 →</a>
+        </div>
+      </div>
+
+
+      <div class="service-card featured">
+        <div class="service-badge">完整方案</div>
+        <div class="service-icon">🧠</div>
+        <div class="service-title">企业 OS</div>
+        <p class="service-desc">资料库、数据面板、自动化、AI 助理——按诊断路线图分期交付。</p>
+        <div class="service-includes">包括</div>
+        <ul class="service-list">
+          <li>客制化资料库＋即时面板</li>
+          <li>营销、销售、营运自动化</li>
+          <li>团队专用 AI 助理</li>
+          <li>按里程碑付款 30／30／30／10</li>
+        </ul>
+        <div class="service-price">
+          <div>
+            <span class="from-label">起</span>
+            <div class="price-amt">RM 15,000</div>
+            <div class="price-note">1–3 个月 · 分期</div>
+          </div>
+          <a href="https://wa.me/60126824349" class="service-cta">获取报价 →</a>
+        </div>
+      </div>
+
+
+      <div class="service-card">
+        <div class="service-icon">🛠️</div>
+        <div class="service-title">维护与优化</div>
+        <p class="service-desc">让系统保持健康，每个月都更好用。</p>
+        <div class="service-includes">包括</div>
+        <ul class="service-list">
+          <li>系统监控＋小改动</li>
+          <li>AI 额度管理</li>
+          <li>每月一次优化建议</li>
+          <li>上线后 30 天免费修正</li>
+        </ul>
+        <div class="service-price">
+          <div>
+            <span class="from-label">起／月</span>
+            <div class="price-amt">RM 600</div>
+            <div class="price-note">按系统大小</div>
+          </div>
+          <a href="https://wa.me/60126824349" class="service-cta">询问维护 →</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="ai-systems">建立在我每天在用的系统上：
+      <span class="chip">Company Workspace 企业工作台</span><span class="chip">AI ECOS 营销 AI</span><span class="chip">ECMS 会员商城</span><a class="chip" href="case-study-personal-os-zh.html" style="text-decoration:none;background:white;border:1px solid var(--line);border-radius:100px;padding:7px 14px;color:var(--ink);font-weight:500">自我进化个人 OS →</a>
+    </div>
+    <p class="ai-fine">以上为起价，以诊断后的报价为准。帐号（WhatsApp Business、Meta、网域）开在贵公司名下，资料按 PDPA 处理。</p>
   </div>
 </section>
 

@@ -753,6 +753,19 @@ footer {
 .stagger-grid > *:nth-child(10) { transition-delay: .68s }
 .stagger-grid > *:nth-child(11) { transition-delay: .75s }
 .stagger-grid > *:nth-child(12) { transition-delay: .82s }
+
+/* ── AI Systems teaser (2026-12-12) ── */
+.ai-teaser { padding: 40px 0 0; }
+.ai-teaser-card { background: white; border: 1px solid var(--line); border-radius: 28px; padding: 44px 48px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; position: relative; overflow: hidden; }
+.ai-teaser-card::after { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: var(--blob-mint); filter: blur(70px); opacity: .35; right: -120px; top: -120px; pointer-events: none; }
+.ai-teaser h2 { font-family: 'Fraunces', 'PingFang SC', serif; font-size: clamp(28px,3.4vw,42px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; margin: 12px 0 12px; }
+.ai-teaser h2 em { font-style: italic; font-weight: 500; color: var(--green-dark); }
+.ai-teaser p { font-size: 16px; color: var(--ink-muted); line-height: 1.7; }
+.ai-teaser ul { list-style: none; display: grid; gap: 10px; position: relative; z-index: 1; }
+.ai-teaser li { background: var(--bg); border-radius: 14px; padding: 12px 16px; font-size: 15px; display: flex; justify-content: space-between; gap: 12px; }
+.ai-teaser li b { font-family: 'Fraunces', serif; color: var(--green-dark); white-space: nowrap; }
+.ai-teaser .ai-link { display: inline-flex; margin-top: 20px; font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--green); padding-bottom: 2px; }
+@media (max-width: 800px) { .ai-teaser-card { grid-template-columns: 1fr; padding: 32px 26px; } }
 </style>
   <script defer src="https://stats.ecms.my/script.js" data-website-id="4388ad13-4671-44e0-9a4c-24cfae469e49" data-host-url="https://stats.ecms.my"></script>
 </head>
@@ -1166,6 +1179,26 @@ footer {
         </div>
       </a>
 
+    </div>
+  </div>
+</section>
+
+<!-- ══ AI SYSTEMS (2026-12-12) ══ -->
+<section class="ai-teaser">
+  <div class="wrap">
+    <div class="ai-teaser-card reveal">
+      <div>
+        <div class="section-tag">New · AI Business Systems</div>
+        <h2>Brand gets you seen. <em>Systems keep you running.</em></h2>
+        <p>Automation for marketing, sales, management and reporting; custom databases with live dashboards; AI-optimised workflows — built on systems I run every day.</p>
+        <a href="services.html#ai-systems" class="ai-link">See AI Business Systems →</a>
+      </div>
+      <ul>
+        <li><span>Business Diagnosis · 1–2 weeks</span><b>RM 2,500</b></li>
+        <li><span>Quick-win Package · 2–4 weeks</span><b>from RM 5,000</b></li>
+        <li><span>Business OS · 1–3 months</span><b>from RM 15,000</b></li>
+        <li><span>Care &amp; Optimise</span><b>from RM 600/mo</b></li>
+      </ul>
     </div>
   </div>
 </section>

@@ -366,6 +366,25 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
 .stagger-grid > * { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
 .stagger-grid > *.visible { opacity: 1; transform: none; }
 .stagger-grid > *:nth-child(1){transition-delay:.05s} .stagger-grid > *:nth-child(2){transition-delay:.15s} .stagger-grid > *:nth-child(3){transition-delay:.25s}
+
+/* ── AI Business Systems (2026-12-12) ── */
+.ai-section { padding: 20px 0 100px; }
+.ai-head { max-width: 760px; margin-bottom: 40px; }
+.ai-head h2 { font-family: 'Fraunces', 'PingFang SC', serif; font-size: clamp(32px,4vw,48px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 14px 0 14px; }
+.ai-head h2 em { font-style: italic; font-weight: 500; color: var(--green-dark); }
+.ai-head p { font-size: 17px; color: var(--ink-muted); line-height: 1.7; }
+.ai-grid { grid-template-columns: repeat(4, 1fr); }
+.ai-grid .price-amt { font-size: 28px; }
+.ai-grid .service-card { padding: 28px 24px; }
+.ai-grid .service-title { font-size: 22px; }
+.ai-grid .service-price { flex-direction: column; align-items: flex-start; }
+.ai-grid .price-amt { white-space: nowrap; }
+.ai-grid .service-cta { margin-top: 12px; }
+.ai-systems { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; color: var(--ink-muted); }
+.ai-systems span.chip { background: white; border: 1px solid var(--line); border-radius: 100px; padding: 7px 14px; color: var(--ink); font-weight: 500; }
+.ai-fine { margin-top: 18px; font-size: 13px; color: var(--ink-muted); }
+@media (max-width: 1000px) { .ai-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .ai-grid { grid-template-columns: 1fr; } }
 </style>
   <script defer src="https://stats.ecms.my/script.js" data-website-id="4388ad13-4671-44e0-9a4c-24cfae469e49" data-host-url="https://stats.ecms.my"></script>
 </head>
@@ -399,6 +418,7 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
     <div class="hero-btns">
       <a href="https://wa.me/60126824349" class="btn-primary">WhatsApp to inquire</a>
       <a href="https://elson-price-catalog.vercel.app/" class="btn-ghost">View Price Catalog →</a>
+      <a href="#ai-systems" class="btn-ghost">AI Business Systems ↓</a>
       <a href="index.html#work" class="btn-ghost">← View case studies</a>
     </div>
   </div>
@@ -489,6 +509,113 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
       </div>
 
     </div>
+  </div>
+</section>
+
+<!-- AI BUSINESS SYSTEMS (2026-12-12) -->
+<section class="ai-section" id="ai-systems">
+  <div class="wrap">
+    <div class="ai-head">
+      <div class="section-tag">AI Business Systems</div>
+      <h2>The systems behind the brand — <em>running every day</em>.</h2>
+      <p>Beyond brand and content, I build the operating system behind the business: automation across marketing, sales, management and reporting, custom databases with live dashboards, and AI-optimised workflows. Every engagement starts with a diagnosis.</p>
+    </div>
+    <div class="services-grid ai-grid stagger-grid">
+
+      <div class="service-card">
+        <div class="service-badge">Start here</div>
+        <div class="service-icon">🔍</div>
+        <div class="service-title">Business Diagnosis</div>
+        <p class="service-desc">1–2 weeks to see exactly where time and money leak — before you build anything.</p>
+        <div class="service-includes">You get</div>
+        <ul class="service-list">
+          <li>Process map &amp; waste estimate</li>
+          <li>Opportunities ranked by return</li>
+          <li>90-day roadmap &amp; build quote</li>
+          <li>Fully credited if you build within 30 days</li>
+        </ul>
+        <div class="service-price">
+          <div>
+            <span class="from-label">Fixed</span>
+            <div class="price-amt">RM 2,500</div>
+            <div class="price-note">1–2 weeks · paid upfront</div>
+          </div>
+          <a href="https://wa.me/60126824349" class="service-cta">Book a diagnosis →</a>
+        </div>
+      </div>
+
+
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <div class="service-title">Quick-win Package</div>
+        <p class="service-desc">One module, fixed scope, done properly — the fastest way to feel the difference.</p>
+        <div class="service-includes">Pick one</div>
+        <ul class="service-list">
+          <li>WhatsApp AI replies &amp; follow-up</li>
+          <li>Reporting automation &amp; dashboard</li>
+          <li>Customer database clean-up</li>
+          <li>SOPs + staff AI assistant</li>
+        </ul>
+        <div class="service-price">
+          <div>
+            <span class="from-label">From</span>
+            <div class="price-amt">RM 5,000</div>
+            <div class="price-note">2–4 weeks · 50% / 50%</div>
+          </div>
+          <a href="https://wa.me/60126824349" class="service-cta">Get a quote →</a>
+        </div>
+      </div>
+
+
+      <div class="service-card featured">
+        <div class="service-badge">Full system</div>
+        <div class="service-icon">🧠</div>
+        <div class="service-title">Business OS</div>
+        <p class="service-desc">Database, dashboards, automation and AI assistants — delivered in phases from your diagnosis roadmap.</p>
+        <div class="service-includes">Includes</div>
+        <ul class="service-list">
+          <li>Custom database + live dashboards</li>
+          <li>Marketing, sales &amp; ops automation</li>
+          <li>AI assistants for your team</li>
+          <li>Milestone payments 30/30/30/10</li>
+        </ul>
+        <div class="service-price">
+          <div>
+            <span class="from-label">From</span>
+            <div class="price-amt">RM 15,000</div>
+            <div class="price-note">1–3 months · in phases</div>
+          </div>
+          <a href="https://wa.me/60126824349" class="service-cta">Get a quote →</a>
+        </div>
+      </div>
+
+
+      <div class="service-card">
+        <div class="service-icon">🛠️</div>
+        <div class="service-title">Care &amp; Optimise</div>
+        <p class="service-desc">Keep the system healthy and getting better every month.</p>
+        <div class="service-includes">Includes</div>
+        <ul class="service-list">
+          <li>Monitoring &amp; small changes</li>
+          <li>AI usage managed</li>
+          <li>Monthly improvement review</li>
+          <li>30-day fix warranty after launch</li>
+        </ul>
+        <div class="service-price">
+          <div>
+            <span class="from-label">From / month</span>
+            <div class="price-amt">RM 600</div>
+            <div class="price-note">By system size</div>
+          </div>
+          <a href="https://wa.me/60126824349" class="service-cta">Ask about care →</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="ai-systems">Built on systems I run every day:
+      <span class="chip">Company Workspace</span><span class="chip">AI ECOS</span><span class="chip">ECMS</span><a class="chip" href="case-study-personal-os.html" style="text-decoration:none;background:white;border:1px solid var(--line);border-radius:100px;padding:7px 14px;color:var(--ink);font-weight:500">Self-evolving Personal OS →</a>
+    </div>
+    <p class="ai-fine">Starting prices; the final quote follows the diagnosis. Accounts (WhatsApp Business, Meta, domain) stay in your company's name; data handled under PDPA.</p>
   </div>
 </section>
 
