@@ -379,6 +379,8 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
 .ai-grid .service-title { font-size: 22px; }
 .ai-grid .service-price { flex-direction: column; align-items: flex-start; }
 .ai-grid .price-amt { white-space: nowrap; }
+.ai-grid .price-amt.quote { font-size: 20px; white-space: normal; }
+.ai-grid { grid-template-columns: repeat(3, 1fr); }
 .ai-grid .service-cta { margin-top: 12px; }
 .ai-systems { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; color: var(--ink-muted); }
 .ai-systems span.chip { background: white; border: 1px solid var(--line); border-radius: 100px; padding: 7px 14px; color: var(--ink); font-weight: 500; }
@@ -454,11 +456,7 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
           <li>Marketing materials &amp; brand book</li>
         </ul>
         <div class="service-price">
-          <div>
-            <span class="from-label">From</span>
-            <div class="price-amt">RM 5K</div>
-            <div class="price-note">One-time project</div>
-          </div>
+          <span class="price-note">Quoted per project</span>
           <a href="https://wa.me/60126824349" class="service-cta">Get a quote →</a>
         </div>
       </div>
@@ -477,11 +475,7 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
           <li>Monthly analytics &amp; reporting</li>
         </ul>
         <div class="service-price">
-          <div>
-            <span class="from-label">From / month</span>
-            <div class="price-amt">RM 3.5K</div>
-            <div class="price-note">Monthly retainer</div>
-          </div>
+          <span class="price-note">Quoted per project</span>
           <a href="https://wa.me/60126824349" class="service-cta">Get a quote →</a>
         </div>
       </div>
@@ -499,11 +493,7 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
           <li>Festival / seasonal video packages</li>
         </ul>
         <div class="service-price">
-          <div>
-            <span class="from-label">From</span>
-            <div class="price-amt">RM 3K</div>
-            <div class="price-note">Per project</div>
-          </div>
+          <span class="price-note">Quoted per project</span>
           <a href="https://wa.me/60126824349" class="service-cta">Get a quote →</a>
         </div>
       </div>
@@ -603,19 +593,40 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
         </ul>
         <div class="service-price">
           <div>
-            <span class="from-label">From / month</span>
-            <div class="price-amt">RM 600</div>
-            <div class="price-note">By system size</div>
+            <span class="from-label">Fee</span>
+            <div class="price-amt quote">By company size</div>
+            <div class="price-note">Quoted to your system</div>
           </div>
           <a href="https://wa.me/60126824349" class="service-cta">Ask about care →</a>
         </div>
       </div>
 
+
+      <div class="service-card">
+        <div class="service-icon">🎓</div>
+        <div class="service-title">Consulting &amp; Training</div>
+        <p class="service-desc">Strategy sessions for owners and hands-on AI training for your team.</p>
+        <div class="service-includes">Includes</div>
+        <ul class="service-list">
+          <li>AI &amp; automation strategy sessions</li>
+          <li>Team training on AI tools &amp; workflows</li>
+          <li>SOP and process workshops</li>
+          <li>On-site or online</li>
+        </ul>
+        <div class="service-price">
+          <div>
+            <span class="from-label">Fee</span>
+            <div class="price-amt quote">By company size</div>
+            <div class="price-note">Quoted after a short call</div>
+          </div>
+          <a href="https://wa.me/60126824349" class="service-cta">Ask about training →</a>
+        </div>
+      </div>
     </div>
     <div class="ai-systems">Built on systems I run every day:
       <span class="chip">Company Workspace</span><span class="chip">AI ECOS</span><span class="chip">ECMS</span><a class="chip" href="case-study-personal-os.html" style="text-decoration:none;background:white;border:1px solid var(--line);border-radius:100px;padding:7px 14px;color:var(--ink);font-weight:500">Self-evolving Personal OS →</a>
     </div>
-    <p class="ai-fine">Starting prices; the final quote follows the diagnosis. Accounts (WhatsApp Business, Meta, domain) stay in your company's name; data handled under PDPA.</p>
+    <p class="ai-fine">Prices shown are starting points; the final quote follows the diagnosis. Care, consulting and training are quoted by company size. Accounts (WhatsApp Business, Meta, domain) stay in your company's name; data handled under PDPA.</p>
   </div>
 </section>
 

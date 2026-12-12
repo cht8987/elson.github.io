@@ -378,6 +378,8 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
 .ai-grid .service-title { font-size: 22px; }
 .ai-grid .service-price { flex-direction: column; align-items: flex-start; }
 .ai-grid .price-amt { white-space: nowrap; }
+.ai-grid .price-amt.quote { font-size: 20px; white-space: normal; }
+.ai-grid { grid-template-columns: repeat(3, 1fr); }
 .ai-grid .service-cta { margin-top: 12px; }
 .ai-systems { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; color: var(--ink-muted); }
 .ai-systems span.chip { background: white; border: 1px solid var(--line); border-radius: 100px; padding: 7px 14px; color: var(--ink); font-weight: 500; }
@@ -453,11 +455,7 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
           <li>营销物料 &amp; 品牌规范手册</li>
         </ul>
         <div class="service-price">
-          <div>
-            <span class="from-label">起步价</span>
-            <div class="price-amt">RM 5K</div>
-            <div class="price-note">单次项目</div>
-          </div>
+          <span class="price-note">按项目报价</span>
           <a href="https://wa.me/60126824349" class="service-cta">获取报价 →</a>
         </div>
       </div>
@@ -476,11 +474,7 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
           <li>月度数据分析与报告</li>
         </ul>
         <div class="service-price">
-          <div>
-            <span class="from-label">月费起</span>
-            <div class="price-amt">RM 3.5K</div>
-            <div class="price-note">月度续约</div>
-          </div>
+          <span class="price-note">按项目报价</span>
           <a href="https://wa.me/60126824349" class="service-cta">获取报价 →</a>
         </div>
       </div>
@@ -498,11 +492,7 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
           <li>节庆/季节性视频套餐</li>
         </ul>
         <div class="service-price">
-          <div>
-            <span class="from-label">起步价</span>
-            <div class="price-amt">RM 3K</div>
-            <div class="price-note">按项目计费</div>
-          </div>
+          <span class="price-note">按项目报价</span>
           <a href="https://wa.me/60126824349" class="service-cta">获取报价 →</a>
         </div>
       </div>
@@ -602,19 +592,40 @@ footer { padding: 48px 0 56px; border-top: 1px solid var(--line); }
         </ul>
         <div class="service-price">
           <div>
-            <span class="from-label">起／月</span>
-            <div class="price-amt">RM 600</div>
-            <div class="price-note">按系统大小</div>
+            <span class="from-label">费用</span>
+            <div class="price-amt quote">按企业规模报价</div>
+            <div class="price-note">按系统大小报价</div>
           </div>
           <a href="https://wa.me/60126824349" class="service-cta">询问维护 →</a>
         </div>
       </div>
 
+
+      <div class="service-card">
+        <div class="service-icon">🎓</div>
+        <div class="service-title">顾问与培训</div>
+        <p class="service-desc">给老板的策略顾问，给团队的 AI 实操培训。</p>
+        <div class="service-includes">包括</div>
+        <ul class="service-list">
+          <li>AI 与自动化策略顾问</li>
+          <li>团队 AI 工具与流程培训</li>
+          <li>SOP 与流程工作坊</li>
+          <li>到场或线上</li>
+        </ul>
+        <div class="service-price">
+          <div>
+            <span class="from-label">费用</span>
+            <div class="price-amt quote">按企业规模报价</div>
+            <div class="price-note">简短沟通后报价</div>
+          </div>
+          <a href="https://wa.me/60126824349" class="service-cta">询问培训 →</a>
+        </div>
+      </div>
     </div>
     <div class="ai-systems">建立在我每天在用的系统上：
       <span class="chip">Company Workspace 企业工作台</span><span class="chip">AI ECOS 营销 AI</span><span class="chip">ECMS 会员商城</span><a class="chip" href="case-study-personal-os-zh.html" style="text-decoration:none;background:white;border:1px solid var(--line);border-radius:100px;padding:7px 14px;color:var(--ink);font-weight:500">自我进化个人 OS →</a>
     </div>
-    <p class="ai-fine">以上为起价，以诊断后的报价为准。帐号（WhatsApp Business、Meta、网域）开在贵公司名下，资料按 PDPA 处理。</p>
+    <p class="ai-fine">所列为起价，以诊断后的报价为准；维护、顾问与培训按企业规模报价。帐号（WhatsApp Business、Meta、网域）开在贵公司名下，资料按 PDPA 处理。</p>
   </div>
 </section>
 
