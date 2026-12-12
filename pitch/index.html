@@ -360,9 +360,100 @@ html[data-l=en] .drow .hu:before{content:"YOU"}
 @media (max-width:1080px){.mods{grid-template-columns:repeat(2,1fr)}.mod-detail{grid-template-columns:1fr}}
 @media (max-width:820px){.who,.os-grid,.pillars{grid-template-columns:1fr}.who>div{min-height:0}.drow,.dhead{grid-template-columns:30px 1fr}.drow .ai,.drow .hu{grid-column:2}.dhead span:nth-child(n+3){display:none}}
 
+
+/* ---------- hub ---------- */
+.bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;z-index:0;filter:saturate(.9)}
+.hub-slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 30%,rgba(14,15,16,.55) 70%,rgba(14,15,16,.2));z-index:1}
+.hub-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.hub{position:relative;width:100%;max-width:600px;aspect-ratio:1;margin:0 auto}
+.hub-lines{position:absolute;inset:0;width:100%;height:100%}
+.hl-ring{fill:none;stroke:rgba(255,255,255,.12);stroke-width:1.5;stroke-dasharray:4 6}
+.hl-run{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-dasharray:1351;stroke-dashoffset:1351;transition:stroke-dashoffset .9s var(--ease)}
+#hubSpokes line{stroke:rgba(168,240,192,.14);stroke-width:1}
+.hub-core{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a2d30,#111214);border:1px solid rgba(168,240,192,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 0 10px rgba(52,168,83,.06),0 0 60px rgba(52,168,83,.25);animation:breathe2 4s ease-in-out infinite}
+@keyframes breathe2{50%{box-shadow:0 0 0 18px rgba(52,168,83,.03),0 0 90px rgba(52,168,83,.35)}}
+.hub-core b{font-family:var(--serif);font-size:clamp(18px,1.9vw,26px);color:#fff;font-weight:600}
+.hub-core small{font-size:12px;color:var(--mint);margin-top:4px}
+.hn{position:absolute;transform:translate(-50%,-50%);width:27%;text-align:center;padding:10px 8px;border-radius:16px;background:rgba(23,25,27,.92);border:1px solid var(--night-line);transition:.45s var(--ease)}
+.hn i{display:block;font-style:normal;font-family:var(--serif);font-size:12px;color:var(--mint)}
+.hn b{display:block;font-size:13.5px;color:#fff;line-height:1.3;margin-top:2px}
+.hn.lit{background:var(--green);border-color:var(--green);transform:translate(-50%,-50%) scale(1.08);box-shadow:0 10px 30px -8px rgba(52,168,83,.6)}
+.hn.lit i{color:#fff}
+.hand{margin-top:26px;border:1px solid var(--night-line);background:rgba(23,25,27,.85);border-radius:20px;padding:18px 20px;min-height:96px}
+.hand small{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mint);text-transform:uppercase}
+.hand p{font-size:clamp(17px,1.5vw,21px);color:#fff;margin-top:6px;line-height:1.45;animation:fadeup .45s var(--ease) both}
+.hand p span.arr{color:var(--mint);margin:0 6px}
+/* ---------- sop ---------- */
+.sop-top{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+.sop{display:grid;grid-template-columns:1fr 290px;gap:16px;align-items:stretch}
+.lane-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:2px 0 10px;font-size:14px}
+.lane-h b{color:var(--green-dark);font-size:15px}
+.lane-h .was{color:var(--ink-muted)}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.sc{position:relative;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:18px;padding:14px 16px;min-height:118px;opacity:0;transform:translateY(10px);transition:.5s var(--ease)}
+.sc.show{opacity:1;transform:none}
+.sc i{font-style:normal;font-family:var(--serif);font-size:22px;color:var(--green-dark);font-weight:600}
+.sc b{display:block;font-size:17px;margin:4px 0 4px}
+.sc span{font-size:13.5px;color:var(--ink-muted);line-height:1.45;display:block}
+.sc.hl{background:var(--ink);border-color:var(--ink);border-top-color:var(--mint);color:#fff}.sc.hl i{color:var(--mint)}.sc.hl span{color:rgba(255,255,255,.6)}
+.row4 .sc:not(:last-child):after{content:"";position:absolute;top:50%;right:-17px;width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-dim)}
+.row4.back{direction:rtl}.row4.back .sc{direction:ltr}
+.turn{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-weight:600;font-size:15px;margin:12px 0 8px;color:var(--ink)}
+.turn:before{content:"↓";color:var(--green);font-size:18px}
+.sop-pic{border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#dfe7e1,#c9d6cd);position:relative}
+.sop-pic img{width:100%;height:100%;object-fit:cover;display:block;animation:fadeup .6s var(--ease) both}
+/* ---------- flywheel ---------- */
+.fw{position:relative;width:100%;max-width:560px;aspect-ratio:1;margin:0 auto}
+.fw-arc{position:absolute;inset:0;width:100%;height:100%}
+.fw-arc path{fill:none;stroke:var(--green);stroke-width:2.5;stroke-dasharray:6 7;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.fw-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-family:var(--serif);font-size:clamp(17px,1.7vw,23px);color:#fff;line-height:1.35;width:44%}
+.fw-card{position:absolute;width:42%;transform:translate(-50%,-50%);background:var(--night-2);border:1px solid var(--night-line);border-radius:16px;padding:12px 14px;transition:.45s var(--ease)}
+.fw-card small{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--mint);text-transform:uppercase}
+.fw-card b{display:block;color:#fff;font-size:15.5px;margin:3px 0 2px;font-family:var(--serif);font-weight:500}
+.fw-card>span{font-size:12.5px;color:rgba(244,244,242,.55)}
+.fw-card.c1{left:50%;top:12%}.fw-card.c2{left:84%;top:50%}.fw-card.c3{left:50%;top:88%}.fw-card.c4{left:16%;top:50%}
+.fw-card.lit{background:var(--green);border-color:var(--green);transform:translate(-50%,-50%) scale(1.06)}
+.fw-card.lit small,.fw-card.lit>span{color:rgba(255,255,255,.85)}
+.fw-start{position:absolute;left:-2%;top:2%;font-size:12px;color:var(--amber);max-width:34%;line-height:1.4}
+.fw-gate{position:absolute;right:-2%;bottom:1%;font-size:12px;color:var(--amber);display:flex;gap:6px;align-items:center}
+@media (max-width:1080px){.sop{grid-template-columns:1fr}.sop-pic{height:220px}}
+@media (max-width:820px){.hub-grid{grid-template-columns:1fr}.row4{grid-template-columns:1fr 1fr;gap:12px}.row4 .sc:after{display:none}.row4.back{direction:ltr}.hn b{font-size:11.5px}.fw-card{width:46%;padding:9px 10px}.fw-card b{font-size:13px}.fw-start,.fw-gate{display:none}}
+
+
+/* ---------- budget ---------- */
+.bud{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-top:22px;align-items:stretch}
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.iv{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column}
+.iv .tg{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 9px;border-radius:99px;background:var(--green-dim);color:var(--green-dark)}
+.iv h3{font-size:20px;margin:10px 0 6px}
+.iv p{font-size:13.5px;color:var(--ink-muted);line-height:1.5;flex:1}
+.iv .pr{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:12.5px;color:var(--ink-soft)}
+.iv .pr b{font-family:var(--serif);font-size:20px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.iv .pr small{font-family:var(--sans);font-size:11px;font-weight:500;color:var(--ink-muted)}
+.calc{background:var(--ink);color:#fff;border-radius:26px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.calc h4{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:6px}
+.calc label{display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.75);margin-top:6px}
+.calc label b{font-family:var(--serif);font-size:18px;color:#fff}
+.calc input[type=range]{width:100%;accent-color:var(--green);height:22px}
+.calc .ck{justify-content:flex-start;gap:10px;align-items:center;cursor:pointer}
+.calc .ck input{accent-color:var(--green);width:16px;height:16px}
+.out{margin-top:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px;display:grid;gap:6px}
+.ol{display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.7)}
+.ol b{font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+.ol.tot{font-size:16px;color:#fff;padding:8px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.ol.tot b{font-family:var(--serif);font-size:26px;color:var(--mint);font-weight:500}
+.cmp{font-size:13.5px;color:var(--amber);margin-top:6px;line-height:1.5}
+@media (max-width:1080px){.bud{grid-template-columns:1fr}}
+@media (max-width:820px){.inv{grid-template-columns:1fr}}
+/* flywheel tidy */
+.fw-core{width:34%;font-size:clamp(15px,1.45vw,20px)}
+.fw-card{width:38%}
+.fw-start{left:-4%;top:0;max-width:26%}
+
 /* ---------- static / reduced motion ---------- */
 html.static *,html.static *:before,html.static *:after{animation:none!important;transition:none!important}
-html.static .st,html.static .line-mask>span,html.static .layer,html.static .guard{opacity:1;transform:none}
+html.static .st,html.static .line-mask>span,html.static .layer,html.static .guard,html.static .sc{opacity:1;transform:none}
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
@@ -621,6 +712,29 @@ html.static .st,html.static .line-mask>span,html.static .layer,html.static .guar
   <aside class="note"><span class="zh">这是整份简报的核心。用手机做比喻：没有操作系统，装再多 App 也各做各的。强调「由下往上盖」：先数据、再企业大脑、再各部门、最后老板驾驶舱。三个结果——科技化、降成本、竞争力——都是从这个结构来的。</span><span class="en">The heart of the deck. Phone analogy: without an OS, apps don't talk. Stress building bottom-up: data, then brain, then departments, then the cockpit. The three outcomes all come from this structure.</span></aside>
 </section>
 
+<!-- HUB -->
+<section class="slide dark hub-slide" data-name="hub">
+  <img class="bg-img" src="img/hub.jpg" alt="" aria-hidden="true" onerror="this.remove()">
+  <div class="inner hub-grid">
+    <div>
+      <div class="kicker st"><span class="zh">逻辑：接起来</span><span class="en">The logic: connect it</span></div>
+      <h2 class="h-l st d1"><span class="zh">接起来之后，<br>资料<em>一个传一个</em>。</span><span class="en">Once connected,<br>data <em>passes itself along</em>.</span></h2>
+      <p class="lead st d2"><span class="zh">以前每个部门各做各的，资料靠人转交，转一次漏一次。接进企业 OS 之后，上一站的结果自动变成下一站的材料。</span><span class="en">Before, each department worked alone and every hand-off leaked. Inside a Business OS, one step's output automatically becomes the next step's input.</span></p>
+      <div class="hand st d3" id="hubHand"></div>
+    </div>
+    <div class="hub st d2">
+      <svg class="hub-lines" viewBox="0 0 600 600" aria-hidden="true">
+        <circle cx="300" cy="300" r="215" class="hl-ring"/>
+        <circle cx="300" cy="300" r="215" class="hl-run" transform="rotate(-90 300 300)"/>
+        <g id="hubSpokes"></g>
+      </svg>
+      <div class="hub-core"><b><span class="zh">企业 OS</span><span class="en">Business OS</span></b><small><span class="zh">数据 · 企业大脑</span><span class="en">Data · Brain</span></small></div>
+      <div id="hubNodes"></div>
+    </div>
+  </div>
+  <aside class="note"><span class="zh">让圆点跑一圈，边跑边讲下面那句交接。重点：老板不用再当「转交资料的人」。讲完问：「你们公司现在资料是谁在转？转漏过吗？」</span><span class="en">Let the dot run a lap and read each hand-off. Point: the owner stops being the person who forwards information. Ask: "Who passes data along today? Has it ever been dropped?"</span></aside>
+</section>
+
 <!-- MODULES -->
 <section class="slide light" data-name="modules">
   <div class="inner">
@@ -645,42 +759,56 @@ html.static .st,html.static .line-mask>span,html.static .layer,html.static .guar
   <aside class="note"><span class="zh">挑老板最头痛的部门开始讲。重点是右边那句「人负责」：AI 不是取代人，是把人从重复工作里放出来，去做判断、谈判、关系。最后的 KPI 就是诊断后我们一起追踪的数字。</span><span class="en">Start with the department that hurts most. Land the "people do" line: AI frees people from repetition for judgement, negotiation and relationships. The KPIs are what we track together after the diagnosis.</span></aside>
 </section>
 
+<!-- SOP FLOWS -->
+<section class="slide light" data-name="industry">
+  <div class="inner">
+    <div class="sop-top">
+      <div>
+        <div class="kicker st"><span class="zh">流程 SOP 参考</span><span class="en">SOP reference</span></div>
+        <h2 class="h-m st d1" id="sopTitle"></h2>
+      </div>
+      <div class="tabs st d2" id="indTabs" style="margin:0"></div>
+    </div>
+    <div class="sop st d3">
+      <div class="sop-main">
+        <div class="lane-h"><b><span class="zh">前台 · 客人看到的</span><span class="en">Front stage · what customers see</span></b><span class="was" id="sopWasF"></span></div>
+        <div class="row4" id="sopFront"></div>
+        <div class="turn" id="sopTurn"></div>
+        <div class="lane-h"><b><span class="zh">后台 · 公司自己处理</span><span class="en">Back office · handled for you</span></b><span class="was" id="sopWasB"></span></div>
+        <div class="row4 back" id="sopBack"></div>
+      </div>
+      <div class="sop-pic" id="sopPic"></div>
+    </div>
+  </div>
+  <aside class="note"><span class="zh">点老板的行业。上排是客人看得到的，下排是公司内部。讲中间那句：「客人下单，你的团队只管做好本分。」不在四个行业里就说：「形状都一样，诊断时我们画你的版本。」</span><span class="en">Tap their industry. Top row is what customers see, bottom row is internal. Land the middle line. Not listed? "The shape is the same — we map your version in the diagnosis."</span></aside>
+</section>
+
 <!-- 07 LOOP -->
 <section class="slide dark" data-name="loop">
   <div class="inner loop-grid">
     <div>
-      <div class="kicker st"><span class="zh">专属・可持续</span><span class="en">Bespoke · self-sustaining</span></div>
+      <div class="kicker st"><span class="zh">原理：飞轮</span><span class="en">The principle: a flywheel</span></div>
       <h2 class="h-l st d1"><span class="zh">专属于你的体系，<br>而且<em>每周变得更聪明</em>。</span><span class="en">A system that's yours,<br>and <em>smarter every week</em>.</span></h2>
-      <p class="lead st d2"><span class="zh">大部分 AI 项目失败，是因为做好之后没人用、也没人改。我做的系统有一个循环：它会记住你公司的做法，每周检讨哪里可以更好——但所有改动，都要你点头才生效。</span><span class="en">Most AI projects fail because nobody uses or improves them after launch. Mine run on a loop: the system remembers how your company works and reviews itself weekly — but nothing changes until you approve it.</span></p>
+      <p class="lead st d2"><span class="zh">大部分 AI 项目失败，是因为做好之后没人用、也没人改。顺序很重要：先让系统懂你的做法，再建、再用；每用一次，它就多懂一点。</span><span class="en">Most AI projects fail because nobody uses or improves them after launch. Order matters: teach the system how you work, then build, then run — every use teaches it more.</span></p>
       <ul class="points sus">
         <li class="st d3"><span class="ic"><svg class="i"><use href="#i-users"/></svg></span><span><b><span class="zh">专属</span><span class="en">Bespoke</span></b><span class="zh">按你的流程、话术、品牌打造，不是套模板。</span><span class="en">Built around your workflow, voice and brand — not a template.</span></span></li>
         <li class="st d4"><span class="ic"><svg class="i"><use href="#i-replay"/></svg></span><span><b><span class="zh">可持续</span><span class="en">Self-sustaining</span></b><span class="zh">每周自我检讨，改动经你批准才生效。</span><span class="en">Reviews itself weekly; changes only go live with your approval.</span></span></li>
         <li class="st d5"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><span><b><span class="zh">资料归你</span><span class="en">You own it</span></b><span class="zh">放在你的帐号里，团队学得会、离得开我。</span><span class="en">In your accounts; your team can run it without me.</span></span></li>
       </ul>
     </div>
-    <div class="loop st d2">
-      <svg viewBox="-70 0 660 520" aria-label="loop">
-        <circle class="ring" cx="260" cy="260" r="175"/>
-        <circle class="ring-a" cx="260" cy="260" r="175" transform="rotate(-90 260 260)"/>
-        <g class="core"><text x="260" y="252" font-size="26">Business</text><text x="260" y="284" font-size="26">OS</text></g>
-        <circle class="runner" r="7" cx="0" cy="0"><animateMotion dur="10s" repeatCount="indefinite" path="M260,85 a175,175 0 1,1 -0.1,0"/></circle>
-        <g id="loopNodes"></g>
-      </svg>
+    <div class="fw st d2">
+      <svg class="fw-arc" viewBox="0 0 500 500" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34A853"/></marker></defs>
+        <path d="M300 92 A170 170 0 0 1 410 200" marker-end="url(#ah)"/><path d="M410 300 A170 170 0 0 1 300 408" marker-end="url(#ah)"/><path d="M200 408 A170 170 0 0 1 90 300" marker-end="url(#ah)"/><path d="M90 200 A170 170 0 0 1 200 92" marker-end="url(#ah)"/></svg>
+      <div class="fw-core"><span class="zh">每转一圈，<br><em>更懂你的公司</em></span><span class="en">Each turn,<br><em>it knows you better</em></span></div>
+      <div class="fw-card c1"><small><span class="zh">01 企业大脑</span><span class="en">01 Enterprise brain</span></small><b><span class="zh">懂你怎么做生意</span><span class="en">Knows how you work</span></b><span><span class="zh">做法、规则、经验</span><span class="en">Methods, rules, lessons</span></span></div>
+      <div class="fw-card c2"><small><span class="zh">02 打造</span><span class="en">02 Build</span></small><b><span class="zh">照你的方式建 OS</span><span class="en">Your OS, your way</span></b><span><span class="zh">越懂你，建得越快</span><span class="en">The better it knows you, the faster it builds</span></span></div>
+      <div class="fw-card c3"><small><span class="zh">03 运作</span><span class="en">03 Run</span></small><b><span class="zh">团队每天在用</span><span class="en">Team uses it daily</span></b><span><span class="zh">报价、单据、跟进</span><span class="en">Quotes, invoices, follow-ups</span></span></div>
+      <div class="fw-card c4"><small><span class="zh">04 回写</span><span class="en">04 Feed back</span></small><b><span class="zh">每件事自动存回去</span><span class="en">Every task files itself back</span></b><span><span class="zh">决定、教训、客户</span><span class="en">Decisions, lessons, customers</span></span></div>
+      <div class="fw-start"><span class="zh">从这里开始：先把老板的做法写下来 →</span><span class="en">Start here: write down how you work →</span></div>
+      <div class="fw-gate"><svg class="i"><use href="#i-shield"/></svg><span class="zh">每周检讨，你批准才更新</span><span class="en">Weekly review, updates need your OK</span></div>
     </div>
   </div>
   <aside class="note"><span class="zh">这是你和一般「装系统」的人最大的分别。讲你自己的例子：你自己的营运系统每晚自动巡检、每周 AI 反思，改动都要你批准。</span><span class="en">This is your biggest difference from "system installers". Use your own example: your own OS runs a nightly patrol and a weekly AI reflection, and every change waits for your approval.</span></aside>
-</section>
-
-<!-- 08 INDUSTRY -->
-<section class="slide dark" data-name="industry" style="background:#121314">
-  <div class="inner">
-    <div class="kicker st"><span class="zh">按你的行业</span><span class="en">For your industry</span></div>
-    <h2 class="h-l st d1"><span class="zh">同一套方法，接上你的生意流程。</span><span class="en">One method, wired into how you actually sell.</span></h2>
-    <div class="tabs ind-tabs st d2" id="indTabs"></div>
-    <div class="steps st d3" id="indSteps"></div>
-    <p class="ind-out st d4" id="indOut"></p>
-  </div>
-  <aside class="note"><span class="zh">直接点老板的行业。不在四个里面就说：「流程都差不多：有人问 → 报价 → 成交 → 交付 → 回购，我们在诊断时画你的版本。」</span><span class="en">Tap their industry. If it's not listed: "The shape is the same — enquiry, quote, close, deliver, repeat. We map your version in the diagnosis."</span></aside>
 </section>
 
 <!-- 09 PROOF -->
@@ -725,6 +853,40 @@ html.static .st,html.static .line-mask>span,html.static .layer,html.static .guar
     </div>
   </div>
   <aside class="note"><span class="zh">【待 Elson 填】新配套定好后，第二条柱子换成真实价钱，柱子长度（data-w）按比例改。现在先口头说明。</span><span class="en">[For Elson] Once the new packages are set, put the real price in the second bar and adjust its length (data-w).</span></aside>
+</section>
+
+<!-- BUDGET -->
+<section class="slide light" data-name="budget">
+  <div class="inner">
+    <div class="kicker st"><span class="zh">投资与预算</span><span class="en">Investment &amp; budget</span></div>
+    <h2 class="h-m st d1"><span class="zh">进入 AI 时代，公司到底要<em>花在哪里</em>？</span><span class="en">Going AI — where does the money <em>actually go</em>?</span></h2>
+    <div class="bud">
+      <div class="inv">
+        <div class="iv st d2"><span class="tg"><span class="zh">一次性</span><span class="en">One-off</span></span><h3><span class="zh">① 设备</span><span class="en">① Hardware</span></h3><p><span class="zh">AI 大多在云端跑，现有电脑多数够用。要 24 小时跑自动化，才加一台小主机。</span><span class="en">Most AI runs in the cloud; existing laptops usually suffice. Add one small always-on machine for 24/7 automation.</span></p><div class="pr"><span class="zh">例：Mac mini（M6）</span><span class="en">e.g. Mac mini (M6)</span><b>RM 3,799 <small><span class="zh">起</span><span class="en">from</span></small></b></div></div>
+        <div class="iv st d3"><span class="tg"><span class="zh">每人每月</span><span class="en">Per seat / month</span></span><h3><span class="zh">② AI 订阅</span><span class="en">② AI subscriptions</span></h3><p><span class="zh">员工日常用的 AI 助理，选一家就好。已有 Google Workspace 的，已内含 Gemini。</span><span class="en">One AI assistant for daily work — pick one. Google Workspace plans already include Gemini.</span></p><div class="pr"><span>ChatGPT Business / Claude Team</span><b>US$20–25 <small><span class="zh">/人/月</span><span class="en">/seat/mo</span></small></b></div></div>
+        <div class="iv st d4"><span class="tg"><span class="zh">按用量</span><span class="en">Usage-based</span></span><h3><span class="zh">③ API 与讯息</span><span class="en">③ API &amp; messaging</span></h3><p><span class="zh">AI 客服、自动报告、内容生成按用量算；WhatsApp 官方 API 按讯息算。</span><span class="en">AI service, reports and content are billed by usage; the official WhatsApp API is billed per message.</span></p><div class="pr"><span><span class="zh">WhatsApp 营销讯息</span><span class="en">WhatsApp marketing msg</span></span><b>≈ US$0.10 <small><span class="zh">/则</span><span class="en">/msg</span></small></b></div></div>
+        <div class="iv st d5"><span class="tg"><span class="zh">建置＋维护</span><span class="en">Build + care</span></span><h3><span class="zh">④ 系统建置</span><span class="en">④ System build</span></h3><p><span class="zh">把工具接成你的企业 OS：一次建置，之后每月维护与优化。</span><span class="en">Connecting it all into your Business OS: build once, then monthly care and tuning.</span></p><div class="pr"><span><span class="zh">见合作方式</span><span class="en">See packages</span></span><b>RM —<span class="tbd"><span class="zh">待定</span><span class="en">TBC</span></span></b></div></div>
+      </div>
+      <div class="calc st d3">
+        <h4><span class="zh">预算估算器</span><span class="en">Budget estimator</span></h4>
+        <label><span><span class="zh">会用 AI 的员工</span><span class="en">Staff using AI</span></span><b id="cvSeats">10</b></label>
+        <input type="range" id="cSeats" min="2" max="50" value="10">
+        <label><span><span class="zh">每月 WhatsApp 群发（则）</span><span class="en">WhatsApp broadcasts / month</span></span><b id="cvMsgs">2,000</b></label>
+        <input type="range" id="cMsgs" min="0" max="20000" step="500" value="2000">
+        <label class="ck"><input type="checkbox" id="cBox" checked><span><span class="zh">加一台 24 小时主机</span><span class="en">Add a 24/7 machine</span></span></label>
+        <div class="out">
+          <div class="ol"><span><span class="zh">AI 订阅</span><span class="en">AI seats</span></span><b id="oSeat"></b></div>
+          <div class="ol"><span><span class="zh">AI API 用量（估）</span><span class="en">AI API usage (est.)</span></span><b id="oApi"></b></div>
+          <div class="ol"><span><span class="zh">WhatsApp 讯息</span><span class="en">WhatsApp messages</span></span><b id="oWa"></b></div>
+          <div class="ol tot"><span><span class="zh">每月工具费</span><span class="en">Monthly tools</span></span><b id="oTot"></b></div>
+          <div class="ol"><span><span class="zh">一次性设备</span><span class="en">One-off hardware</span></span><b id="oHw"></b></div>
+        </div>
+        <p class="cmp" id="oCmp"></p>
+      </div>
+    </div>
+    <p class="src st d6"><span class="zh">估算用 US$1 ≈ RM 4.2；不含建置费、SST，正式预算在诊断后给。价格来源（2026）：</span><span class="en">Estimates at US$1 ≈ RM 4.2; excludes build fees and SST — a firm budget comes after the diagnosis. Price sources (2026): </span><a href="https://openai.com/business/chatgpt-pricing/" target="_blank" rel="noopener">ChatGPT Business</a> · <a href="https://claude.com/get-claude-team-plan" target="_blank" rel="noopener">Claude Team</a> · <a href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener">WhatsApp Platform</a> · <a href="https://soyacincau.com/2026/08/26/apple-mac-mini-2026-malaysia-m6-and-m5-pro-price-specs/" target="_blank" rel="noopener">Mac mini Malaysia</a></p>
+  </div>
+  <aside class="note"><span class="zh">先讲「钱花在四个地方」，再让老板自己拉人数。重点比较最后一行：整套工具费大约是一两位员工的月薪，却是全公司都在用、24 小时在跑。价格会变，正式报价前要再查官方价；汇率按当天。</span><span class="en">Explain the four buckets, then let the owner drag the staff count. Land the last line: the whole tool bill is roughly one or two salaries — yet the whole company uses it, 24/7. Prices change — re-check official rates before quoting; use the day's exchange rate.</span></aside>
 </section>
 
 <!-- 11 PACKAGES -->
@@ -804,7 +966,8 @@ var hooks={
   'before-after':function(){baStart()},
   loop:function(){loopRun()},
   industry:function(){indShow(indCur)},
-  depts:function(){deptShow(deptCur)}
+  depts:function(){deptShow(deptCur)},
+  hub:function(){hubRun()}
 };
 
 function go(i,instant){
@@ -866,29 +1029,48 @@ function baStart(){baShow(baI)}
 function baStop(){clearTimeout(baT)}
 
 /* loop */
-var LOOP=[{zh:'收集',en:'Capture',d:['WhatsApp・POS・表格','WhatsApp · POS · sheets']},{zh:'记忆',en:'Remember',d:['企业大脑','Enterprise brain']},{zh:'自动执行',en:'Act',d:['回复・跟进・报表','Reply · follow up · report']},{zh:'每周反思',en:'Reflect',d:['哪里可以更好','What to improve']},{zh:'人工把关',en:'You approve',d:['你点头才生效','Nothing ships without you'],h:1}];
-var g=document.getElementById('loopNodes');
-function buildLoop(){var h='';LOOP.forEach(function(n,k){var a=-Math.PI/2+k*2*Math.PI/5,x=260+175*Math.cos(a),y=260+175*Math.sin(a),lx=260+(175+50)*Math.cos(a),ly=260+(175+50)*Math.sin(a)+5,anc=Math.abs(Math.cos(a))<.2?'middle':(Math.cos(a)>0?'start':'end');
-  h+='<g class="node" data-k="'+k+'"><circle cx="'+x+'" cy="'+y+'" r="34" '+(n.h?'style="stroke:#FFD199"':'')+'/><text class="num" x="'+x+'" y="'+(y-6)+'">0'+(k+1)+'</text><text x="'+x+'" y="'+(y+13)+'" font-size="13">'+(L()==='zh'?n.zh:n.en)+'</text></g>'+
-  '<text class="lbl'+(n.h?' human':'')+'" style="text-anchor:'+anc+'" x="'+lx+'" y="'+(anc==='middle'?ly-30:ly+(y>300?14:-2))+'">'+(L()==='zh'?n.d[0]:n.d[1])+'</text>'});g.innerHTML=h}
-function loopRun(){var ns=g.querySelectorAll('.node');ns.forEach(function(n){n.classList.remove('lit')});
-  if(STATIC){ns.forEach(function(n){n.classList.add('lit')});return}
-  var k=0;(function step(){ns.forEach(function(n){n.classList.remove('lit')});ns[k%5].classList.add('lit');k++;later(step,2000)})()}
+function buildLoop(){}
+function loopRun(){var cs=document.querySelectorAll('.fw-card');cs.forEach(function(c){c.classList.remove('lit')});
+  if(STATIC){cs[0].classList.add('lit');return}
+  var k=0;(function step(){cs.forEach(function(c){c.classList.remove('lit')});cs[k%4].classList.add('lit');k++;later(step,1800)})()}
+
+/* hub */
+var HUB=[['品牌设计','Brand design','品牌规范','brand rules','所有产出的风格标准','the style every output follows'],['竞品分析','Competitor watch','竞品新动作','rivals’ new moves','变成新内容的灵感','become fresh content ideas'],['自动化内容','Content engine','内容脚本','scripts','交给视频批量制作','go to video production'],['AI 视频','AI video','短片素材','clips','自动上广告测试','launch as ad tests'],['广告分析','Ad analytics','有效的广告','winning ads','把人带到网站','send people to the site'],['网站','Website','询问与预约','enquiries & bookings','交给 24 小时客服','hand to 24/7 sales'],['24 小时客服','24/7 sales','对话与成交','chats & deals','汇进数据总部','flow into the data HQ'],['数据＋企业大脑','Data + brain','什么话术最有效','what actually sells','回到品牌与内容，下一轮更准','feed back so the next round hits harder']];
+var hubNodes=document.getElementById('hubNodes'),hubHand=document.getElementById('hubHand'),hubSp=document.getElementById('hubSpokes'),hubI=0;
+function buildHub(){var z=L()==='zh',h='',sp='';HUB.forEach(function(n,k){var a=-Math.PI/2+k*2*Math.PI/8,x=50+35.8*Math.cos(a),y=50+35.8*Math.sin(a);
+  h+='<div class="hn" style="left:'+x+'%;top:'+y+'%"><i>0'+(k+1)+'</i><b>'+(z?n[0]:n[1])+'</b></div>';sp+='<line x1="300" y1="300" x2="'+(300+215*Math.cos(a))+'" y2="'+(300+215*Math.sin(a))+'"/>'});
+  hubNodes.innerHTML=h;hubSp.innerHTML=sp;hubLit(hubI)}
+function hubLit(k){hubI=k;var z=L()==='zh',n=HUB[k],nx=HUB[(k+1)%8];[].forEach.call(hubNodes.children,function(e,j){e.classList.toggle('lit',j===k)});
+  var run=document.querySelector('.hl-run');if(run)run.style.strokeDashoffset=1351*(1-(k+1)/8);
+  hubHand.innerHTML='<small>'+(z?'交接 ':'Hand-off ')+'0'+(k+1)+' → 0'+((k+1)%8+1)+'</small><p>'+(z?n[0]:n[1])+(z?'的':'’s ')+'<b>'+(z?n[2]:n[3])+'</b><span class="arr">→</span>'+(z?n[4]:n[5])+'</p>'}
+function hubRun(){if(STATIC){hubLit(7);return}var k=0;(function step(){hubLit(k%8);k++;later(step,2200)})()}
 
 /* industry */
 var IND=[
- {zh:'零售／门市',en:'Retail',s:[['询问进来','Enquiry in','WhatsApp・IG・FB 统一收','WhatsApp, IG, FB in one inbox'],['AI 秒回','AI replies','查库存、报价、介绍','Stock, price, product info'],['约来门市','Visit booked','自动排时段、提醒','Slots and reminders'],['成交入单','Order','POS 与客户档案连起来','POS linked to customer file'],['售后回访','After-sale','送货、保养、评价','Delivery, care, reviews'],['回购提醒','Repeat','节日、到期自动推','Seasonal & due-date nudges']],o:['一个店员，顾好以前三个人的客户','One staffer handles three people’s customers']},
- {zh:'贸易／制造',en:'Trading & manufacturing',s:[['询价','RFQ','邮件、WhatsApp 自动整理','Email & WhatsApp parsed'],['AI 报价','AI quote','按价目表、数量折扣出单','From price list & tiers'],['跟进','Follow-up','报价后自动追','Chases every open quote'],['下单','PO','订单进系统、排产','Order in, production scheduled'],['出货收款','Ship & collect','发票、提醒、对帐','Invoices, reminders, reconciliation'],['补货预测','Reorder','按历史预测下一单','Predicts the next order']],o:['报价从一天变成一小时，没有一张被忘记','Quotes in an hour, not a day — none forgotten']},
- {zh:'教育／培训',en:'Education & training',s:[['咨询','Enquiry','家长问课程、时间','Parents ask about classes'],['AI 介绍','AI answers','按年龄、程度推荐','Recommends by age & level'],['试听报名','Trial','自动约试听','Books a trial class'],['缴费开班','Enrol & pay','收据、名单自动生成','Receipts & class lists'],['学习追踪','Progress','出席、作业、报告','Attendance, homework, reports'],['续报','Renewal','到期前自动提醒','Reminders before term ends']],o:['行政时间减一半，续报不再靠人记','Half the admin; renewals no longer rely on memory']},
- {zh:'服务业',en:'Services',s:[['询问','Enquiry','网站、WhatsApp、电话','Web, WhatsApp, phone'],['AI 初筛','AI qualifies','问需求、预算、时间','Needs, budget, timing'],['预约','Booking','自动排师傅／顾问','Assigns staff automatically'],['服务完成','Service done','照片、签收、记录','Photos, sign-off, records'],['收款','Payment','发票与提醒','Invoice & reminders'],['口碑','Reviews','自动邀评价、转介绍','Review & referral requests']],o:['老板不用再当接线生','The owner stops being the switchboard']}
+ {zh:'零售／电商',en:'Retail & e-commerce',img:'retail',t:['从内容到回购','From content to repeat purchase'],wf:['以前：拍图拍到累、私信回不完','Before: endless shoots, DMs piling up'],wb:['以前：库存靠数、对帐靠 Excel','Before: stock by hand, reconciling in Excel'],turn:['客人下单，团队只管出货','Customer orders — the team just ships'],
+  f:[['产品内容','Product content','AI 出产品图、短视频','AI product shots and clips'],['跑广告','Run ads','几个版本一起测','Several versions tested at once'],['AI 客服','AI sales chat','秒回规格、价格、优惠','Instant specs, prices, promos'],['下单','Checkout','推荐组合、提醒未付款','Bundles and unpaid-cart nudges']],
+  b:[['出货','Fulfilment','订单直接进物流','Orders flow straight to courier'],['库存提醒','Stock alerts','快卖完自动提醒补货','Low-stock reorder alerts'],['自动对帐','Auto-reconcile','平台收入自动入帐','Marketplace payouts booked'],['会员回购','Repeat buyers','用完前提醒再买','Reminders before they run out']]},
+ {zh:'教育／培训',en:'Education & training',img:'edu',t:['从招生到续报','From enquiry to renewal'],wf:['以前：老师自己做海报、前台回家长回到半夜','Before: teachers making posters, front desk replying till midnight'],wb:['以前：手写出席、月底才算帐','Before: paper attendance, accounts at month-end'],turn:['学生来上课，老师专心教','Students show up — teachers just teach'],
+  f:[['招生内容','Enrolment content','AI 出课程介绍、学生成果','Course intros and student results'],['跑广告','Run ads','带进家长询问','Brings in parent enquiries'],['WhatsApp AI','WhatsApp AI','回课程、时间、学费','Answers classes, times, fees'],['约试听','Trial class','直接约好时间','Books the trial directly']],
+  b:[['报名缴费','Enrol & pay','自动发帐单、记付款','Bills sent, payments logged'],['出席与报告','Attendance & reports','自动发学习报告给家长','Progress reports to parents'],['每班盈亏','Class P&L','每班赚多少自动更新','Profit per class, live'],['续报提醒','Renewals','学期结束前自动提醒','Reminders before term ends']]},
+ {zh:'贸易／制造',en:'Trading & manufacturing',img:'trade',t:['从询价到补货','From RFQ to reorder'],wf:['以前：报价要等一天、跟进全靠记性','Before: day-long quotes, follow-ups from memory'],wb:['以前：排产靠白板、收款靠催','Before: whiteboard scheduling, chasing payments'],turn:['订单确认，工厂只管生产','Order confirmed — the floor just produces'],
+  f:[['询价进来','RFQ in','邮件、WhatsApp 自动整理','Email and WhatsApp parsed'],['AI 报价','AI quote','按价目表与数量出单','From price list and volume tiers'],['自动跟进','Follow-up','报价后按时间追','Timed chasers on every quote'],['确认订单','PO confirmed','自动建单、通知团队','Order created, team notified']],
+  b:[['排产采购','Plan & purchase','按订单排产、算物料','Schedules runs, calculates materials'],['出货单据','Ship & docs','出货单、发票自动生成','Delivery notes and invoices'],['收款对帐','Collect & reconcile','到期提醒、自动对帐','Due reminders, auto-matching'],['补货预测','Reorder forecast','按历史主动问下一单','Predicts and prompts the next PO']]},
+ {zh:'服务业',en:'Services',img:'service',t:['从询问到口碑','From enquiry to referral'],wf:['以前：老板亲自接电话、报价排时间','Before: the owner answers every call and quote'],wb:['以前：单据散落、收款常拖','Before: scattered paperwork, late payments'],turn:['预约好了，师傅只管做好服务','Booked — the crew just delivers'],
+  f:[['内容与口碑','Content & reviews','AI 出案例、整理好评','Case posts and curated reviews'],['AI 初筛','AI triage','问需求、地点、预算','Needs, location, budget'],['报价','Quote','按服务表自动报价','Auto-quotes from your rate card'],['预约排班','Book & dispatch','自动排师傅、提醒客户','Assigns crew, reminds customer']],
+  b:[['服务记录','Job record','照片、签收自动存档','Photos and sign-off filed'],['发票收款','Invoice & collect','完工即发单、自动催','Invoice on completion, auto-chase'],['邀评价','Reviews','完工后自动邀评价','Automatic review requests'],['定期回访','Service reminders','到期提醒保养','Maintenance reminders when due']]}
 ];
-var indTabs=document.getElementById('indTabs'),indSteps=document.getElementById('indSteps'),indOut=document.getElementById('indOut'),indCur=0;
-IND.forEach(function(x,k){var b=document.createElement('button');b.className='tab';b.innerHTML='<span class="zh">'+x.zh+'</span><span class="en">'+x.en+'</span>';b.onclick=function(){indShow(k)};indTabs.appendChild(b)});
-function indShow(k){indCur=k;[].forEach.call(indTabs.children,function(t,j){t.classList.toggle('act',j===k)});var z=L()==='zh';
-  indSteps.innerHTML=IND[k].s.map(function(r,j){return '<div class="step">'+(j===1||j===2||j===4?'<span class="ai">AI</span>':'')+'<h3>'+(z?r[0]:r[1])+'</h3><p>'+(z?r[2]:r[3])+'</p></div>'}).join('');
-  indOut.innerHTML=(z?'结果：':'Result: ')+'<b>'+(z?IND[k].o[0]:IND[k].o[1])+'</b>';
-  [].forEach.call(indSteps.children,function(el,j){later(function(){el.classList.add('show')},80+j*110)})}
-
+var indTabs=document.getElementById('indTabs'),indCur=0;
+function buildIndTabs(){indTabs.innerHTML='';IND.forEach(function(x,k){var b=document.createElement('button');b.className='tab'+(k===indCur?' act':'');b.innerHTML='<span class="zh">'+x.zh+'</span><span class="en">'+x.en+'</span>';b.onclick=function(){indShow(k)};indTabs.appendChild(b)})}
+function sc(r,n,z,hl){return '<div class="sc'+(hl?' hl':'')+'"><i>0'+n+'</i><b>'+(z?r[0]:r[1])+'</b><span>'+(z?r[2]:r[3])+'</span></div>'}
+function indShow(k){indCur=k;[].forEach.call(indTabs.children,function(t,j){t.classList.toggle('act',j===k)});var z=L()==='zh',d=IND[k];
+  document.getElementById('sopTitle').innerHTML=(z?d.zh+' AI 流程：':d.en+' AI flow: ')+'<em>'+(z?d.t[0]:d.t[1])+'</em>';
+  document.getElementById('sopWasF').textContent=z?d.wf[0]:d.wf[1];document.getElementById('sopWasB').textContent=z?d.wb[0]:d.wb[1];
+  document.getElementById('sopTurn').textContent=z?d.turn[0]:d.turn[1];
+  document.getElementById('sopFront').innerHTML=d.f.map(function(r,j){return sc(r,j+1,z)}).join('');
+  document.getElementById('sopBack').innerHTML=d.b.map(function(r,j){return sc(r,j+5,z,j===3)}).join('');
+  document.getElementById('sopPic').innerHTML='<img src="img/sop-'+d.img+'.jpg" alt="" onerror="this.remove()">';
+  var cards=document.querySelectorAll('#sopFront .sc, #sopBack .sc');[].forEach.call(cards,function(el,j){later(function(){el.classList.add('show')},60+j*110)})}
 
 /* modules */
 var MODS=[
@@ -923,9 +1105,21 @@ function deptShow(k){deptCur=k;[].forEach.call(deptTabs.children,function(t,j){t
   deptFoot.innerHTML=(z?'追踪的数字：':'KPIs we track: ')+d.k[z?0:1].map(function(x){return '<i>'+x+'</i>'}).join('');
   [].forEach.call(deptFlow.querySelectorAll('.drow'),function(el,j){later(function(){el.classList.add('show')},60+j*90)})}
 
+
+/* budget */
+var FX=4.2;
+function rm(v){return 'RM '+Math.round(v).toLocaleString('en-US')}
+function calc(){var n=+document.getElementById('cSeats').value,m=+document.getElementById('cMsgs').value,hw=document.getElementById('cBox').checked,z=L()==='zh';
+  document.getElementById('cvSeats').textContent=n;document.getElementById('cvMsgs').textContent=m.toLocaleString('en-US');
+  var seat=n*25*FX,api=150+n*20,wa=m*0.099*FX,tot=seat+api+wa;
+  document.getElementById('oSeat').textContent=rm(seat);document.getElementById('oApi').textContent=rm(api);document.getElementById('oWa').textContent=rm(wa);
+  document.getElementById('oTot').textContent=rm(tot)+(z?' /月':' /mo');document.getElementById('oHw').textContent=hw?'RM 3,799':'RM 0';
+  var r=tot/3000;document.getElementById('oCmp').textContent=z?('≈ '+(r<1?'不到 1':r.toFixed(1))+' 位员工的月薪（以 RM 3,000 计），但全公司 '+n+' 人都在用'):('≈ '+(r<1?'less than 1':r.toFixed(1))+' salary (at RM 3,000) — used by all '+n+' staff')}
+['cSeats','cMsgs','cBox'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+document.querySelectorAll('.calc input').forEach(function(i){['keydown','touchstart','wheel'].forEach(function(ev){i.addEventListener(ev,function(e){e.stopPropagation()},{passive:true})})});
 /* language */
 function setLang(l){D.setAttribute('data-l',l);D.lang=l;try{localStorage.setItem('pitch-lang',l)}catch(e){}
-  buildLoop();if(cur>=0){var n=slides[cur].getAttribute('data-name');if(n==='before-after')baShow(baI);if(n==='industry')indShow(indCur);if(n==='loop')loopRun();if(n==='depts')deptShow(deptCur);}buildMods();painTxt();setNotes()}
+  buildLoop();if(cur>=0){var n=slides[cur].getAttribute('data-name');if(n==='before-after')baShow(baI);if(n==='industry')indShow(indCur);if(n==='loop')loopRun();if(n==='depts')deptShow(deptCur);if(n==='hub')hubLit(hubI);}buildHub();calc();buildMods();painTxt();setNotes()}
 document.getElementById('bLang').onclick=function(){setLang(L()==='zh'?'en':'zh')};
 
 /* notes / full */
@@ -969,7 +1163,7 @@ function net(id){var c=document.getElementById(id);if(!c)return;var x=c.getConte
 net('net');net('net2');
 
 /* start */
-buildLoop();buildMods();buildDeptTabs();
+buildLoop();buildMods();buildDeptTabs();buildHub();buildIndTabs();calc();
 var h=parseInt((location.hash||'').slice(1),10),qs=(location.search.match(/[?&]s=(\d+)/)||[])[1];
 go(((qs?+qs:h)||1)-1);
 var hint=document.getElementById('hint');hint.classList.add('show');setTimeout(function(){hint.classList.remove('show')},5000);
