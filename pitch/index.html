@@ -286,20 +286,28 @@ aside.note{display:none}
 .stair i{flex:1;height:1px;background:linear-gradient(90deg,var(--line),var(--green))}
 
 /* ---------- 12 cta ---------- */
-.cta .inner{text-align:center;display:flex;flex-direction:column;align-items:center}
-.cta .lead{margin-left:auto;margin-right:auto}
-.cta-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:44px 0 40px;width:100%;max-width:980px;text-align:left}
+.cta .inner,.inner.cta{text-align:center;display:flex;flex-direction:column;align-items:center}
+.cta .lead,.inner.cta .lead{margin-left:auto;margin-right:auto}
+.cta-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 26px;width:100%;max-width:980px;text-align:left}
 .cta-steps div{border:1px solid var(--night-line);border-radius:22px;padding:20px 22px;background:var(--night-2)}
 .cta-steps b{font-family:var(--serif);color:var(--mint);font-size:15px}
 .cta-steps h3{font-size:20px;margin:8px 0 6px;color:#fff}
 .cta-steps p{font-size:14px;color:rgba(244,244,242,.55);line-height:1.5}
 .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.act-row{display:flex;gap:22px 28px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.act-row .btns{flex-direction:column;align-items:stretch}
+.qr{display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid var(--night-line);text-align:left;color:#fff;text-decoration:none}
+.qr img{width:120px;height:120px;border-radius:12px;display:block;background:#fff}
+.qr>span{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:rgba(244,244,242,.6);max-width:170px;line-height:1.45}
+.qr b{font-size:16px;color:#fff;font-weight:600}
+@media (max-width:820px){.qr img{width:112px;height:112px}}
+@media (min-width:821px) and (max-height:800px){.inner.cta .h-xl{font-size:clamp(34px,4.6vw,64px)!important}.inner.cta .lead{font-size:17px}.cta-steps{margin:18px 0 16px}.cta-steps p{display:none}.inner.cta .sign{display:none}.qr img{width:104px;height:104px}}
 .btn{display:inline-flex;gap:10px;align-items:center;padding:16px 26px;border-radius:99px;font-weight:600;font-size:16px;transition:transform .3s var(--ease)}
 .btn:hover{transform:translateY(-2px)}
 .btn.pri{background:var(--green);color:#fff;animation:halo 2.6s ease-out infinite}
 .btn.sec{border:1px solid rgba(255,255,255,.3);color:#fff}
 @keyframes halo{0%{box-shadow:0 0 0 0 rgba(52,168,83,.55)}70%,100%{box-shadow:0 0 0 18px rgba(52,168,83,0)}}
-.sign{margin-top:46px;font-family:var(--serif);font-size:22px;color:rgba(244,244,242,.8)}
+.sign{margin-top:24px;font-family:var(--serif);font-size:22px;color:rgba(244,244,242,.8)}
 .sign small{display:block;font-family:var(--sans);font-size:13px;color:rgba(244,244,242,.45);margin-top:4px}
 
 
@@ -921,9 +929,12 @@ html.static .st,html.static .line-mask>span,html.static .layer,html.static .guar
       <div class="st d4"><b>02</b><h3><span class="zh">30 分钟通话</span><span class="en">30-minute call</span></h3><p><span class="zh">一起看流程，找出最卡的地方。</span><span class="en">Walk through the workflow, find the bottlenecks.</span></p></div>
       <div class="st d5"><b>03</b><h3><span class="zh">拿到建议方案</span><span class="en">Get a proposal</span></h3><p><span class="zh">做不做、怎么做，你决定。</span><span class="en">Whether and how to proceed is your call.</span></p></div>
     </div>
+    <div class="act-row">
+    <a class="qr st d6" href="../diagnosis/?ref=pitch" data-umami-event="pitch-qr"><img src="img/qr-diagnosis.svg" alt="QR: portfolio-elson.vercel.app/diagnosis" width="132" height="132"><span><b><span class="zh">手机扫一扫</span><span class="en">Scan with your phone</span></b><span class="zh">现场就能填问卷，约 8–10 分钟</span><span class="en">Fill in the form now, about 8–10 min</span></span></a>
     <div class="btns st d6">
       <a class="btn pri" href="../diagnosis/" data-umami-event="pitch-diagnosis"><span class="zh">填诊断问卷</span><span class="en">Start the diagnosis</span><svg class="i"><use href="#i-arrow"/></svg></a>
       <a class="btn sec" href="https://wa.me/60126824349" target="_blank" rel="noopener" data-umami-event="pitch-whatsapp"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
+    </div>
     </div>
     <div class="sign st d6">Elson 子洺<small><span class="zh">AI 企业营运系统 · 吉隆坡</span><span class="en">AI Business Systems · Kuala Lumpur</span></small></div>
   </div>
