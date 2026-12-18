@@ -1,7 +1,7 @@
 /* deck-tools.js — 画笔讲解（Apple Pencil／滑鼠／触控）＋下载 PDF／PPT
  * Copyright (c) 2026 Elson. All rights reserved.
  * 依赖：页面在 window.Deck 提供 {go(i), cur(), N}，并在换页时派发 document 事件 'deck:change'。
- * 设定：<script src="deck-tools.js" data-downloads='{"zh":{"pdf":"…","pptx":"…"},"en":{…}}'></script>
+ * 设定：script 标签加 data-downloads='{"zh":{"pdf":"…","pptx":"…"},"en":{…}}'；建议直接内嵌进页面（独立档在部分手机上会被挡掉不执行）。
  */
 (function(){
 var D=document.documentElement,me=document.currentScript;
